@@ -511,7 +511,18 @@ fn color_field(ui: &mut egui::Ui, f: &mut Map<String, Value>) {
     let mesh = |rect: Rect, color: &dyn Fn(f32, f32) -> [f32; 3]| {
         if web_only { flat_grid_mesh(rect, WEB_CELLS, |x, y| web_safe(color(x, y))) } else { grid_mesh(rect, 32, color) }
     };
-    ui.painter().add(mesh(field, &|x, y| field_color(&mode, fz, x, y)));
+    let field_id = ui.scope_id().with("cp_field_mesh");
+    let field_key = (mode.clone(), (fz * 10000.0) as i32, web_only, field.min.x as i32, field.min.y as i32);
+    let cached_field = ui.data(|d| d.get_temp::<((String, i32, bool, i32, i32), Mesh)>(field_id));
+    let field_mesh = match cached_field {
+        Some((ref k, ref m)) if k == &field_key => m.clone(),
+        _ => {
+            let m = mesh(field, &|x, y| field_color(&mode, fz, x, y));
+            ui.data_mut(|d| d.insert_temp(field_id, (field_key, m.clone())));
+            m
+        }
+    };
+    ui.painter().add(field_mesh);
     ui.painter().rect_stroke(field, 0.0, Stroke::new(1.0, t.field_border), StrokeKind::Outside);
     let marker = pos2(field.left() + fx * field.width(), field.top() + fy * field.height());
     // Clipped to the field: at the extremes the marker sits on the edge (#8968).
@@ -532,7 +543,27 @@ fn color_field(ui: &mut egui::Ui, f: &mut Map<String, Value>) {
     }
     // Component slider (hue runs 360° at the top to 0° at the bottom, like Photoshop).
     let (strip, sresp) = ui.allocate_exact_size(vec2(18.0, FIELD), Sense::click_and_drag());
-    ui.painter().add(mesh(strip, &|_, y| slider_color(&mode, 1.0 - y, hsv, rgb, lab)));
+    let slider_dep: i64 = match mode.as_str() {
+        "h" => 0,
+        "s" => ((hsv[0] * 10.0) as i64) | (((hsv[2] * 100.0) as i64) << 16),
+        "v" => ((hsv[0] * 10.0) as i64) | (((hsv[1] * 100.0) as i64) << 16),
+        "r" => ((rgb[1] * 255.0) as i64) | (((rgb[2] * 255.0) as i64) << 16),
+        "g" => ((rgb[0] * 255.0) as i64) | (((rgb[2] * 255.0) as i64) << 16),
+        "b" => ((rgb[0] * 255.0) as i64) | (((rgb[1] * 255.0) as i64) << 16),
+        _ => ((lab[0] * 10.0) as i64) | (((lab[1] + 128.0) * 10.0) as i64) << 16 | (((lab[2] + 128.0) * 10.0) as i64) << 32,
+    };
+    let strip_id = ui.scope_id().with("cp_strip_mesh");
+    let strip_key = (mode.clone(), slider_dep, web_only, strip.min.x as i32, strip.min.y as i32);
+    let cached_strip = ui.data(|d| d.get_temp::<((String, i64, bool, i32, i32), Mesh)>(strip_id));
+    let strip_mesh = match cached_strip {
+        Some((ref k, ref m)) if k == &strip_key => m.clone(),
+        _ => {
+            let m = mesh(strip, &|_, y| slider_color(&mode, 1.0 - y, hsv, rgb, lab));
+            ui.data_mut(|d| d.insert_temp(strip_id, (strip_key, m.clone())));
+            m
+        }
+    };
+    ui.painter().add(strip_mesh);
     let sy = strip.top() + (1.0 - fz) * strip.height();
     for (x, dir) in [(strip.left() - 1.0, 1.0f32), (strip.right() + 1.0, -1.0)] {
         let tri = vec![pos2(x, sy), pos2(x - 6.0 * dir, sy - 4.0), pos2(x - 6.0 * dir, sy + 4.0)];

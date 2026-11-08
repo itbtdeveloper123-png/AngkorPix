@@ -52,6 +52,7 @@ impl PhotocraftApp {
         }
         self.frame += 1;
         let now = ctx.input(|i| i.time);
+        self.pointer_down = ctx.input(|i| i.pointer.any_down());
         let dt = (now - self.last_frame_time) as f32;
         if dt > 0.0 {
             self.fps = self.fps * 0.9 + (1.0 / dt).min(240.0) * 0.1;
@@ -338,6 +339,9 @@ impl PhotocraftApp {
         }
         palette::show(self, &ctx);
         dialogs::show(self, &ctx);
+        if self.pointer_down && self.ui.dialogs.iter().any(|d| d.kind == crate::state::DialogKind::LayerStyle) {
+            ctx.request_repaint_after(std::time::Duration::from_millis(50));
+        }
         layers_panel_ui::show_dialog(self, &ctx);
         rasterize_prompt::run_pending(self, &ctx);
         jobs_ui::dialog(self, &ctx);

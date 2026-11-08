@@ -1283,11 +1283,11 @@ mod tests;
 
 /// Photoshop's column widths: the effect list, the right-hand column (OK, Cancel, New Style…,
 /// Preview, the preview swatch) and a page row's label column.
-const LIST_W: f32 = 200.0;
+const LIST_W: f32 = 245.0;
 
 const SIDE_W: f32 = 112.0;
 
-const LABEL_W: f32 = 104.0;
+const LABEL_W: f32 = 150.0;
 
 /// The bar under the effect list (fx, move up, move down, delete).
 const BAR_H: f32 = 30.0;
@@ -1322,13 +1322,11 @@ fn effect_list(ui: &mut egui::Ui, f: &mut Map<String, Value>, selected: &str) {
         } else if resp.hovered() {
             ui.painter().rect_filled(rect, t.radius_sm, t.hover.gamma_multiply(0.5));
         }
-        ui.painter().text(
-            rect.left_center() + vec2(28.0, 0.0),
-            egui::Align2::LEFT_CENTER,
-            tl!(label),
-            egui::FontId::proportional(12.5),
-            if is_sel { t.text } else { t.text_dim },
-        );
+        let max_w = (rect.width() - 32.0).max(10.0);
+        let col = if is_sel { t.text } else { t.text_dim };
+        let galley = crate::widgets::tab_strip::elided(ui, tl!(label), egui::FontId::proportional(12.5), col, max_w);
+        let text_pos = egui::pos2(rect.left() + 28.0, rect.center().y - galley.size().y * 0.5);
+        ui.painter().with_clip_rect(rect).galley(text_pos, galley, col);
         if resp.clicked() {
             f.insert("selected".into(), json!(id));
         }
@@ -1348,7 +1346,11 @@ fn effect_list(ui: &mut egui::Ui, f: &mut Map<String, Value>, selected: &str) {
                 ui.painter().rect_filled(rect, t.radius_sm, t.hover.gamma_multiply(0.5));
             }
             fx_checkbox(ui.painter(), fx_checkbox_rect(rect), false, &t);
-            ui.painter().text(rect.left_center() + vec2(28.0, 0.0), egui::Align2::LEFT_CENTER, tl!(label), egui::FontId::proportional(12.5), t.text_faint);
+            let right_pad = if multi(kind) { 26.0 } else { 6.0 };
+            let max_w = (rect.width() - 28.0 - right_pad).max(10.0);
+            let galley = crate::widgets::tab_strip::elided(ui, tl!(label), egui::FontId::proportional(12.5), t.text_faint, max_w);
+            let text_pos = egui::pos2(rect.left() + 28.0, rect.center().y - galley.size().y * 0.5);
+            ui.painter().with_clip_rect(rect).galley(text_pos, galley, t.text_faint);
             // Photoshop shows + on every kind that takes several instances.
             if multi(kind) {
                 let col = if resp.hovered() { t.accent } else { t.text_faint };
@@ -1374,13 +1376,12 @@ fn effect_list(ui: &mut egui::Ui, f: &mut Map<String, Value>, selected: &str) {
             let cb = fx_checkbox_rect(rect);
             let cresp = ui.interact(cb, ui.scope_id().with(("fxcb", kind, id)), Sense::click());
             fx_checkbox(ui.painter(), cb, on, &t);
-            ui.painter().text(
-                rect.left_center() + vec2(28.0, 0.0),
-                egui::Align2::LEFT_CENTER,
-                tl!(kind_label),
-                egui::FontId::proportional(12.5),
-                fx_label_color(on, &t),
-            );
+            let right_pad = if multi(kind) { 38.0 } else { 6.0 };
+            let max_w = (rect.width() - 28.0 - right_pad).max(10.0);
+            let col = fx_label_color(on, &t);
+            let galley = crate::widgets::tab_strip::elided(ui, tl!(kind_label), egui::FontId::proportional(12.5), col, max_w);
+            let text_pos = egui::pos2(rect.left() + 28.0, rect.center().y - galley.size().y * 0.5);
+            ui.painter().with_clip_rect(rect).galley(text_pos, galley, col);
             // + adds another instance; − removes one once there are several.
             if multi(kind) {
                 let btn = |ui: &egui::Ui, at: egui::Pos2, glyph: &str, tag: &str| {
@@ -1750,16 +1751,35 @@ fn preview_swatch(app: &PhotocraftApp, ui: &mut egui::Ui, f: &Map<String, Value>
     let px = (size * scale).round().clamp(8.0, 256.0) as u32;
     let key = (preview_hash(f), px);
     let id = egui::Id::unique("layer-style-swatch");
-    let cached = ui.data(|d| d.get_temp::<(u64, u32, egui::TextureHandle)>(id)).filter(|c| (c.0, c.1) == key).map(|c| c.2);
-    let tex = cached.or_else(|| {
-        let rgba = photocraft_engine::presets::styles::thumbnail(&app.session, &pending_style(app, f)?, px);
-        let side = px as usize;
-        (rgba.len() == side * side * 4).then(|| {
-            let tex = ui.ctx().load_texture("layer-style-swatch", egui::ColorImage::from_rgba_unmultiplied([side, side], &rgba), egui::TextureOptions::LINEAR);
-            ui.data_mut(|d| d.insert_temp(id, (key.0, key.1, tex.clone())));
-            tex
-        })
-    });
+    let dragging = ui.input(|i| i.pointer.any_down());
+    let now = ui.input(|i| i.time);
+    let prev = ui.data(|d| d.get_temp::<(u64, u32, egui::TextureHandle, f64)>(id));
+    let needs_rebuild = match &prev {
+        None => true,
+        Some((k, p, _, last_t)) => {
+            if (*k, *p) == key {
+                false
+            } else if dragging {
+                now - *last_t >= 0.08
+            } else {
+                true
+            }
+        }
+    };
+    let tex = if needs_rebuild {
+        (|| {
+            let style = pending_style(app, f)?;
+            let rgba = photocraft_engine::presets::styles::thumbnail(&app.session, &style, px);
+            let side = px as usize;
+            (rgba.len() == side * side * 4).then(|| {
+                let tex = ui.ctx().load_texture("layer-style-swatch", egui::ColorImage::from_rgba_unmultiplied([side, side], &rgba), egui::TextureOptions::LINEAR);
+                ui.data_mut(|d| d.insert_temp(id, (key.0, key.1, tex.clone(), now)));
+                tex
+            })
+        })()
+    } else {
+        prev.map(|c| c.2)
+    };
     if let Some(tex) = tex {
         ui.painter().image(tex.id(), rect, egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), Color32::WHITE);
     }

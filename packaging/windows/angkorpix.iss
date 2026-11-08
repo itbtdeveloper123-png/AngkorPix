@@ -29,6 +29,7 @@ WizardStyle=modern
 ArchitecturesInstallIn64BitMode=x64compatible
 ChangesAssociations=yes
 DisableProgramGroupPage=auto
+CloseApplications=yes
 PrivilegesRequiredOverridesAllowed=commandline dialog
 
 [Languages]

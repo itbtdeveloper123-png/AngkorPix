@@ -548,7 +548,9 @@ fn default_max_width(d: &Dialog, compact: bool, curves: bool, about_tabs: bool, 
         800.0
     } else if about_tabs {
         700.0
-    } else if d.kind == DialogKind::LayerStyle || d.fields.contains_key("__export") || crate::color_picker_ui::owns(&d.fields) {
+    } else if d.kind == DialogKind::LayerStyle {
+        880.0
+    } else if d.fields.contains_key("__export") || crate::color_picker_ui::owns(&d.fields) {
         600.0
     } else if compact {
         260.0
@@ -623,7 +625,7 @@ pub fn show(app: &mut PhotocraftApp, ctx: &egui::Context) {
         });
         let mut given = None;
         let fixed = (d.kind == DialogKind::LayerStyle)
-            .then(|| egui::vec2(800.0, 550.0).min((ctx.content_rect().size() - egui::vec2(40.0, 40.0)).max(egui::vec2(640.0, 360.0))));
+            .then(|| egui::vec2(880.0, 570.0).min((ctx.content_rect().size() - egui::vec2(40.0, 40.0)).max(egui::vec2(640.0, 360.0))));
         let modal = show_modal(modal, ctx, id, resize, fixed, interactive, |ui| {
             sizing = ui.is_sizing_pass();
             let available = ui.available_size();
