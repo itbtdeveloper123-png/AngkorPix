@@ -13,7 +13,6 @@ pub(crate) fn panel_alias(id: &str) -> Option<&'static str> {
         "contextualTaskBar" => "window.toggle.contextualTaskBar",
         "brushSettings" => "window.toggle.brushSettings",
         "brushes" => "window.toggle.brushes",
-        "contextualTaskBar" => "window.toggle.contextualTaskBar",
         _ => return None,
     })
 }
@@ -817,10 +816,12 @@ fn toggle_panel(app: &mut PhotocraftApp, id: &str) -> Result<Value, String> {
         "navigator" => &mut panels.navigator,
         "toolbar" => &mut panels.toolbar,
         "options" => &mut panels.options_bar,
-        "contextualTaskBar" => &mut panels.context_task_bar,
+        "contextualTaskBar" => {
+            panels.contextual_task_bar = !panels.context_task_bar;
+            &mut panels.context_task_bar
+        }
         "brushSettings" => &mut panels.brush_settings,
         "brushes" => &mut panels.brushes,
-        "contextualTaskBar" => &mut panels.contextual_task_bar,
         "dock" => &mut panels.dock,
         _ => return Err(format!("unknown panel in {id}")),
     };

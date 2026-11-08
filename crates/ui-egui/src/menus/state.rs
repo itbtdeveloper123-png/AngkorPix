@@ -202,7 +202,6 @@ pub(super) fn checked(app: &PhotocraftApp, id: &str) -> Option<bool> {
         "window.toggle.contextualTaskBar" => p.context_task_bar,
         "window.toggle.brushSettings" => p.brush_settings,
         "window.toggle.brushes" => p.brushes,
-        "window.toggle.contextualTaskBar" => p.contextual_task_bar,
         _ => return None,
     })
 }
