@@ -4367,7 +4367,6 @@ cameraRaw	Yellow	Sárga
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Kijelölés megszüntetése (Cmd+D)
@@ -4379,19 +4378,16 @@ cameraRaw	Yellow	Sárga
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	Kijelölés megfordítása (Cmd+Shift+I)
 	New Adjustment Layer…	Új korrekciós réteg…
-	Pin bar position	Pin bar position
 	Preview…	Előnézet…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Szeletkijelölés (K)
 	Straighten image	Straighten image
 	Task Bar Options	Task Bar Options
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Nagyító (Z)
 	…	…
 	Decrease Brush Size	Ecsetméret csökkentése

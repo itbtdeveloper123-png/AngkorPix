@@ -3125,7 +3125,6 @@ curves	Smooth	平滑
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	取消选择 (Cmd+D)
@@ -3135,17 +3134,13 @@ curves	Smooth	平滑
 	Free Transform (Cmd+T)	自由变换 (Cmd+T)
 	Hand Tool (H)	抓手工具 (H)
 	Hide Contextual Task Bar	Hide Contextual Task Bar
-	High	High
 	Inverse Selection (Cmd+Shift+I)	反选选区 (Cmd+Shift+I)
-	Low	Low
 	Mask	Mask
 	New Adjustment Layer…	新建调整图层…
-	Pin bar position	Pin bar position
 	Preview…	预览…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	切片选择工具 (K)
 	Straighten image	Straighten image
@@ -3153,7 +3148,6 @@ curves	Smooth	平滑
 	Text Layer	Text Layer
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	缩放工具 (Z)
 	…	…
 	Decrease Brush Size	减小画笔大小

@@ -158,7 +158,7 @@
 	Split Warp Horizontally	បំបែកការពត់កោងផ្ដេក
 	Split Warp Vertically	បំបែកការពត់កោងបញ្ឈរ
 	Statistics…	ស្ថិតិ…
-	Stroke…	ខ្សែបន្ទាត់គែម (Stroke)…
+	Stroke…	ខ្សែបន្ទាត់គែម…
 	Toggle Last State	ប្តូរស្ថានភាពចុងក្រោយ
 	Toolbar…	របារឧបករណ៍…
 	Tools…	ប្រអប់ឧបករណ៍…
@@ -198,10 +198,10 @@
 	Auto Color	តុល្យភាពពណ៌ស្វ័យប្រវត្តិ
 	Auto Contrast	កម្រិតច្បាស់ស្វ័យប្រវត្តិ
 	Auto Tone	កម្រិតពណ៌ស្វ័យប្រវត្តិ
-	Bevel & Emboss…	កៀបផុស និងជ្រុងកោង (Bevel & Emboss)…
+	Bevel & Emboss…	កៀបផុស និងជ្រុងកោង…
 	Bitmap	ប៊ីតម៉េប (Bitmap)
 	Black & White…	សខ្មៅ (Black & White)…
-	Blending Options…	ជម្រើសនៃការបញ្ចូលគ្នា (Blending Options)…
+	Blending Options…	ជម្រើសនៃការបញ្ចូលគ្នា…
 	Bottom Edges	គែមខាងក្រោម
 	Brightness/Contrast…	ពន្លឺ/កម្រិតច្បាស់…
 	Bring Forward	នាំមកមុខមួយកម្រិត
@@ -215,7 +215,7 @@
 	Color Balance…	តុល្យភាពពណ៌ (Color Balance)…
 	Color Decontaminate…	បន្សាបពណ៌ដែលជ្រាបគែម…
 	Color Lookup…	តារាងរកពណ៌ (Color Lookup)…
-	Color Overlay…	ជាន់ពណ៌លើ (Color Overlay)…
+	Color Overlay…	ជាន់ពណ៌លើ…
 	Color Table…	តារាងពណ៌…
 	Combine Shapes	បញ្ចូលរាងចូលគ្នា
 	Convert to Embedded	បំប្លែងទៅជា Embedded
@@ -239,7 +239,7 @@
 	Disable Filter Mask	របាំង តម្រង បិទដំណើរការ
 	Disable Smart Filters	បិទដំណើរការ Smart Filters
 	Distribute	ចែកចាយគម្លាត (Distribute)
-	Drop Shadow…	ស្រមោលធ្លាក់ក្រោម (Drop Shadow)…
+	Drop Shadow…	ស្រមោលធ្លាក់ក្រោម…
 	Duotone	ពីរពណ៌ (Duotone)
 	Duplicate Frame	ស្ទួនគំនូសតាង (Duplicate Frame)
 	Duplicate Layer…	ចម្លងស្រទាប់ទ្វេដង…
@@ -260,7 +260,7 @@
 	From Transparency	ពីភាពថ្លា
 	Global Light…	ពន្លឺសកល (Global Light)…
 	Gradient Map…	ផែនទីពណ៌ជម្រាល (Gradient Map)…
-	Gradient Overlay…	ជាន់ពណ៌ជម្រាលលើ (Gradient Overlay)…
+	Gradient Overlay…	ជាន់ពណ៌ជម្រាលលើ…
 	Gradient…	ពណ៌ជម្រាល…
 	Grayscale	សខ្មៅ (Grayscale)
 	Group from Layers…	បង្កើតក្រុមពីស្រទាប់…
@@ -278,8 +278,8 @@
 	Image Rotation	ការបង្វិលរូបភាព
 	Image Size…	ទំហំរូបភាព (Image Size)…
 	Indexed Color	ពណ៌ Indexed
-	Inner Glow…	ពន្លឺចាំងខាងក្នុង (Inner Glow)…
-	Inner Shadow…	ស្រមោលខាងក្នុង (Inner Shadow)…
+	Inner Glow…	ពន្លឺចាំងខាងក្នុង…
+	Inner Shadow…	ស្រមោលខាងក្នុង…
 	Insert Blank Frame	បញ្ចូលគំនូសតាងទទេ
 	Interpret Footage…	បកស្រាយវីដេអូ…
 	Intersect Shape Areas	យកតែផ្នែកប្រសព្វ (Intersect Shape Areas)
@@ -290,7 +290,7 @@
 	Layer Content Options…	ជម្រើស Layer Content…
 	Layer from Background…	ស្រទាប់ពីផ្ទៃខាងក្រោយ…
 	Layer Mask	របាំងស្រទាប់ (Layer Mask)
-	Layer Style	រចនាប័ទ្មស្រទាប់ (Layer Style)
+	Layer Style	រចនាប័ទ្មស្រទាប់
 	Layer via Copy	បង្កើតស្រទាប់តាមការចម្លង
 	Layer via Cut	បង្កើតស្រទាប់តាមការកាត់
 	Layer…	ស្រទាប់ថ្មី…
@@ -319,9 +319,9 @@
 	New Layer Based Slice	Layer Based Slice ថ្មី
 	New Smart Object via Copy	Smart Object via Copy ថ្មី
 	New Video Layer from File…	Video Layer from File ថ្មី…
-	Outer Glow…	ពន្លឺចាំងខាងក្រៅ (Outer Glow)…
+	Outer Glow…	ពន្លឺចាំងខាងក្រៅ…
 	Paste Layer Style	បិទភ្ជាប់រចនាប័ទ្មស្រទាប់
-	Pattern Overlay…	ជាន់លំនាំក្បាច់លើ (Pattern Overlay)…
+	Pattern Overlay…	ជាន់លំនាំក្បាច់លើ…
 	Pattern…	លំនាំរូបភាព…
 	Photo Filter…	តម្រងពណ៌រូបថត (Photo Filter)…
 	Place Scale Marker…	ដាក់សញ្ញាសម្គាល់មាត្រដ្ឋាន…
@@ -346,7 +346,7 @@
 	RGB Color	ពណ៌ RGB
 	Right Edges	គែមខាងស្តាំ
 	Ruler Tool	ឧបករណ៍ បន្ទាត់រង្វាស់ (Ruler Tool)
-	Satin…	ក្រណាត់សូត្រ (Satin)…
+	Satin…	ក្រណាត់សូត្រ…
 	Scale Effects…	ប្តូរមាត្រដ្ឋាន Effect…
 	Select Data Points…	ជ្រើសរើស Data Points…
 	Select Linked Layers	ជ្រើសរើស Linked Layers
@@ -745,7 +745,7 @@
 	Edit in Quick Mask Mode  (Q)	កែសម្រួល in Quick Mask Mode  (Q)
 	Edit in Standard Mode  (Q)	កែសម្រួល in Standard Mode  (Q)
 	Change Screen Mode  (F)	ប្តូររបៀបអេក្រង់ (F)
-	Opacity	ភាពស្រអាប់ (Opacity)
+	Opacity	ភាពស្រអាប់
 	Opacity:	ភាពស្រអាប់:
 	Hardness	កម្រិតរឹង
 	Smoothing	ភាពរលូន (Smoothing)
@@ -912,7 +912,7 @@
 	Create new fill or adjustment layer	បង្កើត new fill or adjustment layer
 	Delete layer	លុប ស្រទាប់
 	Link layers	ភ្ជាប់តំណ ស្រទាប់
-	Add a layer style	បន្ថែមរចនាប័ទ្មស្រទាប់ (Layer Style)
+	Add a layer style	បន្ថែមរចនាប័ទ្មស្រទាប់
 	Add a mask  (from the selection; {key} inverts)	បន្ថែមរបាំង (ពីការជ្រើសរើស; {key} បញ្ច្រាស)
 	No document	គ្មានឯកសារបើក
 	Collapse	បង្រួម
@@ -1277,7 +1277,7 @@
 	Camera Raw isn't open	Camera Raw isn't open
 	Cancel	បោះបង់
 	Clarity	Clarity
-	Color	ពណ៌ (Color)
+	Color	ពណ៌
 	Color Detail	Color Detail
 	Color Grading	Color Grading
 	Color Mixer	Color Mixer
@@ -1834,36 +1834,36 @@ document	Orientation	ទិសដៅក្រដាស
 	Delete layer comp	លុប layer comp
 	Create new layer comp	បង្កើត new layer comp
 	Update layer comp (visibility, position and appearance)	Update layer comp (visibility, position and appearance)
-	Blending Options	ជម្រើសនៃការបញ្ចូលគ្នា (Blending Options)
-	Bevel & Emboss	កៀបផុស និងជ្រុងកោង (Bevel & Emboss)
-	Stroke	ខ្សែបន្ទាត់គែម (Stroke)
-	Inner Shadow	ស្រមោលខាងក្នុង (Inner Shadow)
-	Inner Glow	ពន្លឺចាំងខាងក្នុង (Inner Glow)
-	Satin	ក្រណាត់សូត្រ (Satin)
-	Color Overlay	ជាន់ពណ៌លើ (Color Overlay)
-	Gradient Overlay	ជាន់ពណ៌ជម្រាលលើ (Gradient Overlay)
-	Pattern Overlay	ជាន់លំនាំក្បាច់លើ (Pattern Overlay)
-	Outer Glow	ពន្លឺចាំងខាងក្រៅ (Outer Glow)
-	Drop Shadow	ស្រមោលធ្លាក់ក្រោម (Drop Shadow)
+	Blending Options	ជម្រើសនៃការបញ្ចូលគ្នា
+	Bevel & Emboss	កៀបផុស និងជ្រុងកោង
+	Stroke	ខ្សែបន្ទាត់គែម
+	Inner Shadow	ស្រមោលខាងក្នុង
+	Inner Glow	ពន្លឺចាំងខាងក្នុង
+	Satin	ក្រណាត់សូត្រ
+	Color Overlay	ជាន់ពណ៌លើ
+	Gradient Overlay	ជាន់ពណ៌ជម្រាលលើ
+	Pattern Overlay	ជាន់លំនាំក្បាច់លើ
+	Outer Glow	ពន្លឺចាំងខាងក្រៅ
+	Drop Shadow	ស្រមោលធ្លាក់ក្រោម
 	New Style…	រចនាប័ទ្មថ្មី…
 	Style {name} saved	បានរក្សាទុករចនាប័ទ្ម {name}
 	Reset to Default	កំណត់ជាលំនាំដើមឡើងវិញ
 	Make Default	កំណត់ជាលំនាំដើម
 	Preview	មើលជាមុន
-	Blend Mode	របៀបលាយពណ៌ (Blend Mode)
-	Use Global Light	ប្រើពន្លឺសកល (Global Light)
-	Distance	ចម្ងាយ (Distance)
-	Spread	សាយភាយ (Spread)
-	Choke	បង្រួម (Choke)
-	Structure	រចនាសម្ព័ន្ធ (Structure)
-	Elements	ធាតុផ្សំ (Elements)
-	Shading	ការដាក់ស្រមោល (Shading)
-	Fill Type	ប្រភេទចាក់ពណ៌ (Fill Type)
+	Blend Mode	របៀបលាយពណ៌
+	Use Global Light	ប្រើពន្លឺសកល
+	Distance	ចម្ងាយ
+	Spread	សាយភាយ
+	Choke	បង្រួម
+	Structure	រចនាសម្ព័ន្ធ
+	Elements	ធាតុផ្សំ
+	Shading	ការដាក់ស្រមោល
+	Fill Type	ប្រភេទចាក់ពណ៌
 	Fill Type:	ប្រភេទចាក់ពណ៌:
-	Overprint	បោះពុម្ពជាន់លើ (Overprint)
-	General Blending	ការបញ្ចូលទូទៅ (General Blending)
-	Advanced Blending	ការបញ្ចូលកម្រិតខ្ពស់ (Advanced Blending)
-	Blend If:	បញ្ចូលប្រសិនបើ (Blend If):
+	Overprint	បោះពុម្ពជាន់លើ
+	General Blending	ការបញ្ចូលទូទៅ
+	Advanced Blending	ការបញ្ចូលកម្រិតខ្ពស់
+	Blend If:	បញ្ចូលប្រសិនបើ:
 	Delete effect	លុប Effect
 	Contour	Contour
 	Layer Knocks Out Drop Shadow	ស្រទាប់បាំងទម្លុះស្រមោល
@@ -1961,8 +1961,8 @@ layers	Fill:	កម្រិតចាក់ពណ៌:
 	Click to pick · Esc to cancel	Click to pick · Esc to cancel
 	Click to restore the current colour	Click to restore the current colour
 	Clone source {n} ({key}-click with Clone Stamp to set)	Clone source {n} ({key}-click with Clone Stamp to set)
-	Color Picker (Layer Style Color)	Color Picker (Layer Style Color)
-	Color Picker (Text Color)	Color Picker (Text Color)
+	Color Picker (Layer Style Color)	ផ្ទាំងរើសពណ៌ (Layer Style)
+	Color Picker (Text Color)	ផ្ទាំងរើសពណ៌ (Text)
 	Color to Alpha…	Color to Alpha…
 	Corner radius	Corner radius
 	Create new shape from the current path	បង្កើត new shape from the current path
@@ -3677,10 +3677,10 @@ curves	Smooth	រលូន (Smooth)
 	Based On	ផ្អែកលើ
 	Before	មុន
 	Bend	ពត់កោង
-	Blend Clipped Layers as Group	លាយស្រទាប់ខ្ទាស់ជាក្រុម (Blend Clipped Layers)
+	Blend Clipped Layers as Group	លាយស្រទាប់ខ្ទាស់ជាក្រុម
 	Blend Interior Effects as Group	លាយ Effect ខាងក្នុងជាក្រុម
 	Blend RGB Colors Using Gamma 1.0	លាយពណ៌ RGB ដោយប្រើ Gamma 1.0
-	Blending Mode	របៀបលាយពណ៌ (Blending Mode)
+	Blending Mode	របៀបលាយពណ៌
 	Breeze Dark	Breeze ងងឹត
 	Breeze Light	Breeze ភ្លឺ
 	Byline	ឈ្មោះអ្នកនិពន្ធ
@@ -3931,7 +3931,7 @@ curves	Smooth	រលូន (Smooth)
 	Last Modified	កែប្រែចុងក្រោយ
 	Layer Comps to Files	រក្សាទុក Layer Comps ជាឯកសារ
 	Layer Mask Hides Effects	របាំងស្រទាប់លាក់ Effect
-	Layer Styles	រចនាប័ទ្មស្រទាប់ (Layer Styles)
+	Layer Styles	រចនាប័ទ្មស្រទាប់
 	Layer from Background	ស្រទាប់ពីផ្ទៃខាងក្រោយ (Layer from Background)
 	Layers to Files	រក្សាទុកស្រទាប់នីមួយៗជាឯកសារ
 	Learn More	ស្វែងយល់បន្ថែម
@@ -4282,7 +4282,7 @@ navigator	Zoom	ការពង្រីក/បង្រួម (Zoom)
 	AngkorPix Website	គេហទំព័រ AngkorPix
 	AngkorPix on GitHub	AngkorPix លើ GitHub
 	AngkorPix — an open-source, native image editor written in Rust.	AngkorPix — កម្មវិធីកែសម្រួលរូបភាព Native កម្រិតខ្ពស់ ប្រភពបើកចំហរ សរសេរដោយ Rust។
-	Contextual Task Bar	របារកិច្ចការបរិបទ (Contextual Task Bar)
+	Contextual Task Bar	របារកិច្ចការបរិបទ
 	Fill Selection (Shift+F5)	បំពេញពណ៌ការជ្រើសរើស (Shift+F5)
 	Report Issue	រាយការណ៍បញ្ហា
 	font '{font}' is not installed; text may render using a fallback face	ពុម្ពអក្សរ '{font}' មិនទាន់បានដំឡើងទេ; អត្ថបទអាចនឹងបង្ហាញដោយប្រើពុម្ពអក្សរជំនួស
@@ -4334,7 +4334,7 @@ navigator	Zoom	ការពង្រីក/បង្រួម (Zoom)
 	Toggle Faux Italic	បិទ/បើក អក្សរទ្រេត (Faux Italic)
 	Feather Selection Edge	ធ្វើឱ្យគែមនៃការជ្រើសរើសព្រិលទន់
 	Automatically refine fine hair and fur edges along the selection boundary	កែសម្រួលគែមសក់ និងរោមសត្វដោយស្វ័យប្រវត្តិតាមព្រំដែននៃការជ្រើសរើស
-	Open Layer Styles	បើកផ្ទាំងរចនាប័ទ្ម Layer (Layer Styles)
+	Open Layer Styles	បើកផ្ទាំងរចនាប័ទ្មស្រទាប់
 	Radius…	កាំកោង…
 	Fx…	បែបផែន Fx…
 	PhotoCraft Updates	កំណែថ្មី PhotoCraft

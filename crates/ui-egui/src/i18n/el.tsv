@@ -4155,7 +4155,6 @@ curves	Smooth	Εξομάλυνση
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Κατάργηση επιλογής (Cmd+D)
@@ -4167,19 +4166,16 @@ curves	Smooth	Εξομάλυνση
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	Αντιστροφή επιλογής (Cmd+Shift+I)
 	New Adjustment Layer…	Νέο επίπεδο προσαρμογής…
-	Pin bar position	Pin bar position
 	Preview…	Προεπισκόπηση…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Επιλογή τομής (Slice Select Tool) (K)
 	Straighten image	Straighten image
 	Task Bar Options	Task Bar Options
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Μεγέθυνση (Zoom Tool) (Z)
 	…	…
 	Decrease Brush Size	Μείωση μεγέθους πινέλου

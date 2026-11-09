@@ -4073,7 +4073,6 @@ curves	Smooth	Wygładź
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Odznacz (Cmd+D)
@@ -4085,12 +4084,10 @@ curves	Smooth	Wygładź
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	Odwróć zaznaczenie (Cmd+Shift+I)
 	New Adjustment Layer…	Nowa warstwa korekcyjna…
-	Pin bar position	Pin bar position
 	Preview…	Podgląd…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Narzędzie Zaznaczanie plasterków (K)
 	Straighten image	Straighten image
@@ -4098,7 +4095,6 @@ curves	Smooth	Wygładź
 	Text Layer	Text Layer
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Narzędzie Lupa (Z)
 	…	…
 	Decrease Brush Size	Zmniejsz rozmiar pędzla

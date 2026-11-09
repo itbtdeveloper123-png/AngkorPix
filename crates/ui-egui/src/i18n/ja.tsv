@@ -4132,7 +4132,6 @@ curves	Smooth	スムーズ
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	選択を解除 (Cmd+D)
@@ -4144,12 +4143,10 @@ curves	Smooth	スムーズ
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	選択範囲を反転 (Cmd+Shift+I)
 	New Adjustment Layer…	新規色調補正レイヤー…
-	Pin bar position	Pin bar position
 	Preview…	プレビュー…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	スライス選択ツール (K)
 	Straighten image	Straighten image
@@ -4157,7 +4154,6 @@ curves	Smooth	スムーズ
 	Text Layer	Text Layer
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	ズームツール (Z)
 	…	…
 	Decrease Brush Size	ブラシサイズを小さく

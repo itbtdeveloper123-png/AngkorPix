@@ -3463,7 +3463,6 @@ curves	Smooth	Lisser
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Désélectionner (Cmd+D)
@@ -3475,12 +3474,10 @@ curves	Smooth	Lisser
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	Inverser la sélection (Cmd+Shift+I)
 	New Adjustment Layer…	Nouveau calque de réglage…
-	Pin bar position	Pin bar position
 	Preview…	Aperçu…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Outil Sélection de tranche (K)
 	Straighten image	Straighten image
@@ -3488,7 +3485,6 @@ curves	Smooth	Lisser
 	Text Layer	Text Layer
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Outil Zoom (Z)
 	…	…
 	Decrease Brush Size	Réduire la taille du pinceau
@@ -3581,7 +3577,6 @@ smartSvg	AI/PDF/EPS contents will be edited as SVG. Saving replaces the embedded
 	Arrows	Flèches
 	Artboard from Group	Plan de travail d'après un groupe
 	Artboard from Layers	Plan de travail d'après des calques
-	Artboards	Plans de travail
 	Artboards to Files	Plans de travail en fichiers
 	Artboards to PDF	Plans de travail en PDF
 	Artistic	Artistique
@@ -4366,7 +4361,6 @@ smartSvg	AI/PDF/EPS contents will be edited as SVG. Saving replaces the embedded
 	Target Y	Cible Y
 	Teal Orange	Sarcelle et orange
 	Temporary	Temporaires
-	Text Layer	Calque de texte
 	Texture Coverage	Couverture de la texture
 	Texturizer	Texturisation
 	Thaw Mask	Masque de libération

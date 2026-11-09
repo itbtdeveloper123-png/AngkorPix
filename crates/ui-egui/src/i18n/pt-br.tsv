@@ -4251,7 +4251,6 @@ layerLabel	No Color	Sem cor
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Desmarcar (Cmd+D)
@@ -4263,19 +4262,16 @@ layerLabel	No Color	Sem cor
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	Inverter seleção (Cmd+Shift+I)
 	New Adjustment Layer…	Nova camada de ajuste…
-	Pin bar position	Pin bar position
 	Preview…	Visualizar…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Ferramenta Seleção de fatia (K)
 	Straighten image	Straighten image
 	Task Bar Options	Task Bar Options
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Ferramenta Zoom (Z)
 	…	…
 	Decrease Brush Size	Diminuir tamanho do pincel

@@ -4520,7 +4520,6 @@ shape	Appearance	Izgled
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Poništi selekciju (Cmd+D)
@@ -4532,19 +4531,16 @@ shape	Appearance	Izgled
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	Obrni selekciju (Cmd+Shift+I)
 	New Adjustment Layer…	Novi korekcioni sloj…
-	Pin bar position	Pin bar position
 	Preview…	Pregled…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Alatka za izbor isečka (K)
 	Straighten image	Straighten image
 	Task Bar Options	Task Bar Options
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Alatka lupa (Z)
 	…	…
 	Decrease Brush Size	Smanji veličinu četkice

@@ -4213,7 +4213,6 @@ curves	Smooth	Vloeiend maken
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Deselecteren (Cmd+D)
@@ -4225,19 +4224,16 @@ curves	Smooth	Vloeiend maken
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	Selectie omkeren (Cmd+Shift+I)
 	New Adjustment Layer…	Nieuwe aanpassingslaag…
-	Pin bar position	Pin bar position
 	Preview…	Voorvertoning…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Segmentselectiegereedschap (K)
 	Straighten image	Straighten image
 	Task Bar Options	Task Bar Options
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Zoomgereedschap (Z)
 	…	…
 	Decrease Brush Size	Penseelgrootte verkleinen

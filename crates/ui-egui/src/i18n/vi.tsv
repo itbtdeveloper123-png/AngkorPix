@@ -3956,7 +3956,6 @@ curves	Smooth	Làm mượt
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Bỏ chọn (Cmd+D)
@@ -3968,12 +3967,10 @@ curves	Smooth	Làm mượt
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	Đảo vùng chọn (Cmd+Shift+I)
 	New Adjustment Layer…	Lớp điều chỉnh mới…
-	Pin bar position	Pin bar position
 	Preview…	Xem trước…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Công cụ Chọn lát cắt (K)
 	Straighten image	Straighten image
@@ -3981,7 +3978,6 @@ curves	Smooth	Làm mượt
 	Text Layer	Text Layer
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Công cụ Thu phóng (Z)
 	…	…
 	Decrease Brush Size	Giảm kích thước cọ

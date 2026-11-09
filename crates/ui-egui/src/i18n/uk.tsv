@@ -4159,7 +4159,6 @@ curves	Smooth	Згладити
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Зняти виділення (Cmd+D)
@@ -4171,12 +4170,10 @@ curves	Smooth	Згладити
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	Інвертувати виділення (Cmd+Shift+I)
 	New Adjustment Layer…	Новий коригувальний шар…
-	Pin bar position	Pin bar position
 	Preview…	Попередній перегляд…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Інструмент «Вибір фрагмента» (K)
 	Straighten image	Straighten image
@@ -4184,7 +4181,6 @@ curves	Smooth	Згладити
 	Text Layer	Text Layer
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Інструмент «Масштаб» (Z)
 	…	…
 	Decrease Brush Size	Зменшити розмір пензля

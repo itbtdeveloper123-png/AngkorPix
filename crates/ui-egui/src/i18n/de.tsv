@@ -3480,7 +3480,6 @@ curves	Smooth	Glätten
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Auswahl aufheben (Cmd+D)
@@ -3492,12 +3491,10 @@ curves	Smooth	Glätten
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	Auswahl umkehren (Cmd+Shift+I)
 	New Adjustment Layer…	Neue Anpassungsebene…
-	Pin bar position	Pin bar position
 	Preview…	Vorschau…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Slice-Auswahl-Werkzeug (K)
 	Straighten image	Straighten image
@@ -3505,7 +3502,6 @@ curves	Smooth	Glätten
 	Text Layer	Text Layer
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Zoom-Werkzeug (Z)
 	…	…
 	Demosaic	Demosaicing

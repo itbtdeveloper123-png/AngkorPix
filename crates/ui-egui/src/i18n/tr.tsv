@@ -4176,7 +4176,6 @@ cameraData	Lens	Lens
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Seçimi Kaldır (Cmd+D)
@@ -4188,19 +4187,16 @@ cameraData	Lens	Lens
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	Ters Seçim (Cmd+Shift+I)
 	New Adjustment Layer…	Yeni Ayarlama Katmanı…
-	Pin bar position	Pin bar position
 	Preview…	Önizleme…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Dilim Seçme Aracı (K)
 	Straighten image	Straighten image
 	Task Bar Options	Task Bar Options
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Yakınlaştırma Aracı (Z)
 	…	…
 	Decrease Brush Size	Fırça boyutunu küçült

@@ -4576,7 +4576,6 @@ shape	Appearance	Aspetto
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Deseleziona (Cmd+D)
@@ -4588,19 +4587,16 @@ shape	Appearance	Aspetto
 	Hide Contextual Task Bar	Hide Contextual Task Bar
 	Inverse Selection (Cmd+Shift+I)	Inverti selezione (Cmd+Shift+I)
 	New Adjustment Layer…	Nuovo livello di regolazione…
-	Pin bar position	Pin bar position
 	Preview…	Anteprima…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Strumento Selezione sezioni (K)
 	Straighten image	Straighten image
 	Task Bar Options	Task Bar Options
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Strumento Zoom (Z)
 	…	…
 	Demosaic	Demosaicizzazione

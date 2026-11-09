@@ -3437,7 +3437,6 @@ curves	Smooth	Сгладить
 	Commit Crop (Enter)	Commit Crop (Enter)
 	Commit Type	Commit Type
 	Constrain Proportions	Constrain Proportions
-	Contextual Task Bar	Contextual Task Bar
 	Convert Shape to Selection	Convert Shape to Selection
 	Create Layer Mask from Selection	Create Layer Mask from Selection
 	Deselect (Cmd+D)	Отменить выделение (Cmd+D)
@@ -3450,12 +3449,10 @@ curves	Smooth	Сгладить
 	Inverse Selection (Cmd+Shift+I)	Инвертировать выделение (Cmd+Shift+I)
 	New Adjustment Layer…	Новый корректирующий слой…
 	New document…	New document…
-	Pin bar position	Pin bar position
 	Preview…	Просмотр…
 	Rasterize Shape Layer	Rasterize Shape Layer
 	Refine selection edge (Cmd+Alt+R)	Refine selection edge (Cmd+Alt+R)
 	Report Issue	Report Issue
-	Reset bar position	Reset bar position
 	Single Adjustments	Single Adjustments
 	Slice Select Tool (K)	Выделение фрагмента (K)
 	Straighten image	Straighten image
@@ -3463,7 +3460,6 @@ curves	Smooth	Сгладить
 	Text Layer	Text Layer
 	To Selection	To Selection
 	Toggle Slices Visibility	Toggle Slices Visibility
-	Very High	Very High
 	Zoom Tool (Z)	Масштаб (Z)
 	…	…
 
@@ -3527,7 +3523,6 @@ curves	Smooth	Сгладить
 	Arrows	Стрелки
 	Artboard from Group	Монтажная область из группы
 	Artboard from Layers	Монтажная область из слоёв
-	Artboards	Монтажные области
 	Artboards to Files	Монтажные области в файлы
 	Artboards to PDF	Монтажные области в PDF
 	Artistic	Художественные
@@ -4186,7 +4181,6 @@ smartSvg	AI/PDF/EPS contents will be edited as SVG. Saving replaces the embedded
 	New Window	Новое окно
 	New Workspace	Новая рабочая среда
 	New document	Новый документ
-	New document…	Новый документ…
 	New document…     ⌘N	Новый документ…     ⌘N
 	Next	Далее
 	No Document	Нет документа
@@ -4537,7 +4531,6 @@ smartSvg	AI/PDF/EPS contents will be edited as SVG. Saving replaces the embedded
 	Teal Orange	Бирюзовый–оранжевый
 	Technology Previews…	Пробные технологии…
 	Temporary	Временный
-	Text Layer	Текстовый слой
 	Texture Coverage	Покрытие текстуры
 	Texturizer	Текстуризатор
 	Thaw Mask	Разморозить маску
