@@ -114,6 +114,99 @@ pub(super) fn mixer_gradient(tab: usize, k: usize) -> Vec<Color32> {
     if tab == 0 { vec![hue(k + bands.len() - 1), hue(k), hue(k + 1)] } else { vec![Color32::from_gray(128), hue(k)] }
 }
 
+fn cr_slider_track(
+    ui: &mut egui::Ui,
+    value: &mut f32,
+    lo: f32,
+    hi: f32,
+    gradient: Option<&[Color32]>,
+) -> egui::Response {
+    let t = Tokens::get(ui.ctx());
+    let w = ui.available_width().max(40.0);
+    let (rect, mut resp) = ui.allocate_exact_size(vec2(w, 14.0), Sense::click_and_drag());
+    let track_pad = 5.0;
+    let track = ERect::from_min_max(
+        pos2(rect.left() + track_pad, rect.center().y - 1.5),
+        pos2(rect.right() - track_pad, rect.center().y + 1.5),
+    );
+
+    if let Some(p) = resp.interact_pointer_pos()
+        && (resp.dragged() || resp.clicked())
+    {
+        let f = ((p.x - track.left()) / track.width()).clamp(0.0, 1.0);
+        let nv = lo + f * (hi - lo);
+        if (nv - *value).abs() > f32::EPSILON {
+            *value = nv;
+            resp.mark_changed();
+        }
+    }
+
+    let f = if hi > lo {
+        ((*value - lo) / (hi - lo)).clamp(0.0, 1.0)
+    } else {
+        0.5
+    };
+    let knob_x = track.left() + f * track.width();
+    let painter = ui.painter_at(rect);
+
+    // 1. Draw track
+    if let Some(colors) = gradient
+        && colors.len() >= 2
+    {
+        let n = colors.len() - 1;
+        for (i, pair) in colors.windows(2).enumerate() {
+            let x0 = track.left() + track.width() * i as f32 / n as f32;
+            let x1 = track.left() + track.width() * (i + 1) as f32 / n as f32;
+            let mut mesh = egui::Mesh::default();
+            let seg = ERect::from_min_max(pos2(x0, track.top() - 0.5), pos2(x1, track.bottom() + 0.5));
+            mesh.colored_vertex(seg.left_top(), pair[0]);
+            mesh.colored_vertex(seg.right_top(), pair[1]);
+            mesh.colored_vertex(seg.right_bottom(), pair[1]);
+            mesh.colored_vertex(seg.left_bottom(), pair[0]);
+            mesh.add_triangle(0, 1, 2);
+            mesh.add_triangle(0, 2, 3);
+            painter.add(mesh);
+        }
+    } else {
+        // Subtle dark neutral track
+        painter.rect_filled(track, 1.5, t.field_border);
+        // Center tick mark at 0.0 if 0 is inside range
+        if lo < 0.0 && hi > 0.0 {
+            let zero_f = (-lo / (hi - lo)).clamp(0.0, 1.0);
+            let zero_x = track.left() + zero_f * track.width();
+            painter.line_segment(
+                [pos2(zero_x, track.top() - 2.0), pos2(zero_x, track.bottom() + 2.0)],
+                Stroke::new(1.0, Color32::from_gray(120)),
+            );
+        }
+    }
+
+    // 2. Draw Photoshop 2022 upward-pointing triangle thumb ▲
+    let knob_y = track.center().y;
+    let (fill, stroke) = if resp.dragged() || resp.hovered() {
+        (Color32::WHITE, Stroke::new(1.0, Color32::from_black_alpha(200)))
+    } else {
+        (Color32::from_gray(215), Stroke::new(1.0, Color32::from_black_alpha(160)))
+    };
+
+    let mut thumb_mesh = egui::Mesh::default();
+    let pt_top = pos2(knob_x, knob_y - 4.5);
+    let pt_bl = pos2(knob_x - 4.0, knob_y + 4.5);
+    let pt_br = pos2(knob_x + 4.0, knob_y + 4.5);
+    thumb_mesh.colored_vertex(pt_top, fill);
+    thumb_mesh.colored_vertex(pt_bl, fill);
+    thumb_mesh.colored_vertex(pt_br, fill);
+    thumb_mesh.add_triangle(0, 1, 2);
+    painter.add(thumb_mesh);
+
+    // Subtle dark outline for sharpness
+    painter.line_segment([pt_top, pt_bl], stroke);
+    painter.line_segment([pt_bl, pt_br], stroke);
+    painter.line_segment([pt_br, pt_top], stroke);
+
+    resp
+}
+
 fn cr_slider_row(
     ui: &mut egui::Ui,
     dirty: &mut bool,
@@ -124,63 +217,54 @@ fn cr_slider_row(
     decimals: usize,
 ) -> egui::Response {
     let t = Tokens::get(ui.ctx());
+    let tr_label = crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", label);
+    let (lo, hi) = (*range.start(), *range.end());
+
+    // Row 1: Parameter label on the left, value input box on the right
+    let mut dv_changed = false;
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = 4.0;
-        let tr_label = crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", label);
-        let l_resp = ui.add_sized(
-            [78.0, 18.0],
-            egui::Label::new(
-                egui::RichText::new(tr_label)
-                    .font(FontId::proportional(11.5))
-                    .color(t.text_dim),
-            )
-            .truncate(),
+        let l_resp = ui.label(
+            egui::RichText::new(tr_label)
+                .font(FontId::proportional(12.0))
+                .color(t.text_dim),
         );
         if l_resp.on_hover_text(tr_label).double_clicked() {
             *v = 0.0;
             *dirty = true;
         }
 
-        let slider_w = (ui.available_width() - 48.0).max(40.0);
-        let s_resp = ui.allocate_ui_with_layout(
-            vec2(slider_w, 18.0),
-            egui::Layout::left_to_right(egui::Align::Center),
-            |ui| {
-                widgets::slider_with(
-                    ui,
-                    v,
-                    range.clone(),
-                    grad,
-                    widgets::RowGestures {
-                        reset: Some(0.0),
-                        ..Default::default()
-                    },
-                )
-            },
-        ).inner;
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let dv = ui.add_sized(
+                [48.0, 18.0],
+                egui::DragValue::new(v)
+                    .range(range.clone())
+                    .speed(if decimals > 0 { 0.01 } else { 1.0 })
+                    .max_decimals(decimals)
+                    .min_decimals(decimals),
+            );
+            if dv.changed() {
+                dv_changed = true;
+            }
+        });
+    });
 
-        if s_resp.changed() {
-            *dirty = true;
-        }
-        if s_resp.double_clicked() {
-            *v = 0.0;
-            *dirty = true;
-        }
+    if dv_changed {
+        *dirty = true;
+    }
 
-        let dv = ui.add_sized(
-            [44.0, 18.0],
-            egui::DragValue::new(v)
-                .range(range)
-                .speed(if decimals > 0 { 0.01 } else { 1.0 })
-                .max_decimals(decimals)
-                .min_decimals(decimals),
-        );
-        if dv.changed() {
-            *dirty = true;
-        }
-
-        s_resp
-    }).inner
+    // Row 2: Full-width track with triangular thumb (▲)
+    ui.add_space(1.0);
+    let s_resp = cr_slider_track(ui, v, lo, hi, grad);
+    if s_resp.changed() {
+        *dirty = true;
+    }
+    if s_resp.double_clicked() {
+        *v = 0.0;
+        *dirty = true;
+    }
+    ui.add_space(2.0);
+    s_resp
 }
 
 fn row(ui: &mut egui::Ui, dirty: &mut bool, label: &str, v: &mut f32, range: std::ops::RangeInclusive<f32>, grad: Option<&[Color32]>) {
@@ -209,17 +293,17 @@ fn section(
 ) -> bool {
     let t = Tokens::get(ui.ctx());
     let title_tr = crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", title);
-    let head_rect = ui.allocate_space(vec2(ui.available_width(), 24.0)).1;
+    let (head_rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 26.0), Sense::click());
     let painter = ui.painter_at(head_rect);
-    let is_hovered = ui.rect_contains_pointer(head_rect);
+    let is_hovered = resp.hovered();
     if is_hovered {
-        painter.rect_filled(head_rect, t.radius_sm, Color32::from_white_alpha(15));
+        painter.rect_filled(head_rect, t.radius_sm, Color32::from_white_alpha(18));
     }
 
     let arrow = if *open { "▾" } else { "▸" };
     let arrow_col = if *open { t.accent } else { t.text_dim };
     painter.text(
-        pos2(head_rect.left() + 6.0, head_rect.center().y),
+        pos2(head_rect.left() + 4.0, head_rect.center().y),
         Align2::LEFT_CENTER,
         arrow,
         FontId::proportional(13.0),
@@ -228,29 +312,48 @@ fn section(
 
     let title_col = if *enabled { t.text } else { t.text_faint };
     painter.text(
-        pos2(head_rect.left() + 20.0, head_rect.center().y),
+        pos2(head_rect.left() + 18.0, head_rect.center().y),
         Align2::LEFT_CENTER,
         title_tr,
-        FontId::proportional(12.0),
+        FontId::proportional(12.5),
         title_col,
     );
 
-    // Eye icon toggle on far right
-    let eye_rect = ERect::from_center_size(pos2(head_rect.right() - 14.0, head_rect.center().y), vec2(18.0, 18.0));
+    // Photoshop 2022 eye icon toggle on far right of each section
+    let eye_rect = ERect::from_center_size(pos2(head_rect.right() - 14.0, head_rect.center().y), vec2(20.0, 20.0));
     let eye_hover = ui.rect_contains_pointer(eye_rect);
     if eye_hover {
-        painter.rect_filled(eye_rect, t.radius_sm, Color32::from_white_alpha(25));
+        painter.rect_filled(eye_rect, t.radius_sm, Color32::from_white_alpha(28));
     }
-    crate::icons::paint(
-        ui,
-        eye_rect,
-        if *enabled { "eye" } else { "eye-off" },
-        13.0,
-        if *enabled { t.icon } else { t.text_faint },
-    );
+    let eye_col = if !*enabled {
+        t.text_faint
+    } else if eye_hover {
+        Color32::WHITE
+    } else {
+        t.icon
+    };
+    let cx = eye_rect.center().x;
+    let cy = eye_rect.center().y;
+    // Eye almond shape outline
+    let eye_top = [pos2(cx - 6.5, cy), pos2(cx - 3.0, cy - 3.5), pos2(cx + 3.0, cy - 3.5), pos2(cx + 6.5, cy)];
+    let eye_bot = [pos2(cx - 6.5, cy), pos2(cx - 3.0, cy + 3.5), pos2(cx + 3.0, cy + 3.5), pos2(cx + 6.5, cy)];
+    for w in eye_top.windows(2) {
+        painter.line_segment([w[0], w[1]], Stroke::new(1.1, eye_col));
+    }
+    for w in eye_bot.windows(2) {
+        painter.line_segment([w[0], w[1]], Stroke::new(1.1, eye_col));
+    }
+    // Pupil
+    painter.circle_filled(pos2(cx, cy), 2.0, eye_col);
+    if !*enabled {
+        // Diagonal strike-through slash
+        painter.line_segment(
+            [pos2(cx - 6.0, cy - 5.5), pos2(cx + 6.0, cy + 5.5)],
+            Stroke::new(1.2, t.text_faint),
+        );
+    }
 
     let mut toggled = false;
-    let resp = ui.interact(head_rect, ui.make_persistent_id(("cr-sect", title)), Sense::click());
     if resp.clicked() {
         if eye_hover {
             *enabled = !*enabled;
@@ -1368,6 +1471,21 @@ fn draw(app: &mut PhotocraftApp, ctx: &egui::Context, own_window: bool) {
         });
 
         let mut props = ui.new_child(egui::UiBuilder::new().max_rect(props_rect.shrink2(vec2(10.0, 8.0))));
+        // Top action bar above histogram (Export XMP, Settings, Fullscreen) matching Photoshop 2022
+        props.horizontal(|ui| {
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if ui.small_button("⛶").on_hover_text(tl!("Toggle Full Screen")).clicked() {
+                    // toggle full screen
+                }
+                if ui.small_button("⚙").on_hover_text(tl!("Camera Raw Preferences…")).clicked() {
+                    d.active_tab = 7;
+                }
+                if ui.small_button("📥").on_hover_text(tl!("Save Settings… (XMP)")).clicked() {
+                    action = Some("save");
+                }
+            });
+        });
+        props.add_space(2.0);
         crate::camera_raw_scope_ui::header(&mut props, d, scope);
         d.scope.alt_tone = None;
 
