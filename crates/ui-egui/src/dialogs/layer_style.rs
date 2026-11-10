@@ -1582,7 +1582,7 @@ fn page(app: &mut PhotocraftApp, ui: &mut egui::Ui, f: &mut Map<String, Value>, 
         // The page scrolls, so the gallery takes the room the dialog has.
         ui.vertical(|ui| {
             for group in &app.session.presets.styles {
-                ui.label(RichText::new(&group.name).size(12.0).color(t.text_dim));
+                ui.label(RichText::new(tl!(&group.name)).size(12.0).color(t.text_dim));
                 ui.add_space(3.0);
                 ui.horizontal_wrapped(|ui| {
                     ui.spacing_mut().item_spacing = vec2(4.0, 4.0);
@@ -1596,7 +1596,7 @@ fn page(app: &mut PhotocraftApp, ui: &mut egui::Ui, f: &mut Map<String, Value>, 
                             (Stroke::new(1.0, t.card_border), egui::StrokeKind::Inside)
                         };
                         ui.painter().rect_stroke(rect, 2.0, stroke, kind);
-                        if resp.on_hover_text(&st.name).clicked() {
+                        if resp.on_hover_text(tl!(&st.name)).clicked() {
                             *style_click = Some(st.name.clone());
                         }
                     }

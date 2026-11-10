@@ -46,6 +46,24 @@ fn style_preset_new_from_an_explicit_effect_list() {
     assert!(s.execute("style.presets.new", json!({"effects": ["stroke"]})).is_err());
 }
 
+#[test]
+fn all_builtin_styles_apply_cleanly() {
+    let mut s = Session::new();
+    s.execute("file.new", json!({"width": 64, "height": 64})).unwrap();
+    s.execute("layer.new.layer", json!({})).unwrap();
+
+    let groups = crate::presets::styles::builtin();
+    let mut total_count = 0;
+    for group in &groups {
+        for preset in &group.items {
+            let res = s.execute("style.presets.apply", json!({"preset": preset.name}));
+            assert!(res.is_ok(), "Failed to apply style preset '{}': {:?}", preset.name, res.err());
+            total_count += 1;
+        }
+    }
+    assert!(total_count > 30, "Expected over 30 styles, found {total_count}");
+}
+
 // ------------------------------------------------------------------ gradients
 
 #[test]
@@ -510,6 +528,32 @@ fn styles_with_pattern_overlay_copy_the_pattern() {
     });
     s.execute("style.presets.apply", json!({"preset": "Bricky", "layer": id.0})).unwrap();
     assert!(s.active().unwrap().doc.patterns.iter().any(|p| p.name == "Bricks"));
+}
+
+#[test]
+fn builtin_3d_text_styles_apply_cleanly() {
+    let mut s = session(16);
+    let a = s.execute("layer.new.layer", json!({})).unwrap()["layer"].as_u64().map(LayerId).unwrap_or_else(|| active(&s));
+    s.execute("layer.select", json!({"layer": a.0})).unwrap();
+    for style_name in [
+        "3D Luxury Gold",
+        "3D Metallic Chrome",
+        "3D Comic Pop",
+        "3D Retro Synthwave",
+        "3D Cinema Epic",
+        "3D Glossy Candy",
+        "3D Cyberpunk Neon",
+        "3D Rose Gold",
+        "3D Emerald Gem",
+        "3D Fiery Lava",
+        "3D Deep Extrusion",
+        "3D Glass Crystal",
+    ] {
+        let r = s.execute("style.presets.apply", json!({"preset": style_name, "layer": a.0})).unwrap();
+        assert_eq!(r["style"], style_name);
+        let count = s.active().unwrap().doc.layer(a).unwrap().effects.items.len();
+        assert!(count >= 3, "{style_name} has {count} effects");
+    }
 }
 
 // ------------------------------------------------------------------ shapes

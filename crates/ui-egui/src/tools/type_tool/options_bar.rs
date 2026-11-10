@@ -141,6 +141,11 @@ pub fn options_bar(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
         app.ui.status = e;
         app.ui.status_error = true;
     }
+    // 🎨 Decorative Font Styles (ក្បាច់អក្សរ KM & EN) quick popup
+    let styles_btn = crate::icons::button(ui, "sparkles", 24.0, false, tl!("🎨 Font Styles (ក្បាច់អក្សរ KM & EN)"));
+    egui::Popup::menu(&styles_btn).show(|ui| {
+        crate::contextual_task_bar::render_styles_popup_content(app, ui);
+    });
     if app.ui.text_edit.is_some() {
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             ui.add_space(8.0);

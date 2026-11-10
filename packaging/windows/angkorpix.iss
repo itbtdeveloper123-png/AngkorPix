@@ -29,8 +29,8 @@ WizardStyle=modern
 ArchitecturesInstallIn64BitMode=x64compatible
 ChangesAssociations=yes
 DisableProgramGroupPage=auto
-CloseApplications=yes
-PrivilegesRequiredOverridesAllowed=commandline dialog
+CloseApplications=force
+PrivilegesRequired=admin
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -91,3 +91,28 @@ Root: HKA; Subkey: "Software\Classes\AngkorPix.LegacyProject\shell\open\command"
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 Filename: "{app}\setup-ai-directml.cmd"; Description: "Setup AI & DirectML GPU Acceleration (Optional)"; Flags: postinstall skipifsilent shellexec unchecked
+
+[InstallDelete]
+Type: files; Name: "{app}\{#MyAppExeName}"
+
+[Code]
+function KillAngkorPix(): Boolean;
+var
+  ResultCode: Integer;
+begin
+  Exec(ExpandConstant('{cmd}'), '/c taskkill /F /IM angkorpix.exe /T', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Sleep(800);
+  Result := True;
+end;
+
+function InitializeSetup(): Boolean;
+begin
+  KillAngkorPix();
+  Result := True;
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  KillAngkorPix();
+  Result := '';
+end;

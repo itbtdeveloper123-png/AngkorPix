@@ -575,9 +575,37 @@ pub(crate) fn preview(ui: &mut egui::Ui, d: &mut CameraRawDialog, view: &mut Cam
     let to_screen = |p: [f32; 2]| pos2(rect.left() + p[0] * rect.width(), rect.top() + p[1] * rect.height());
     if view.sampler_tool && !panning {
         resp.clone().on_hover_cursor(egui::CursorIcon::Crosshair);
+        if let Some(p) = d.scope.pointer_sample {
+            let px_x = (p[0] * (d.pw.saturating_sub(1)) as f32).round() as usize;
+            let px_y = (p[1] * (d.ph.saturating_sub(1)) as f32).round() as usize;
+            let idx = (px_y * d.pw + px_x).min(d.proxy.len().saturating_sub(1));
+            if let Some(c) = d.proxy.get(idx) {
+                let r_i = (c[0] * 255.0).clamp(0.0, 255.0).round() as u8;
+                let g_i = (c[1] * 255.0).clamp(0.0, 255.0).round() as u8;
+                let b_i = (c[2] * 255.0).clamp(0.0, 255.0).round() as u8;
+                resp.clone().on_hover_text(format!("R: {r_i}  G: {g_i}  B: {b_i}\n{}", tl!("Click to balance neutral gray")));
+            }
+        }
         if resp.clicked()
             && let Some(p) = d.scope.pointer_sample
         {
+            let px_x = (p[0] * (d.pw.saturating_sub(1)) as f32).round() as usize;
+            let px_y = (p[1] * (d.ph.saturating_sub(1)) as f32).round() as usize;
+            let idx = (px_y * d.pw + px_x).min(d.proxy.len().saturating_sub(1));
+            if let Some(c) = d.proxy.get(idx)
+                && c[3] > 0.05
+            {
+                let (r, g, b) = (c[0], c[1], c[2]);
+                let lum = (r + g + b) / 3.0;
+                if lum > 0.02 && lum < 0.98 {
+                    let temp_delta = (b - r) * 120.0;
+                    let tint_delta = ((r + b) * 0.5 - g) * 120.0;
+                    d.params.temperature = (d.params.temperature + temp_delta).clamp(-100.0, 100.0).round();
+                    d.params.tint = (d.params.tint + tint_delta).clamp(-100.0, 100.0).round();
+                    d.current_wb_preset = "Custom".to_string();
+                    d.dirty = true;
+                }
+            }
             let near = view.samplers.iter().position(|q| to_screen(*q).distance(to_screen(p)) < 12.0);
             if ui.input(|i| i.modifiers.alt) {
                 if let Some(i) = near {

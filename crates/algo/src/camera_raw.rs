@@ -301,7 +301,18 @@ pub fn auto_tone(px: &[[f32; 4]], p: &mut CameraRaw) {
     if px.is_empty() {
         return;
     }
-    let mut lum: Vec<f32> = px.iter().map(|q| luma([q[0], q[1], q[2]]).clamp(0.0, 1.0)).collect();
+    // Filter out transparent pixels (e.g. cutouts) so transparent voids do not skew luminance.
+    let mut lum: Vec<f32> = px
+        .iter()
+        .filter(|q| q[3] >= 0.05)
+        .map(|q| luma([q[0], q[1], q[2]]).clamp(0.0, 1.0))
+        .collect();
+    if lum.is_empty() {
+        lum = px.iter().map(|q| luma([q[0], q[1], q[2]]).clamp(0.0, 1.0)).collect();
+    }
+    if lum.is_empty() {
+        return;
+    }
     lum.sort_by(|a, b| a.total_cmp(b));
     let at = |f: f32| lum[((lum.len() - 1) as f32 * f).round() as usize];
     let (black, shadow, median, light, white) = (at(0.001), at(0.1), at(0.5), at(0.9), at(0.999));
@@ -324,6 +335,39 @@ pub fn auto_tone(px: &[[f32; 4]], p: &mut CameraRaw) {
     for v in [&mut p.blacks, &mut p.whites, &mut p.shadows, &mut p.highlights, &mut p.contrast] {
         *v = v.round();
     }
+}
+
+/// Gray-world auto white balance on downsampled proxy pixels.
+pub fn auto_white_balance(px: &[[f32; 4]], p: &mut CameraRaw) {
+    if px.is_empty() {
+        return;
+    }
+    let mut sum_r = 0.0f64;
+    let mut sum_g = 0.0f64;
+    let mut sum_b = 0.0f64;
+    let mut count = 0usize;
+    for q in px.iter().step_by(4) {
+        if q[3] < 0.1 {
+            continue;
+        }
+        let l = (q[0] + q[1] + q[2]) / 3.0;
+        if l > 0.08 && l < 0.92 {
+            sum_r += q[0] as f64;
+            sum_g += q[1] as f64;
+            sum_b += q[2] as f64;
+            count += 1;
+        }
+    }
+    if count == 0 {
+        return;
+    }
+    let r = (sum_r / count as f64) as f32;
+    let g = (sum_g / count as f64) as f32;
+    let b = (sum_b / count as f64) as f32;
+    let temp_delta = (b - r) * 120.0;
+    let tint_delta = ((r + b) * 0.5 - g) * 120.0;
+    p.temperature = temp_delta.clamp(-100.0, 100.0).round();
+    p.tint = tint_delta.clamp(-100.0, 100.0).round();
 }
 
 fn luma(c: [f32; 3]) -> f32 {

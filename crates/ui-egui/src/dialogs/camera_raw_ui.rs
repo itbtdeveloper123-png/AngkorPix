@@ -33,8 +33,11 @@ mod convert;
 mod filmstrip;
 mod menu;
 mod open;
+mod presets;
 mod proxy;
 mod sidecar;
+
+pub(crate) use presets::PRESET_GROUPS;
 
 pub use controls::show;
 #[cfg(test)]
@@ -58,7 +61,7 @@ const PROXY_SIDE: usize = 900;
 /// split costs more than the work.
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) const PARALLEL_MIN_PIXELS: usize = 16 * 1024;
-const PANEL_W: f32 = 330.0;
+const PANEL_W: f32 = 370.0;
 const BANDS: [&str; 8] = ["Red", "Orange", "Yellow", "Green", "Aqua", "Blue", "Purple", "Magenta"];
 
 pub struct CameraRawDialog {
@@ -95,7 +98,32 @@ pub struct CameraRawDialog {
     histogram_ms: f64,
     pub(crate) dirty: bool,
     pub show_before: bool,
-    mixer_tab: usize,
+    pub mixer_tab: usize,
+    pub curve_channel: usize,
+    pub active_tab: usize,
+    pub current_profile: String,
+    pub current_wb_preset: String,
+    pub show_grid: bool,
+    pub crop_aspect: usize,
+    pub crop_angle: f32,
+    pub heal_mode: usize,
+    pub heal_size: f32,
+    pub heal_feather: f32,
+    pub heal_opacity: f32,
+    pub mask_mode: usize,
+    pub mask_invert: bool,
+    pub redeye_size: f32,
+    pub redeye_darken: f32,
+    pub snapshots: Vec<(String, CameraRaw)>,
+    pub snapshot_name_input: String,
+    pub preset_search: String,
+    pub section_open: [bool; 8],
+    pub section_enabled: [bool; 8],
+    pub heal_spots: Vec<[f32; 3]>,
+    pub mask_drag_start: Option<Pos2>,
+    pub mask_drag_end: Option<Pos2>,
+    pub selected_preset: String,
+    pub preset_category: usize,
     pub render_ms: f64,
     /// Set for the open-time dialog ([`Target::OpenRaw`]).
     raw_open: Option<RawOpen>,
@@ -196,11 +224,65 @@ impl CameraRawDialog {
     }
 
     fn proxy_job(&self) -> ProxyJob {
+        let mut params = self.params.clone();
+        if !self.section_enabled[0] {
+            params.exposure = 0.0;
+            params.contrast = 0.0;
+            params.highlights = 0.0;
+            params.shadows = 0.0;
+            params.whites = 0.0;
+            params.blacks = 0.0;
+        }
+        if !self.section_enabled[1] {
+            params.temperature = 0.0;
+            params.tint = 0.0;
+            params.vibrance = 0.0;
+            params.saturation = 0.0;
+        }
+        if !self.section_enabled[2] {
+            params.texture = 0.0;
+            params.clarity = 0.0;
+            params.dehaze = 0.0;
+            params.vignette_amount = 0.0;
+            params.grain_amount = 0.0;
+        }
+        if !self.section_enabled[3] {
+            params.point_curve.clear();
+            params.point_curve_red.clear();
+            params.point_curve_green.clear();
+            params.point_curve_blue.clear();
+            params.curve_highlights = 0.0;
+            params.curve_lights = 0.0;
+            params.curve_darks = 0.0;
+            params.curve_shadows = 0.0;
+        }
+        if !self.section_enabled[4] {
+            params.hsl_hue = [0.0; 8];
+            params.hsl_sat = [0.0; 8];
+            params.hsl_lum = [0.0; 8];
+        }
+        if !self.section_enabled[5] {
+            params.grade_shadows = Default::default();
+            params.grade_midtones = Default::default();
+            params.grade_highlights = Default::default();
+            params.grade_global = Default::default();
+        }
+        if !self.section_enabled[6] {
+            params.sharpen_amount = 0.0;
+            params.noise_luminance = 0.0;
+            params.noise_color = 0.0;
+        }
+        if !self.section_enabled[7] {
+            params.shadow_tint = 0.0;
+            params.calibration_hue = [0.0; 3];
+            params.calibration_sat = [0.0; 3];
+        }
+
         ProxyJob {
             proxy: self.proxy.clone(),
             selection: self.selection.clone(),
             raw_curve: self.raw_curve.clone(),
-            params: self.params.clone(),
+            params,
             float: self.float,
             size: (self.pw, self.ph),
             full_w: self.full_w,

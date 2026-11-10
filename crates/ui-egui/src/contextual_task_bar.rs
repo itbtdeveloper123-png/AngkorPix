@@ -355,6 +355,12 @@ fn render_selection_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
         }
     });
 
+    // 3b. 1-Click Layer Styles (3D, Neon, Gold, Glass, Retro)
+    let styles_btn = task_button(ui, Some("sparkles"), Some(tl!("✨ Styles")), tl!("Apply 1-Click Layer Styles (3D, Neon, Gold, Glass)"), t);
+    egui::Popup::menu(&styles_btn).show(|ui| {
+        render_styles_popup_content(app, ui);
+    });
+
     separator(ui, t);
 
     if task_button(ui, Some("scaling"), None, tl!("Transform Selection"), t).clicked() {
@@ -371,6 +377,37 @@ fn render_type_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
     let _ = task_button(ui, Some("type"), Some(tl!("Text Layer")), "", t);
 
     separator(ui, t);
+
+    // Font family quick selector popup
+    let cur_font = if !app.ui.tool_options.type_font.is_empty() {
+        app.ui.tool_options.type_font.clone()
+    } else {
+        "Inter".to_string()
+    };
+    let font_display = if cur_font.chars().count() > 14 {
+        let truncated: String = cur_font.chars().take(13).collect();
+        format!("{truncated}…")
+    } else {
+        cur_font.clone()
+    };
+    let font_btn = task_button(ui, None, Some(&font_display), tl!("Font Family"), t);
+    egui::Popup::menu(&font_btn).show(|ui| {
+        crate::widgets::style_spectrum_popup_menu(ui);
+        ui.set_min_width(180.0);
+        ui.label(egui::RichText::new(tl!("Font Family")).font(theme::semibold(12.0)));
+        ui.add_space(4.0);
+        let families = crate::type_tool::families();
+        egui::ScrollArea::vertical().max_height(260.0).show(ui, |ui| {
+            for fam in families.iter() {
+                let is_sel = fam == &cur_font;
+                if ui.selectable_label(is_sel, fam).clicked() {
+                    app.ui.tool_options.type_font = fam.clone();
+                    crate::type_tool::apply(app, ui.ctx(), json!({"font": fam}));
+                    ui.close();
+                }
+            }
+        });
+    });
 
     // Font size selector popup
     let cur_size = app.ui.tool_options.type_size.round() as i32;
@@ -410,6 +447,12 @@ fn render_type_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
     if task_button(ui, None, Some(tl!("Warp…")), tl!("Warp Text (Arc, Wave, Flag)"), t).clicked() {
         let _ = crate::menus::invoke(app, ui.ctx(), "layer.type.warp", json!({}));
     }
+
+    // 🎨 Decorative Font Styles (ក្បាច់អក្សរ KM & EN) & 3D Quick Selector Popup
+    let styles_btn = task_button(ui, Some("sparkles"), Some(tl!("🎨 ក្បាច់អក្សរ")), tl!("🎨 Font Styles (ក្បាច់អក្សរ KM & EN)"), t);
+    egui::Popup::menu(&styles_btn).show(|ui| {
+        render_styles_popup_content(app, ui);
+    });
 
     separator(ui, t);
 
@@ -518,9 +561,10 @@ fn render_shape_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
         }
     });
 
-    if task_button(ui, Some("sparkles"), Some(tl!("Fx…")), tl!("Open Layer Styles"), t).clicked() {
-        let _ = crate::menus::invoke(app, ui.ctx(), "layer.layerStyle", json!({}));
-    }
+    let styles_btn = task_button(ui, Some("sparkles"), Some(tl!("✨ Styles")), tl!("Apply 1-Click Layer Styles (3D, Neon, Gold, Glass)"), t);
+    egui::Popup::menu(&styles_btn).show(|ui| {
+        render_styles_popup_content(app, ui);
+    });
 
     separator(ui, t);
 
@@ -647,6 +691,12 @@ fn render_default_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
         }
     });
 
+    // 3b. 1-Click Layer Styles (3D, Neon, Gold, Glass, Retro)
+    let styles_btn = task_button(ui, Some("sparkles"), Some(tl!("✨ Styles")), tl!("Apply 1-Click Layer Styles (3D, Neon, Gold, Glass)"), t);
+    egui::Popup::menu(&styles_btn).show(|ui| {
+        render_styles_popup_content(app, ui);
+    });
+
     separator(ui, t);
 
     // 4. Free Transform (Cmd+T) - icon only
@@ -692,6 +742,54 @@ fn render_default_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
     }
 
     separator(ui, t);
+}
+
+pub(crate) fn render_styles_popup_content(app: &mut PhotocraftApp, ui: &mut Ui) {
+    crate::widgets::style_spectrum_popup_menu(ui);
+    ui.set_min_width(260.0);
+    ui.label(egui::RichText::new(tl!("🎨 Font Styles (ក្បាច់អក្សរ KM & EN)")).font(theme::semibold(12.0)));
+    ui.add_space(4.0);
+
+    let mut chosen = None;
+    for group in &app.session.presets.styles {
+        if group.items.is_empty() {
+            continue;
+        }
+        let group_icon = match group.name.as_str() {
+            "Khmer Typography Styles" => "🇰🇭 ",
+            "English Typography Styles" => "🇬🇧 ",
+            "3D Text Effects" => "✨ ",
+            "Glow & Neon" => "💡 ",
+            "Glass & Acrylic" => "💎 ",
+            "Metals & Foil" => "🏆 ",
+            "Vintage & Retro" => "📻 ",
+            "Text Effects" => "🎨 ",
+            "Buttons" => "🔘 ",
+            _ => "📁 ",
+        };
+        let menu_label = format!("{}{}", group_icon, tl!(&group.name));
+        ui.menu_button(menu_label, |ui| {
+            crate::widgets::style_spectrum_popup_menu(ui);
+            ui.set_min_width(220.0);
+            for item in &group.items {
+                if ui.button(tl!(&item.name)).clicked() {
+                    chosen = Some(item.name.clone());
+                    ui.close();
+                }
+            }
+        });
+    }
+
+    ui.separator();
+    if ui.button(tl!("All Layer Styles… (Fx)")).clicked() {
+        let _ = crate::menus::invoke(app, ui.ctx(), "layer.layerStyle", json!({}));
+        ui.close();
+    }
+
+    if let Some(style_name) = chosen {
+        let _ = app.run("style.presets.apply", json!({"preset": style_name}));
+        ui.close();
+    }
 }
 
 fn render_bg_engine_menu_content(app: &mut PhotocraftApp, ui: &mut Ui) {

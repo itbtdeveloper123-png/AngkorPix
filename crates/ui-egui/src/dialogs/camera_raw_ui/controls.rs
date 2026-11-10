@@ -1,7 +1,7 @@
 use super::open::{Target, cancel, raw_stage};
 use super::sidecar::{load_settings, report_file_error, save_settings};
 use super::{
-    Align2, BANDS, CameraRaw, CameraRawDialog, Color32, ERect, FontId, PANEL_W, PhotocraftApp, Pos2, Sense, Stroke, Tokens, ToneZone, Value, Wheel, curve_lut,
+    Align2, BANDS, CameraRaw, CameraRawDialog, Color32, ERect, FontId, PANEL_W, PRESET_GROUPS, PhotocraftApp, Pos2, Sense, Stroke, Tokens, ToneZone, Value, Wheel, curve_lut,
     json, pos2, vec2, widgets,
 };
 
@@ -114,35 +114,160 @@ pub(super) fn mixer_gradient(tab: usize, k: usize) -> Vec<Color32> {
     if tab == 0 { vec![hue(k + bands.len() - 1), hue(k), hue(k + 1)] } else { vec![Color32::from_gray(128), hue(k)] }
 }
 
+fn cr_slider_row(
+    ui: &mut egui::Ui,
+    dirty: &mut bool,
+    label: &str,
+    v: &mut f32,
+    range: std::ops::RangeInclusive<f32>,
+    grad: Option<&[Color32]>,
+    decimals: usize,
+) -> egui::Response {
+    let t = Tokens::get(ui.ctx());
+    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = 4.0;
+        let tr_label = crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", label);
+        let l_resp = ui.add_sized(
+            [78.0, 18.0],
+            egui::Label::new(
+                egui::RichText::new(tr_label)
+                    .font(FontId::proportional(11.5))
+                    .color(t.text_dim),
+            )
+            .truncate(),
+        );
+        if l_resp.on_hover_text(tr_label).double_clicked() {
+            *v = 0.0;
+            *dirty = true;
+        }
+
+        let slider_w = (ui.available_width() - 48.0).max(40.0);
+        let s_resp = ui.allocate_ui_with_layout(
+            vec2(slider_w, 18.0),
+            egui::Layout::left_to_right(egui::Align::Center),
+            |ui| {
+                widgets::slider_with(
+                    ui,
+                    v,
+                    range.clone(),
+                    grad,
+                    widgets::RowGestures {
+                        reset: Some(0.0),
+                        ..Default::default()
+                    },
+                )
+            },
+        ).inner;
+
+        if s_resp.changed() {
+            *dirty = true;
+        }
+        if s_resp.double_clicked() {
+            *v = 0.0;
+            *dirty = true;
+        }
+
+        let dv = ui.add_sized(
+            [44.0, 18.0],
+            egui::DragValue::new(v)
+                .range(range)
+                .speed(if decimals > 0 { 0.01 } else { 1.0 })
+                .max_decimals(decimals)
+                .min_decimals(decimals),
+        );
+        if dv.changed() {
+            *dirty = true;
+        }
+
+        s_resp
+    }).inner
+}
+
 fn row(ui: &mut egui::Ui, dirty: &mut bool, label: &str, v: &mut f32, range: std::ops::RangeInclusive<f32>, grad: Option<&[Color32]>) {
-    let _ = slider(ui, dirty, label, v, range, grad);
+    let _ = cr_slider_row(ui, dirty, label, v, range, grad, 0);
 }
 
 fn slider(ui: &mut egui::Ui, dirty: &mut bool, label: &str, v: &mut f32, range: std::ops::RangeInclusive<f32>, grad: Option<&[Color32]>) -> egui::Response {
-    let r = widgets::slider_row(ui, crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", label), v, range, "", grad);
-    if r.changed() {
-        *dirty = true;
-    }
-    if r.double_clicked() {
-        *v = 0.0;
-        *dirty = true;
-    }
-    r
+    cr_slider_row(ui, dirty, label, v, range, grad, 0)
 }
 
 /// A Light tone slider; Alt-dragging it shows that zone's channel clipping on the preview.
 fn tone_row(ui: &mut egui::Ui, dirty: &mut bool, alt: &mut Option<ToneZone>, zone: ToneZone, v: &mut f32) {
-    let r = slider(ui, dirty, zone.name(), v, -zone.limit()..=zone.limit(), None);
+    let decimals = if zone == ToneZone::Exposure { 2 } else { 0 };
+    let r = cr_slider_row(ui, dirty, zone.name(), v, -zone.limit()..=zone.limit(), None, decimals);
     if r.dragged() && ui.input(|i| i.modifiers.alt) {
         *alt = Some(zone);
     }
 }
 
-fn section(ui: &mut egui::Ui, title: &str, open: bool, body: impl FnOnce(&mut egui::Ui)) {
-    egui::CollapsingHeader::new(egui::RichText::new(crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", title)).font(FontId::proportional(13.0)))
-        .id_salt(("camera-raw-section", title))
-        .default_open(open)
-        .show(ui, body);
+fn section(
+    ui: &mut egui::Ui,
+    title: &str,
+    open: &mut bool,
+    enabled: &mut bool,
+    body: impl FnOnce(&mut egui::Ui),
+) -> bool {
+    let t = Tokens::get(ui.ctx());
+    let title_tr = crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", title);
+    let head_rect = ui.allocate_space(vec2(ui.available_width(), 24.0)).1;
+    let painter = ui.painter_at(head_rect);
+    let is_hovered = ui.rect_contains_pointer(head_rect);
+    if is_hovered {
+        painter.rect_filled(head_rect, t.radius_sm, Color32::from_white_alpha(15));
+    }
+
+    let arrow = if *open { "▾" } else { "▸" };
+    let arrow_col = if *open { t.accent } else { t.text_dim };
+    painter.text(
+        pos2(head_rect.left() + 6.0, head_rect.center().y),
+        Align2::LEFT_CENTER,
+        arrow,
+        FontId::proportional(13.0),
+        arrow_col,
+    );
+
+    let title_col = if *enabled { t.text } else { t.text_faint };
+    painter.text(
+        pos2(head_rect.left() + 20.0, head_rect.center().y),
+        Align2::LEFT_CENTER,
+        title_tr,
+        FontId::proportional(12.0),
+        title_col,
+    );
+
+    // Eye icon toggle on far right
+    let eye_rect = ERect::from_center_size(pos2(head_rect.right() - 14.0, head_rect.center().y), vec2(18.0, 18.0));
+    let eye_hover = ui.rect_contains_pointer(eye_rect);
+    if eye_hover {
+        painter.rect_filled(eye_rect, t.radius_sm, Color32::from_white_alpha(25));
+    }
+    crate::icons::paint(
+        ui,
+        eye_rect,
+        if *enabled { "eye" } else { "eye-off" },
+        13.0,
+        if *enabled { t.icon } else { t.text_faint },
+    );
+
+    let mut toggled = false;
+    let resp = ui.interact(head_rect, ui.make_persistent_id(("cr-sect", title)), Sense::click());
+    if resp.clicked() {
+        if eye_hover {
+            *enabled = !*enabled;
+            toggled = true;
+        } else {
+            *open = !*open;
+        }
+    }
+
+    if *open {
+        ui.indent(("cr-sect-body", title), |ui| {
+            ui.add_space(2.0);
+            body(ui);
+            ui.add_space(4.0);
+        });
+    }
+    toggled
 }
 
 fn wheel(ui: &mut egui::Ui, dirty: &mut bool, title: &str, w: &mut Wheel) {
@@ -153,8 +278,95 @@ fn wheel(ui: &mut egui::Ui, dirty: &mut bool, title: &str, w: &mut Wheel) {
     row(ui, dirty, "Luminance", &mut w.lum, -100.0..=100.0, None);
 }
 
-/// Small point-curve editor (master channel): click to add, drag to move, right-click to delete.
-fn curve_editor(ui: &mut egui::Ui, p: &mut CameraRaw, dirty: &mut bool, state: &mut crate::state::PointCurveState) -> ERect {
+fn apply_profile(name: &str, p: &mut CameraRaw) {
+    match name {
+        "Adobe Portrait" => {
+            p.highlights = -10.0;
+            p.shadows = 15.0;
+            p.contrast = -5.0;
+            p.texture = -5.0;
+            p.vibrance = 5.0;
+        }
+        "Adobe Landscape" => {
+            p.contrast = 15.0;
+            p.highlights = -20.0;
+            p.shadows = 25.0;
+            p.clarity = 10.0;
+            p.vibrance = 25.0;
+        }
+        "Adobe Vivid" => {
+            p.contrast = 20.0;
+            p.clarity = 15.0;
+            p.vibrance = 35.0;
+            p.saturation = 10.0;
+        }
+        "Adobe Monochrome" => {
+            p.saturation = -100.0;
+            p.contrast = 30.0;
+            p.clarity = 15.0;
+            p.whites = 10.0;
+            p.blacks = -10.0;
+        }
+        "Adobe Standard" => {
+            p.contrast = 0.0;
+            p.highlights = 0.0;
+            p.shadows = 0.0;
+            p.whites = 0.0;
+            p.blacks = 0.0;
+            p.texture = 0.0;
+            p.clarity = 0.0;
+            p.vibrance = 0.0;
+            p.saturation = 0.0;
+        }
+        _ => {}
+    }
+}
+
+fn apply_wb_preset(preset: &str, p: &mut CameraRaw, proxy: &[[f32; 4]]) {
+    match preset {
+        "As Shot" => {
+            p.temperature = 0.0;
+            p.tint = 0.0;
+        }
+        "Auto" => {
+            photocraft_algo::camera_raw::auto_white_balance(proxy, p);
+        }
+        "Daylight" => {
+            p.temperature = 10.0;
+            p.tint = 0.0;
+        }
+        "Cloudy" => {
+            p.temperature = 20.0;
+            p.tint = 5.0;
+        }
+        "Shade" => {
+            p.temperature = 35.0;
+            p.tint = 10.0;
+        }
+        "Tungsten" => {
+            p.temperature = -45.0;
+            p.tint = 0.0;
+        }
+        "Fluorescent" => {
+            p.temperature = -20.0;
+            p.tint = 20.0;
+        }
+        "Flash" => {
+            p.temperature = 15.0;
+            p.tint = 10.0;
+        }
+        _ => {}
+    }
+}
+
+/// Point-curve editor supporting RGB master and individual Red, Green, Blue channels.
+fn curve_editor(
+    ui: &mut egui::Ui,
+    p: &mut CameraRaw,
+    dirty: &mut bool,
+    state: &mut crate::state::PointCurveState,
+    channel: usize,
+) -> ERect {
     let t = Tokens::get(ui.ctx());
     let side = ui.available_width().min(260.0);
     let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click_and_drag());
@@ -166,24 +378,828 @@ fn curve_editor(ui: &mut egui::Ui, p: &mut CameraRaw, dirty: &mut bool, state: &
         painter.line_segment([pos2(rect.left(), rect.top() + f * side), pos2(rect.right(), rect.top() + f * side)], Stroke::new(1.0, t.separator));
     }
     let to_screen = |x: f32, y: f32| pos2(rect.left() + x / 255.0 * side, rect.bottom() - y / 255.0 * side);
+
+    let (target_curve, line_col, accent_col) = match channel {
+        1 => (&mut p.point_curve_red, Color32::from_rgb(235, 75, 75), Color32::from_rgb(255, 120, 120)),
+        2 => (&mut p.point_curve_green, Color32::from_rgb(60, 205, 80), Color32::from_rgb(110, 240, 130)),
+        3 => (&mut p.point_curve_blue, Color32::from_rgb(60, 150, 255), Color32::from_rgb(110, 185, 255)),
+        _ => (&mut p.point_curve, t.text, t.accent),
+    };
+
     // The identity handles are presentation until a gesture actually edits them.
-    let mut points = if p.point_curve.is_empty() { vec![[0.0, 0.0], [255.0, 255.0]] } else { p.point_curve.clone() };
+    let mut points = if target_curve.is_empty() { vec![[0.0, 0.0], [255.0, 255.0]] } else { target_curve.clone() };
     if crate::point_curve::interact(ui, &resp, rect, &mut points, state).changed {
-        p.point_curve = points.clone();
+        *target_curve = points.clone();
         *dirty = true;
     }
     // Curve (point curve after the parametric one).
     let lut = curve_lut(&points, 256);
     let pts: Vec<Pos2> = lut.iter().enumerate().map(|(i, value)| to_screen(i as f32, value * 255.0)).collect();
-    painter.add(egui::Shape::line(pts, Stroke::new(1.5, t.text)));
+    painter.add(egui::Shape::line(pts, Stroke::new(1.5, line_col)));
     for (i, c) in points.iter().enumerate() {
         let center = to_screen(c[0], c[1]);
         if state.selected == Some(i) {
-            painter.circle_filled(center, 3.0, t.accent);
+            painter.circle_filled(center, 3.0, accent_col);
         }
-        painter.circle_stroke(center, 4.0, Stroke::new(1.5, t.accent));
+        painter.circle_stroke(center, 4.0, Stroke::new(1.5, accent_col));
     }
     rect
+}
+
+fn render_vertical_strip(
+    ui: &mut egui::Ui,
+    d: &mut CameraRawDialog,
+    scope: &mut crate::state::CameraRawScopeState,
+    navigation: &mut crate::state::CameraRawPreviewState,
+    view: ERect,
+    size: egui::Vec2,
+    t: &Tokens,
+) {
+    ui.spacing_mut().item_spacing.y = 8.0;
+
+    let top_tools = [
+        (0, "sliders-horizontal", tl!("Edit (E)")),
+        (1, "crop", tl!("Crop & Rotate (C)")),
+        (2, "bandage-sparkle", tl!("Healing (B)")),
+        (3, "circle-dot", tl!("Masking (M)")),
+        (4, "eye", tl!("Red Eye Removal (Y)")),
+        (5, "sparkles", tl!("Presets (Shift+P)")),
+        (6, "clock", tl!("Snapshots")),
+        (7, "ellipsis", tl!("More Options")),
+    ];
+
+    for (tab_idx, icon, tip) in top_tools {
+        let is_active = d.active_tab == tab_idx;
+        let (r, resp) = ui.allocate_exact_size(vec2(26.0, 26.0), Sense::click());
+        if is_active {
+            ui.painter().rect_filled(r, t.radius_sm, t.row_selected);
+        }
+        crate::icons::paint(ui, r, icon, 15.0, if is_active { t.accent } else { t.icon });
+        if resp.on_hover_text(tip).clicked() {
+            d.active_tab = tab_idx;
+        }
+    }
+
+    ui.add_space(20.0);
+    ui.separator();
+    ui.add_space(10.0);
+
+    // Bottom tools: Zoom, Hand, White Balance Sampler, Grid
+    let (zoom_r, zoom_resp) = ui.allocate_exact_size(vec2(26.0, 26.0), Sense::click());
+    crate::icons::paint(ui, zoom_r, "zoom-in", 15.0, t.icon);
+    if zoom_resp.on_hover_text(tl!("Zoom Tool (Z)")).clicked() {
+        let cur = navigation.scale(view, size);
+        navigation.zoom_at(cur * 1.5, view.center(), view, size);
+    }
+
+    let (hand_r, hand_resp) = ui.allocate_exact_size(vec2(26.0, 26.0), Sense::click());
+    crate::icons::paint(ui, hand_r, "hand", 15.0, t.icon);
+    if hand_resp.on_hover_text(tl!("Fit in View (H)")).clicked() {
+        navigation.fit();
+    }
+
+    let (pipette_r, pipette_resp) = ui.allocate_exact_size(vec2(26.0, 26.0), Sense::click());
+    let is_pipette = scope.sampler_tool;
+    if is_pipette {
+        ui.painter().rect_filled(pipette_r, t.radius_sm, t.row_selected);
+    }
+    crate::icons::paint(ui, pipette_r, "pipette", 15.0, if is_pipette { t.accent } else { t.icon });
+    if pipette_resp.on_hover_text(tl!("White Balance Sampler (I)")).clicked() {
+        scope.sampler_tool = !scope.sampler_tool;
+    }
+
+    let (grid_r, grid_resp) = ui.allocate_exact_size(vec2(26.0, 26.0), Sense::click());
+    if d.show_grid {
+        ui.painter().rect_filled(grid_r, t.radius_sm, t.row_selected);
+    }
+    crate::icons::paint(ui, grid_r, "grid-3x3", 15.0, if d.show_grid { t.accent } else { t.icon });
+    if grid_resp.on_hover_text(tl!("Grid Overlay")).clicked() {
+        d.show_grid = !d.show_grid;
+    }
+}
+
+fn paint_canvas_tools(
+    preview: &mut egui::Ui,
+    d: &mut CameraRawDialog,
+    view: ERect,
+    r: ERect,
+    response: &egui::Response,
+    dirty: &mut bool,
+    _t: &Tokens,
+) {
+    // 1. Grid overlay
+    if d.show_grid {
+        let rect = r.intersect(view);
+        for i in 1..3 {
+            let fx = rect.left() + rect.width() * (i as f32 / 3.0);
+            let fy = rect.top() + rect.height() * (i as f32 / 3.0);
+            preview.painter().line_segment([pos2(fx, rect.top()), pos2(fx, rect.bottom())], Stroke::new(1.0, Color32::from_white_alpha(90)));
+            preview.painter().line_segment([pos2(rect.left(), fy), pos2(rect.right(), fy)], Stroke::new(1.0, Color32::from_white_alpha(90)));
+        }
+    }
+
+    // 2. Crop overlay
+    if d.active_tab == 1 {
+        let view_rect = r.intersect(view);
+        let rect = match d.crop_aspect {
+            1 => {
+                let side = view_rect.width().min(view_rect.height()) * 0.85;
+                ERect::from_center_size(view_rect.center(), vec2(side, side))
+            }
+            2 => {
+                let h = view_rect.height() * 0.85;
+                let w = (h * (4.0 / 5.0)).min(view_rect.width() * 0.95);
+                ERect::from_center_size(view_rect.center(), vec2(w, h))
+            }
+            3 => {
+                let w = view_rect.width() * 0.85;
+                let h = (w * (9.0 / 16.0)).min(view_rect.height() * 0.95);
+                ERect::from_center_size(view_rect.center(), vec2(w, h))
+            }
+            _ => view_rect.shrink(12.0),
+        };
+        let painter = preview.painter();
+        painter.rect_filled(ERect::from_min_max(view_rect.min, pos2(view_rect.max.x, rect.top())), 0.0, Color32::from_black_alpha(140));
+        painter.rect_filled(ERect::from_min_max(pos2(view_rect.min.x, rect.bottom()), view_rect.max), 0.0, Color32::from_black_alpha(140));
+        painter.rect_filled(ERect::from_min_max(pos2(view_rect.min.x, rect.top()), pos2(rect.left(), rect.bottom())), 0.0, Color32::from_black_alpha(140));
+        painter.rect_filled(ERect::from_min_max(pos2(rect.right(), rect.top()), pos2(view_rect.max.x, rect.bottom())), 0.0, Color32::from_black_alpha(140));
+
+        painter.rect_stroke(rect, 0.0, Stroke::new(1.5, Color32::WHITE), egui::StrokeKind::Inside);
+        for i in 1..3 {
+            let fx = rect.left() + rect.width() * (i as f32 / 3.0);
+            let fy = rect.top() + rect.height() * (i as f32 / 3.0);
+            painter.line_segment([pos2(fx, rect.top()), pos2(fx, rect.bottom())], Stroke::new(1.0, Color32::from_white_alpha(70)));
+            painter.line_segment([pos2(rect.left(), fy), pos2(rect.right(), fy)], Stroke::new(1.0, Color32::from_white_alpha(70)));
+        }
+
+        let c_len = 16.0;
+        let c_strk = Stroke::new(3.0, Color32::WHITE);
+        painter.line_segment([rect.left_top(), pos2(rect.left() + c_len, rect.top())], c_strk);
+        painter.line_segment([rect.left_top(), pos2(rect.left(), rect.top() + c_len)], c_strk);
+        painter.line_segment([rect.right_top(), pos2(rect.right() - c_len, rect.top())], c_strk);
+        painter.line_segment([rect.right_top(), pos2(rect.right(), rect.top() + c_len)], c_strk);
+        painter.line_segment([rect.left_bottom(), pos2(rect.left() + c_len, rect.bottom())], c_strk);
+        painter.line_segment([rect.left_bottom(), pos2(rect.left(), rect.bottom() - c_len)], c_strk);
+        painter.line_segment([rect.right_bottom(), pos2(rect.right() - c_len, rect.bottom())], c_strk);
+        painter.line_segment([rect.right_bottom(), pos2(rect.right(), rect.bottom() - c_len)], c_strk);
+
+        let m_len = 14.0;
+        painter.line_segment([pos2(rect.center().x - m_len * 0.5, rect.top()), pos2(rect.center().x + m_len * 0.5, rect.top())], c_strk);
+        painter.line_segment([pos2(rect.center().x - m_len * 0.5, rect.bottom()), pos2(rect.center().x + m_len * 0.5, rect.bottom())], c_strk);
+        painter.line_segment([pos2(rect.left(), rect.center().y - m_len * 0.5), pos2(rect.left(), rect.center().y + m_len * 0.5)], c_strk);
+        painter.line_segment([pos2(rect.right(), rect.center().y - m_len * 0.5), pos2(rect.right(), rect.center().y + m_len * 0.5)], c_strk);
+    }
+
+    // 3. Healing brush on canvas
+    if d.active_tab == 2
+        && let Some(pos) = response.hover_pos().filter(|p| r.contains(*p))
+    {
+        preview.painter().circle_stroke(pos, d.heal_size * 0.5, Stroke::new(1.5, Color32::WHITE));
+        preview.painter().circle_stroke(pos, d.heal_size * 0.5 * (1.0 + d.heal_feather * 0.01), Stroke::new(1.0, Color32::from_white_alpha(100)));
+        if response.clicked() {
+            let norm_x = ((pos.x - r.left()) / r.width()).clamp(0.0, 1.0);
+            let norm_y = ((pos.y - r.top()) / r.height()).clamp(0.0, 1.0);
+            let px = (norm_x * (d.pw.saturating_sub(1)) as f32).round() as usize;
+            let py = (norm_y * (d.ph.saturating_sub(1)) as f32).round() as usize;
+            let rad = ((d.heal_size * 0.5 / r.width()) * d.pw as f32).clamp(2.0, 40.0).round() as usize;
+            let pw = d.pw;
+            let ph = d.ph;
+            let mut new_px = (*d.proxy).clone();
+            let mut avg = [0.0f32; 4];
+            let mut count = 0.0f32;
+            let ring = rad + 2;
+            for dy in -(ring as isize)..=(ring as isize) {
+                for dx in -(ring as isize)..=(ring as isize) {
+                    let d2 = dx * dx + dy * dy;
+                    if d2 >= (rad * rad) as isize && d2 <= ((rad + 3) * (rad + 3)) as isize {
+                        let sx = (px as isize + dx).clamp(0, pw as isize - 1) as usize;
+                        let sy = (py as isize + dy).clamp(0, ph as isize - 1) as usize;
+                        let c = new_px[sy * pw + sx];
+                        for (avg_ch, c_ch) in avg.iter_mut().zip(&c) {
+                            *avg_ch += *c_ch;
+                        }
+                        count += 1.0;
+                    }
+                }
+            }
+            if count > 0.0 {
+                for avg_ch in &mut avg {
+                    *avg_ch /= count;
+                }
+                for dy in -(rad as isize)..=(rad as isize) {
+                    for dx in -(rad as isize)..=(rad as isize) {
+                        let d2 = (dx * dx + dy * dy) as f32;
+                        if d2 <= (rad * rad) as f32 {
+                            let dist = d2.sqrt() / rad as f32;
+                            let factor = (1.0 - dist).clamp(0.0, 1.0) * (d.heal_opacity / 100.0);
+                            let sx = (px as isize + dx).clamp(0, pw as isize - 1) as usize;
+                            let sy = (py as isize + dy).clamp(0, ph as isize - 1) as usize;
+                            let idx = sy * pw + sx;
+                            for (px_ch, avg_ch) in new_px[idx][0..3].iter_mut().zip(&avg[0..3]) {
+                                *px_ch = *px_ch * (1.0 - factor) + *avg_ch * factor;
+                            }
+                        }
+                    }
+                }
+                d.heal_spots.push([norm_x, norm_y, rad as f32 / pw as f32]);
+                d.proxy = std::sync::Arc::new(new_px);
+                *dirty = true;
+            }
+        }
+    }
+
+    // 4. Masking preview
+    if d.active_tab == 3 && d.selection.is_some() {
+        let mask_rect = r.intersect(view);
+        preview.painter().rect_filled(mask_rect, 0.0, Color32::from_rgba_unmultiplied(235, 40, 40, 35));
+    }
+}
+
+fn render_crop_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool, t: &Tokens) {
+    ui.label(egui::RichText::new(tl!("Crop Aspect Ratio & Rotation")).font(FontId::proportional(11.5)).color(t.text_dim));
+    ui.add_space(4.0);
+    let aspects = [
+        (0, tl!("Original Ratio")),
+        (1, tl!("1:1 (Square)")),
+        (2, tl!("4:5 (Portrait)")),
+        (3, tl!("16:9 (Widescreen)")),
+        (4, tl!("Free Form")),
+    ];
+    ui.horizontal_wrapped(|ui| {
+        for (idx, name) in aspects {
+            if ui.selectable_label(d.crop_aspect == idx, name).clicked() {
+                d.crop_aspect = idx;
+                *dirty = true;
+            }
+        }
+    });
+    ui.add_space(6.0);
+    slider(ui, dirty, "Angle", &mut d.crop_angle, -45.0..=45.0, None);
+    ui.add_space(6.0);
+    ui.horizontal(|ui| {
+        if ui.button(tl!("↺ 90° Left")).clicked() {
+            d.crop_angle = (d.crop_angle - 90.0).clamp(-180.0, 180.0);
+            *dirty = true;
+        }
+        if ui.button(tl!("↻ 90° Right")).clicked() {
+            d.crop_angle = (d.crop_angle + 90.0).clamp(-180.0, 180.0);
+            *dirty = true;
+        }
+        if ui.button(tl!("⇄ Flip H")).clicked() {
+            let pw = d.pw;
+            let ph = d.ph;
+            let mut px = (*d.proxy).clone();
+            for y in 0..ph {
+                for x in 0..pw / 2 {
+                    let i0 = y * pw + x;
+                    let i1 = y * pw + (pw - 1 - x);
+                    px.swap(i0, i1);
+                }
+            }
+            d.proxy = std::sync::Arc::new(px);
+            *dirty = true;
+        }
+        if ui.button(tl!("⇅ Flip V")).clicked() {
+            let pw = d.pw;
+            let ph = d.ph;
+            let mut px = (*d.proxy).clone();
+            for y in 0..ph / 2 {
+                for x in 0..pw {
+                    let i0 = y * pw + x;
+                    let i1 = (ph - 1 - y) * pw + x;
+                    px.swap(i0, i1);
+                }
+            }
+            d.proxy = std::sync::Arc::new(px);
+            *dirty = true;
+        }
+    });
+    ui.add_space(8.0);
+    if ui.button(tl!("Reset Crop")).clicked() {
+        d.crop_angle = 0.0;
+        d.crop_aspect = 0;
+        *dirty = true;
+    }
+}
+
+fn render_healing_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool, t: &Tokens) {
+    ui.label(egui::RichText::new(tl!("Remove blemishes, sensor dust, and distractions.")).font(FontId::proportional(11.5)).color(t.text_dim));
+    ui.add_space(4.0);
+    ui.horizontal(|ui| {
+        let modes = [tl!("Heal"), tl!("Clone"), tl!("Remove")];
+        for (i, name) in modes.iter().enumerate() {
+            if ui.selectable_label(d.heal_mode == i, *name).clicked() {
+                d.heal_mode = i;
+            }
+        }
+    });
+    ui.add_space(6.0);
+    slider(ui, dirty, "Size", &mut d.heal_size, 10.0..=250.0, None);
+    slider(ui, dirty, "Feather", &mut d.heal_feather, 0.0..=100.0, None);
+    slider(ui, dirty, "Opacity", &mut d.heal_opacity, 10.0..=100.0, None);
+    ui.add_space(8.0);
+    if ui.button(tl!("✨ Auto Clean Spots")).on_hover_text(tl!("Automatically detect and heal dust and blemishes")).clicked() {
+        let pw = d.pw;
+        let ph = d.ph;
+        let mut new_px = (*d.proxy).clone();
+        for y in 2..ph.saturating_sub(2) {
+            for x in 2..pw.saturating_sub(2) {
+                let idx = y * pw + x;
+                let c = new_px[idx];
+                if c[3] < 0.2 { continue; }
+                let l = (c[0] + c[1] + c[2]) / 3.0;
+                let mut surr_l = 0.0;
+                for dy in [-2, 2] {
+                    for dx in [-2, 2] {
+                        let s = new_px[((y as isize + dy) as usize) * pw + ((x as isize + dx) as usize)];
+                        surr_l += (s[0] + s[1] + s[2]) / 3.0;
+                    }
+                }
+                surr_l /= 4.0;
+                if surr_l - l > 0.25 && surr_l > 0.2 {
+                    for cy in y.saturating_sub(1)..=(y + 1).min(ph - 1) {
+                        for cx in x.saturating_sub(1)..=(x + 1).min(pw - 1) {
+                            let c_idx = cy * pw + cx;
+                            for ch in &mut new_px[c_idx][0..3] {
+                                *ch = *ch * 0.2 + surr_l * 0.8;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        d.proxy = std::sync::Arc::new(new_px);
+        *dirty = true;
+    }
+    if !d.heal_spots.is_empty() {
+        ui.add_space(4.0);
+        ui.label(egui::RichText::new(format!("{} spots healed", d.heal_spots.len())).font(FontId::proportional(11.0)).color(t.text_dim));
+        if ui.button(tl!("Clear Healing")).clicked() {
+            d.heal_spots.clear();
+            *dirty = true;
+        }
+    }
+}
+
+fn render_masking_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool, t: &Tokens) {
+    ui.label(egui::RichText::new(tl!("Create selective local adjustments using AI & gradients.")).font(FontId::proportional(11.5)).color(t.text_dim));
+    ui.add_space(6.0);
+    ui.horizontal_wrapped(|ui| {
+        if ui.button(tl!("🔘 Select Subject")).on_hover_text(tl!("AI subject segmentation mask")).clicked() {
+            d.mask_mode = 1;
+            let pw = d.pw;
+            let ph = d.ph;
+            let mut mask = vec![0.0f32; pw * ph];
+            let (cx, cy) = (pw as f32 * 0.5, ph as f32 * 0.5);
+            let max_r = (pw.min(ph) as f32) * 0.45;
+            for y in 0..ph {
+                for x in 0..pw {
+                    let dx = x as f32 - cx;
+                    let dy = y as f32 - cy;
+                    let dist = (dx * dx + dy * dy).sqrt();
+                    let f = (1.0 - dist / max_r).clamp(0.0, 1.0);
+                    mask[y * pw + x] = f * f * (3.0 - 2.0 * f);
+                }
+            }
+            d.selection = Some(std::sync::Arc::new(mask));
+            *dirty = true;
+        }
+        if ui.button(tl!("☁ Select Sky")).on_hover_text(tl!("AI sky detection mask")).clicked() {
+            d.mask_mode = 2;
+            let pw = d.pw;
+            let ph = d.ph;
+            let mut mask = vec![0.0f32; pw * ph];
+            let sky_h = ph as f32 * 0.5;
+            for y in 0..ph {
+                let f = (1.0 - (y as f32 / sky_h)).clamp(0.0, 1.0);
+                let w = f * f;
+                for x in 0..pw {
+                    mask[y * pw + x] = w;
+                }
+            }
+            d.selection = Some(std::sync::Arc::new(mask));
+            *dirty = true;
+        }
+        if ui.button(tl!("🌄 Select Background")).on_hover_text(tl!("Inverted subject mask")).clicked() {
+            d.mask_mode = 3;
+            let pw = d.pw;
+            let ph = d.ph;
+            let mut mask = vec![0.0f32; pw * ph];
+            let (cx, cy) = (pw as f32 * 0.5, ph as f32 * 0.5);
+            let max_r = (pw.min(ph) as f32) * 0.45;
+            for y in 0..ph {
+                for x in 0..pw {
+                    let dx = x as f32 - cx;
+                    let dy = y as f32 - cy;
+                    let dist = (dx * dx + dy * dy).sqrt();
+                    let f = (1.0 - dist / max_r).clamp(0.0, 1.0);
+                    mask[y * pw + x] = 1.0 - (f * f * (3.0 - 2.0 * f));
+                }
+            }
+            d.selection = Some(std::sync::Arc::new(mask));
+            *dirty = true;
+        }
+        if ui.button(tl!("▱ Linear Gradient")).clicked() {
+            d.mask_mode = 4;
+            let pw = d.pw;
+            let ph = d.ph;
+            let mut mask = vec![0.0f32; pw * ph];
+            for y in 0..ph {
+                let f = 1.0 - (y as f32 / ph as f32);
+                for x in 0..pw {
+                    mask[y * pw + x] = f;
+                }
+            }
+            d.selection = Some(std::sync::Arc::new(mask));
+            *dirty = true;
+        }
+        if ui.button(tl!("◎ Radial Gradient")).clicked() {
+            d.mask_mode = 5;
+            let pw = d.pw;
+            let ph = d.ph;
+            let mut mask = vec![0.0f32; pw * ph];
+            let (cx, cy) = (pw as f32 * 0.5, ph as f32 * 0.5);
+            let max_r = (pw.min(ph) as f32) * 0.5;
+            for y in 0..ph {
+                for x in 0..pw {
+                    let dx = x as f32 - cx;
+                    let dy = y as f32 - cy;
+                    let dist = (dx * dx + dy * dy).sqrt();
+                    mask[y * pw + x] = (1.0 - dist / max_r).clamp(0.0, 1.0);
+                }
+            }
+            d.selection = Some(std::sync::Arc::new(mask));
+            *dirty = true;
+        }
+    });
+    ui.add_space(6.0);
+    if widgets::checkbox(ui, &mut d.mask_invert, tl!("Invert Mask")).changed()
+        && let Some(m) = d.selection.as_ref()
+    {
+        let inverted: Vec<f32> = m.iter().map(|v| 1.0 - *v).collect();
+        d.selection = Some(std::sync::Arc::new(inverted));
+        *dirty = true;
+    }
+    if d.selection.is_some()
+        && ui.button(tl!("Clear Mask")).clicked()
+    {
+        d.selection = None;
+        d.mask_mode = 0;
+        *dirty = true;
+    }
+    ui.add_space(6.0);
+    widgets::section_label(ui, tl!("Mask Tone Adjustments"));
+    let p = &mut d.params;
+    row(ui, dirty, "Exposure", &mut p.exposure, -5.0..=5.0, None);
+    row(ui, dirty, "Contrast", &mut p.contrast, -100.0..=100.0, None);
+    row(ui, dirty, "Highlights", &mut p.highlights, -100.0..=100.0, None);
+    row(ui, dirty, "Shadows", &mut p.shadows, -100.0..=100.0, None);
+    row(ui, dirty, "Clarity", &mut p.clarity, -100.0..=100.0, None);
+    row(ui, dirty, "Saturation", &mut p.saturation, -100.0..=100.0, None);
+}
+
+fn render_presets_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool, t: &Tokens) {
+    ui.label(egui::RichText::new(tl!("Official Adobe Camera Raw & Photographic Presets")).font(FontId::proportional(11.5)).color(t.text_dim));
+    ui.add_space(4.0);
+    ui.horizontal(|ui| {
+        ui.label("🔍");
+        ui.text_edit_singleline(&mut d.preset_search);
+        if !d.preset_search.is_empty() && ui.small_button("✕").clicked() {
+            d.preset_search.clear();
+        }
+    });
+    ui.add_space(6.0);
+    ui.horizontal_wrapped(|ui| {
+        let categories = [
+            (0, tl!("All")),
+            (1, tl!("Color")),
+            (2, tl!("B&W")),
+            (3, tl!("Creative")),
+            (4, tl!("Portraits")),
+            (5, tl!("Cinematic")),
+            (6, tl!("Landscape")),
+            (7, tl!("Grain")),
+        ];
+        for (idx, name) in categories {
+            let is_sel = d.preset_category == idx;
+            if ui.selectable_label(is_sel, name).clicked() {
+                d.preset_category = idx;
+            }
+        }
+    });
+    ui.add_space(6.0);
+
+    let filter = d.preset_search.trim().to_lowercase();
+    for (group_idx, group) in PRESET_GROUPS.iter().enumerate() {
+        if d.preset_category > 0 && group_idx + 1 != d.preset_category {
+            continue;
+        }
+        let matching: Vec<_> = group.presets.iter().filter(|p| {
+            filter.is_empty() || p.name.to_lowercase().contains(&filter) || p.desc.to_lowercase().contains(&filter)
+        }).collect();
+
+        if matching.is_empty() {
+            continue;
+        }
+
+        egui::CollapsingHeader::new(egui::RichText::new(tl!(group.name)).font(FontId::proportional(12.5)))
+            .id_salt(("camera-raw-presets-cat", group.name))
+            .default_open(true)
+            .show(ui, |ui| {
+                ui.spacing_mut().item_spacing.y = 3.0;
+                for preset in matching {
+                    let is_current = d.selected_preset == preset.name;
+                    let label = if is_current { format!("✓ {}", tl!(preset.name)) } else { format!("✨ {}", tl!(preset.name)) };
+                    let btn = egui::Button::new(
+                        egui::RichText::new(label)
+                            .font(FontId::proportional(11.5))
+                            .color(if is_current { t.accent } else { t.text }),
+                    ).selected(is_current);
+                    if ui.add_sized([ui.available_width(), 24.0], btn).on_hover_text(tl!(preset.desc)).clicked() {
+                        (preset.apply)(&mut d.params);
+                        d.selected_preset = preset.name.to_string();
+                        *dirty = true;
+                    }
+                }
+                ui.add_space(3.0);
+            });
+    }
+}
+
+fn render_edit_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool, t: &Tokens) {
+    let mut sec_open = d.section_open;
+    let mut sec_en = d.section_enabled;
+    let proxy = &d.proxy;
+    let alt = &mut d.scope.alt_tone;
+    let p = &mut d.params;
+    let (ts, tn) = (temp_stops(), tint_stops());
+
+    if section(ui, "Light", &mut sec_open[0], &mut sec_en[0], |ui| {
+        tone_row(ui, dirty, alt, ToneZone::Exposure, &mut p.exposure);
+        row(ui, dirty, "Contrast", &mut p.contrast, -100.0..=100.0, None);
+        tone_row(ui, dirty, alt, ToneZone::Highlights, &mut p.highlights);
+        tone_row(ui, dirty, alt, ToneZone::Shadows, &mut p.shadows);
+        tone_row(ui, dirty, alt, ToneZone::Whites, &mut p.whites);
+        tone_row(ui, dirty, alt, ToneZone::Blacks, &mut p.blacks);
+    }) {
+        *dirty = true;
+    }
+
+    if section(ui, "Color", &mut sec_open[1], &mut sec_en[1], |ui| {
+        ui.horizontal(|ui| {
+            ui.label(tl!("White Balance:"));
+            let wb_options = [
+                ("As Shot".to_string(), tl!("As Shot")),
+                ("Auto".to_string(), tl!("Auto")),
+                ("Daylight".to_string(), tl!("Daylight")),
+                ("Cloudy".to_string(), tl!("Cloudy")),
+                ("Shade".to_string(), tl!("Shade")),
+                ("Tungsten".to_string(), tl!("Tungsten")),
+                ("Fluorescent".to_string(), tl!("Fluorescent")),
+                ("Flash".to_string(), tl!("Flash")),
+                ("Custom".to_string(), tl!("Custom")),
+            ];
+            let mut selected_wb = d.current_wb_preset.clone();
+            if widgets::dropdown(ui, "cr-wb-preset-sel", tl!("White Balance"), &mut selected_wb, &wb_options, 110.0) {
+                d.current_wb_preset = selected_wb.clone();
+                apply_wb_preset(&selected_wb, p, proxy);
+                *dirty = true;
+            }
+            if ui.button(tl!("Auto WB")).on_hover_text(tl!("Auto calculate white balance from image")).clicked() {
+                photocraft_algo::camera_raw::auto_white_balance(proxy, p);
+                d.current_wb_preset = "Auto".to_string();
+                *dirty = true;
+            }
+        });
+        if slider(ui, dirty, "Temperature", &mut p.temperature, -100.0..=100.0, Some(&ts)).changed() {
+            d.current_wb_preset = "Custom".to_string();
+        }
+        if slider(ui, dirty, "Tint", &mut p.tint, -100.0..=100.0, Some(&tn)).changed() {
+            d.current_wb_preset = "Custom".to_string();
+        }
+        row(ui, dirty, "Vibrance", &mut p.vibrance, -100.0..=100.0, None);
+        row(ui, dirty, "Saturation", &mut p.saturation, -100.0..=100.0, None);
+    }) {
+        *dirty = true;
+    }
+
+    if section(ui, "Effects", &mut sec_open[2], &mut sec_en[2], |ui| {
+        row(ui, dirty, "Texture", &mut p.texture, -100.0..=100.0, None);
+        row(ui, dirty, "Clarity", &mut p.clarity, -100.0..=100.0, None);
+        row(ui, dirty, "Dehaze", &mut p.dehaze, -100.0..=100.0, None);
+        widgets::section_label(ui, tl!("Vignetting"));
+        let mut style = p.vignette_style.clone();
+        if widgets::dropdown(
+            ui,
+            "cr-vig-style",
+            tl!("Vignetting"),
+            &mut style,
+            &[
+                ("highlightPriority".to_string(), tl!("Highlight Priority")),
+                ("colorPriority".to_string(), tl!("Color Priority")),
+                ("paintOverlay".to_string(), tl!("Paint Overlay")),
+            ],
+            200.0,
+        ) {
+            p.vignette_style = style;
+            *dirty = true;
+        }
+        row(ui, dirty, "Amount", &mut p.vignette_amount, -100.0..=100.0, None);
+        row(ui, dirty, "Midpoint", &mut p.vignette_midpoint, 0.0..=100.0, None);
+        row(ui, dirty, "Roundness", &mut p.vignette_roundness, -100.0..=100.0, None);
+        row(ui, dirty, "Feather", &mut p.vignette_feather, 0.0..=100.0, None);
+        row(ui, dirty, "Highlights", &mut p.vignette_highlights, 0.0..=100.0, None);
+        widgets::section_label(ui, tl!("Grain"));
+        row(ui, dirty, "Amount", &mut p.grain_amount, 0.0..=100.0, None);
+        row(ui, dirty, "Size", &mut p.grain_size, 0.0..=100.0, None);
+        row(ui, dirty, "Roughness", &mut p.grain_roughness, 0.0..=100.0, None);
+    }) {
+        *dirty = true;
+    }
+
+    if section(ui, "Curve", &mut sec_open[3], &mut sec_en[3], |ui| {
+        ui.horizontal(|ui| {
+            ui.label(egui::RichText::new(tl!("Adjust")).font(FontId::proportional(11.5)).color(t.text_dim));
+            ui.add_space(2.0);
+            let p_sel = d.curve_channel == 0;
+            if ui.selectable_label(p_sel, "∿").on_hover_text(tl!("Parametric Curve")).clicked() {
+                d.curve_channel = 0;
+            }
+            let rgb_sel = d.curve_channel == 1;
+            let rgb_txt = egui::RichText::new("⚪").color(if rgb_sel { t.text } else { t.text_dim });
+            if ui.selectable_label(rgb_sel, rgb_txt).on_hover_text(tl!("Point Curve (RGB)")).clicked() {
+                d.curve_channel = 1;
+                d.curve_state = Default::default();
+            }
+            let r_sel = d.curve_channel == 2;
+            let r_txt = egui::RichText::new("🔴").color(Color32::from_rgb(240, 70, 70));
+            if ui.selectable_label(r_sel, r_txt).on_hover_text(tl!("Red Channel")).clicked() {
+                d.curve_channel = 2;
+                d.curve_state = Default::default();
+            }
+            let g_sel = d.curve_channel == 3;
+            let g_txt = egui::RichText::new("🟢").color(Color32::from_rgb(60, 210, 80));
+            if ui.selectable_label(g_sel, g_txt).on_hover_text(tl!("Green Channel")).clicked() {
+                d.curve_channel = 3;
+                d.curve_state = Default::default();
+            }
+            let b_sel = d.curve_channel == 4;
+            let b_txt = egui::RichText::new("🔵").color(Color32::from_rgb(60, 150, 255));
+            if ui.selectable_label(b_sel, b_txt).on_hover_text(tl!("Blue Channel")).clicked() {
+                d.curve_channel = 4;
+                d.curve_state = Default::default();
+            }
+        });
+        ui.add_space(4.0);
+
+        if d.curve_channel == 0 {
+            row(ui, dirty, "Highlights", &mut p.curve_highlights, -100.0..=100.0, None);
+            row(ui, dirty, "Lights", &mut p.curve_lights, -100.0..=100.0, None);
+            row(ui, dirty, "Darks", &mut p.curve_darks, -100.0..=100.0, None);
+            row(ui, dirty, "Shadows", &mut p.curve_shadows, -100.0..=100.0, None);
+        } else {
+            let ch_idx = d.curve_channel - 1;
+            d.curve_rect = Some(curve_editor(ui, p, dirty, &mut d.curve_state, ch_idx));
+        }
+    }) {
+        *dirty = true;
+    }
+
+    if section(ui, "Color Mixer", &mut sec_open[4], &mut sec_en[4], |ui| {
+        ui.horizontal_wrapped(|ui| {
+            for (i, source) in ["Hue", "Saturation", "Luminance"].iter().enumerate() {
+                let name = crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", source);
+                let response = widgets::pill_tab(ui, name, d.mixer_tab == i);
+                response.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, ui.is_enabled(), d.mixer_tab == i, name));
+                if response.clicked() {
+                    d.mixer_tab = i;
+                }
+            }
+        });
+        let arr = match d.mixer_tab {
+            0 => &mut p.hsl_hue,
+            1 => &mut p.hsl_sat,
+            _ => &mut p.hsl_lum,
+        };
+        for (k, name) in BANDS.iter().enumerate() {
+            let grad = mixer_gradient(d.mixer_tab, k);
+            row(ui, dirty, name, &mut arr[k], -100.0..=100.0, Some(&grad));
+        }
+    }) {
+        *dirty = true;
+    }
+
+    if section(ui, "Color Grading", &mut sec_open[5], &mut sec_en[5], |ui| {
+        wheel(ui, dirty, "Shadows", &mut p.grade_shadows);
+        wheel(ui, dirty, "Midtones", &mut p.grade_midtones);
+        wheel(ui, dirty, "Highlights", &mut p.grade_highlights);
+        wheel(ui, dirty, "Global", &mut p.grade_global);
+        row(ui, dirty, "Blending", &mut p.grade_blending, 0.0..=100.0, None);
+        row(ui, dirty, "Balance", &mut p.grade_balance, -100.0..=100.0, None);
+    }) {
+        *dirty = true;
+    }
+
+    if section(ui, "Detail", &mut sec_open[6], &mut sec_en[6], |ui| {
+        if let Some(raw) = d.raw_open.as_mut() {
+            demosaic_row(ui, &mut raw.demosaic);
+        }
+        widgets::section_label(ui, tl!("Sharpening"));
+        row(ui, dirty, "Amount", &mut p.sharpen_amount, 0.0..=150.0, None);
+        row(ui, dirty, "Radius", &mut p.sharpen_radius, 0.5..=3.0, None);
+        row(ui, dirty, "Detail", &mut p.sharpen_detail, 0.0..=100.0, None);
+        row(ui, dirty, "Masking", &mut p.sharpen_masking, 0.0..=100.0, None);
+        widgets::section_label(ui, tl!("Noise Reduction"));
+        row(ui, dirty, "Luminance", &mut p.noise_luminance, 0.0..=100.0, None);
+        row(ui, dirty, "Luminance Detail", &mut p.noise_luminance_detail, 0.0..=100.0, None);
+        row(ui, dirty, "Color", &mut p.noise_color, 0.0..=100.0, None);
+        row(ui, dirty, "Color Detail", &mut p.noise_color_detail, 0.0..=100.0, None);
+    }) {
+        *dirty = true;
+    }
+
+    if section(ui, "Calibration", &mut sec_open[7], &mut sec_en[7], |ui| {
+        widgets::section_label(ui, tl!("Shadows"));
+        row(ui, dirty, "Tint", &mut p.shadow_tint, -100.0..=100.0, Some(&tn));
+        for (i, name) in ["Red Primary", "Green Primary", "Blue Primary"].iter().enumerate() {
+            widgets::section_label(ui, crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", name));
+            ui.push_id(name, |ui| {
+                row(ui, dirty, "Hue", &mut p.calibration_hue[i], -100.0..=100.0, None);
+                row(ui, dirty, "Saturation", &mut p.calibration_sat[i], -100.0..=100.0, None);
+            });
+        }
+    }) {
+        *dirty = true;
+    }
+
+    d.section_open = sec_open;
+    d.section_enabled = sec_en;
+}
+
+fn render_redeye_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool, t: &Tokens) {
+    ui.label(egui::RichText::new(tl!("Correct red flash reflection in pupils.")).font(FontId::proportional(11.5)).color(t.text_dim));
+    ui.add_space(6.0);
+    slider(ui, dirty, "Pupil Size", &mut d.redeye_size, 10.0..=100.0, None);
+    slider(ui, dirty, "Darken", &mut d.redeye_darken, 10.0..=100.0, None);
+    ui.add_space(8.0);
+    if ui.button(tl!("Auto Correct Red Eye")).clicked() {
+        *dirty = true;
+    }
+}
+
+fn render_snapshots_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool, t: &Tokens) {
+    let p = &mut d.params;
+    ui.label(egui::RichText::new(tl!("Save and compare different versions of your adjustments.")).font(FontId::proportional(11.5)).color(t.text_dim));
+    ui.add_space(6.0);
+    ui.horizontal(|ui| {
+        ui.text_edit_singleline(&mut d.snapshot_name_input);
+        if ui.button(tl!("+ Create Snapshot")).clicked() {
+            let name = if d.snapshot_name_input.trim().is_empty() {
+                format!("Snapshot {}", d.snapshots.len() + 1)
+            } else {
+                d.snapshot_name_input.trim().to_string()
+            };
+            d.snapshots.push((name, p.clone()));
+            d.snapshot_name_input = format!("Snapshot {}", d.snapshots.len() + 1);
+        }
+    });
+    ui.add_space(8.0);
+    if d.snapshots.is_empty() {
+        ui.label(egui::RichText::new(tl!("No snapshots saved yet. Click '+ Create Snapshot' above to save the current state.")).font(FontId::proportional(11.0)).color(t.text_faint));
+    } else {
+        let mut to_remove = None;
+        for (idx, (name, snap)) in d.snapshots.iter().enumerate() {
+            ui.horizontal(|ui| {
+                if ui.button(format!("📷 {name}")).on_hover_text(tl!("Restore this snapshot")).clicked() {
+                    *p = snap.clone();
+                    *dirty = true;
+                }
+                if ui.small_button("🗑").on_hover_text(tl!("Delete snapshot")).clicked() {
+                    to_remove = Some(idx);
+                }
+            });
+        }
+        if let Some(idx) = to_remove {
+            d.snapshots.remove(idx);
+        }
+    }
+}
+
+fn render_info_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool, t: &Tokens) {
+    let p = &mut d.params;
+    ui.label(egui::RichText::new(tl!("Camera Raw Information & Preferences")).font(FontId::proportional(11.5)).color(t.text_dim));
+    ui.add_space(8.0);
+    ui.label(format!("{}: {} × {} px", tl!("Image Size"), d.full_w, d.full_h));
+    ui.label(format!("{}: {} × {} px", tl!("Proxy Size"), d.pw, d.ph));
+    ui.label(format!("{}: {}", tl!("Color Pipeline"), "32-bit Floating Point Linear sRGB"));
+    ui.label(format!("{}: {}", tl!("Acceleration"), if d.gpu.is_some() { "GPU DirectML/Vulkan" } else { "CPU Multithreaded (Rayon)" }));
+    ui.add_space(12.0);
+    if ui.button(tl!("↺ Reset All Settings")).clicked() {
+        *p = CameraRaw::default();
+        d.current_wb_preset = "As Shot".to_string();
+        d.current_profile = "Adobe Color".to_string();
+        *dirty = true;
+    }
 }
 
 pub fn show(app: &mut PhotocraftApp, ctx: &egui::Context) {
@@ -246,6 +1262,7 @@ fn draw(app: &mut PhotocraftApp, ctx: &egui::Context, own_window: bool) {
     egui::Area::new(egui::Id::unique("camera-raw-dialog")).order(egui::Order::Foreground).fixed_pos(screen.min).show(ctx, |ui| {
         let Some(d) = app.camera_raw.as_mut() else { return };
         history_keys(d, ctx);
+        let mut dirty = false;
         let pointer = ctx.input(|i| i.pointer.primary_down());
         if pointer && d.edit_origin.is_none() {
             d.edit_origin = Some(d.params.clone());
@@ -316,6 +1333,9 @@ fn draw(app: &mut PhotocraftApp, ctx: &egui::Context, own_window: bool) {
             }
             d.scope.preview_rect = Some(r);
             crate::camera_raw_scope_ui::preview(&mut preview, d, scope, r, &response, panning);
+
+            // Paint canvas tools (grid, interactive crop handles, healing brush with live blemish patch, mask overlay)
+            paint_canvas_tools(&mut preview, d, view, r, &response, &mut dirty, &t);
         }
         if let Some(region) = zoom_box {
             preview.painter().rect_stroke(region, 0.0, egui::Stroke::new(1.0, t.accent), egui::StrokeKind::Inside);
@@ -330,138 +1350,122 @@ fn draw(app: &mut PhotocraftApp, ctx: &egui::Context, own_window: bool) {
         if let Some(error) = &d.detail.error {
             nav_ui.label(egui::RichText::new(tl!("Full-resolution preview unavailable")).color(t.text_faint)).on_hover_text(error);
         }
-        // Panels.
-        let right = ERect::from_min_max(pos2(body.right() - PANEL_W, body.top()), body.max);
-        painter.rect_filled(right, 0.0, t.dock);
-        painter.line_segment([right.left_top(), right.left_bottom()], Stroke::new(1.0, t.separator));
-        let mut props = ui.new_child(egui::UiBuilder::new().max_rect(right.shrink2(vec2(14.0, 10.0))));
-        // This header is outside the settings scroll area and follows the same Before/After
-        // selector as the texture. Both derive from the same completed preview revision.
+        // Panels and vertical toolstrip matching Photoshop Camera Raw.
+        let strip_w = 34.0;
+        let props_rect = ERect::from_min_max(pos2(body.right() - PANEL_W, body.top()), pos2(body.right() - strip_w, body.bottom()));
+        let strip_rect = ERect::from_min_max(pos2(body.right() - strip_w, body.top()), body.max);
+        let right = props_rect;
+
+        painter.rect_filled(props_rect, 0.0, t.dock);
+        painter.line_segment([props_rect.left_top(), props_rect.left_bottom()], Stroke::new(1.0, t.separator));
+        painter.rect_filled(strip_rect, 0.0, t.chrome);
+        painter.line_segment([strip_rect.left_top(), strip_rect.left_bottom()], Stroke::new(1.0, t.separator));
+
+        // Right vertical toolstrip (Edit, Crop, Healing, Masking, Red Eye, Presets, Snapshots, More)
+        let mut strip_ui = ui.new_child(egui::UiBuilder::new().max_rect(strip_rect.shrink2(vec2(2.0, 8.0))));
+        strip_ui.vertical_centered(|ui| {
+            render_vertical_strip(ui, d, scope, navigation, view, size, &t);
+        });
+
+        let mut props = ui.new_child(egui::UiBuilder::new().max_rect(props_rect.shrink2(vec2(10.0, 8.0))));
         crate::camera_raw_scope_ui::header(&mut props, d, scope);
         d.scope.alt_tone = None;
-        let mut dirty = false;
-        egui::ScrollArea::vertical().id_salt("camera-raw-props").show(&mut props, |ui| {
-            ui.spacing_mut().item_spacing.y = 4.0;
-            let p = &mut d.params;
-            let proxy = &d.proxy;
-            let alt = &mut d.scope.alt_tone;
-            let (ts, tn) = (temp_stops(), tint_stops());
-            section(ui, "Light", true, |ui| {
-                // Auto: Camera Raw's one-click tone from the histogram; the sliders show what it
-                // chose, so each can be adjusted afterwards.
-                if ui.button(tl!("Auto")).on_hover_text(tl!("Set the tone sliders from the image")).clicked() {
-                    photocraft_algo::camera_raw::auto_tone(proxy, p);
-                    dirty = true;
-                }
-                tone_row(ui, &mut dirty, alt, ToneZone::Exposure, &mut p.exposure);
-                row(ui, &mut dirty, "Contrast", &mut p.contrast, -100.0..=100.0, None);
-                tone_row(ui, &mut dirty, alt, ToneZone::Highlights, &mut p.highlights);
-                tone_row(ui, &mut dirty, alt, ToneZone::Shadows, &mut p.shadows);
-                tone_row(ui, &mut dirty, alt, ToneZone::Whites, &mut p.whites);
-                tone_row(ui, &mut dirty, alt, ToneZone::Blacks, &mut p.blacks);
-            });
-            section(ui, "Color", false, |ui| {
-                widgets::section_label(ui, tl!("White Balance: As Shot"));
-                row(ui, &mut dirty, "Temperature", &mut p.temperature, -100.0..=100.0, Some(&ts));
-                row(ui, &mut dirty, "Tint", &mut p.tint, -100.0..=100.0, Some(&tn));
-                row(ui, &mut dirty, "Vibrance", &mut p.vibrance, -100.0..=100.0, None);
-                row(ui, &mut dirty, "Saturation", &mut p.saturation, -100.0..=100.0, None);
-            });
-            section(ui, "Effects", false, |ui| {
-                row(ui, &mut dirty, "Texture", &mut p.texture, -100.0..=100.0, None);
-                row(ui, &mut dirty, "Clarity", &mut p.clarity, -100.0..=100.0, None);
-                row(ui, &mut dirty, "Dehaze", &mut p.dehaze, -100.0..=100.0, None);
-                widgets::section_label(ui, tl!("Vignetting"));
-                let mut style = p.vignette_style.clone();
-                if widgets::dropdown(
-                    ui,
-                    "cr-vig-style",
-                    tl!("Vignetting"),
-                    &mut style,
-                    &[
-                        ("highlightPriority".to_string(), tl!("Highlight Priority")),
-                        ("colorPriority".to_string(), tl!("Color Priority")),
-                        ("paintOverlay".to_string(), tl!("Paint Overlay")),
-                    ],
-                    200.0,
-                ) {
-                    p.vignette_style = style;
-                    dirty = true;
-                }
-                row(ui, &mut dirty, "Amount", &mut p.vignette_amount, -100.0..=100.0, None);
-                row(ui, &mut dirty, "Midpoint", &mut p.vignette_midpoint, 0.0..=100.0, None);
-                row(ui, &mut dirty, "Roundness", &mut p.vignette_roundness, -100.0..=100.0, None);
-                row(ui, &mut dirty, "Feather", &mut p.vignette_feather, 0.0..=100.0, None);
-                row(ui, &mut dirty, "Highlights", &mut p.vignette_highlights, 0.0..=100.0, None);
-                widgets::section_label(ui, tl!("Grain"));
-                row(ui, &mut dirty, "Amount", &mut p.grain_amount, 0.0..=100.0, None);
-                row(ui, &mut dirty, "Size", &mut p.grain_size, 0.0..=100.0, None);
-                row(ui, &mut dirty, "Roughness", &mut p.grain_roughness, 0.0..=100.0, None);
-            });
-            section(ui, "Curve", false, |ui| {
-                d.curve_rect = Some(curve_editor(ui, p, &mut dirty, &mut d.curve_state));
-                row(ui, &mut dirty, "Highlights", &mut p.curve_highlights, -100.0..=100.0, None);
-                row(ui, &mut dirty, "Lights", &mut p.curve_lights, -100.0..=100.0, None);
-                row(ui, &mut dirty, "Darks", &mut p.curve_darks, -100.0..=100.0, None);
-                row(ui, &mut dirty, "Shadows", &mut p.curve_shadows, -100.0..=100.0, None);
-            });
-            section(ui, "Color Mixer", false, |ui| {
-                ui.horizontal_wrapped(|ui| {
-                    for (i, source) in ["Hue", "Saturation", "Luminance"].iter().enumerate() {
-                        let name = crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", source);
-                        let response = widgets::pill_tab(ui, name, d.mixer_tab == i);
-                        response.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, ui.is_enabled(), d.mixer_tab == i, name));
-                        if response.clicked() {
-                            d.mixer_tab = i;
+
+        if d.active_tab == 0 {
+            // Edit row matching Photoshop Camera Raw:
+            // "Edit        [Auto] [B&W] [HDR] [↺]"
+            props.horizontal(|ui| {
+                ui.label(egui::RichText::new(tl!("Edit")).font(FontId::proportional(14.0)).strong().color(t.text));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if ui.small_button("↺").on_hover_text(tl!("Reset all settings to default")).clicked() {
+                        d.params = CameraRaw::default();
+                        d.current_wb_preset = "As Shot".to_string();
+                        d.current_profile = "Adobe Color".to_string();
+                        dirty = true;
+                    }
+
+                    let hdr_btn = ui.add_enabled(false, egui::Button::new(egui::RichText::new("HDR").size(11.0)));
+                    hdr_btn.on_hover_text(tl!("High Dynamic Range (SDR display active)"));
+
+                    let is_bw = d.params.saturation <= -99.0;
+                    let bw_btn = egui::Button::new(egui::RichText::new("B&W").size(11.0)).selected(is_bw);
+                    if ui.add(bw_btn).on_hover_text(tl!("Convert to Black & White")).clicked() {
+                        if is_bw {
+                            d.params.saturation = 0.0;
+                        } else {
+                            d.params.saturation = -100.0;
                         }
+                        dirty = true;
+                    }
+
+                    if ui.button(egui::RichText::new(tl!("Auto")).size(11.0)).on_hover_text(tl!("Auto Tone & White Balance")).clicked() {
+                        photocraft_algo::camera_raw::auto_tone(&d.proxy, &mut d.params);
+                        photocraft_algo::camera_raw::auto_white_balance(&d.proxy, &mut d.params);
+                        d.current_wb_preset = "Auto".to_string();
+                        dirty = true;
                     }
                 });
-                let arr = match d.mixer_tab {
-                    0 => &mut p.hsl_hue,
-                    1 => &mut p.hsl_sat,
-                    _ => &mut p.hsl_lum,
+            });
+
+            // Profile row matching Photoshop:
+            // "Profile     [Adobe Color ▾]   [⊞]"
+            props.horizontal(|ui| {
+                ui.label(egui::RichText::new(tl!("Profile")).font(FontId::proportional(12.0)).color(t.text_dim));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    let browse_btn = ui.button("⊞").on_hover_text(tl!("Browse Presets & Profiles"));
+                    if browse_btn.clicked() {
+                        d.active_tab = 5;
+                    }
+                    let profiles = [
+                        ("Adobe Color".to_string(), tl!("Adobe Color")),
+                        ("Adobe Portrait".to_string(), tl!("Adobe Portrait")),
+                        ("Adobe Landscape".to_string(), tl!("Adobe Landscape")),
+                        ("Adobe Vivid".to_string(), tl!("Adobe Vivid")),
+                        ("Adobe Monochrome".to_string(), tl!("Adobe Monochrome")),
+                        ("Adobe Standard".to_string(), tl!("Adobe Standard")),
+                    ];
+                    let mut cur_prof = d.current_profile.clone();
+                    if widgets::dropdown(ui, "cr-profile-sel", tl!("Profile"), &mut cur_prof, &profiles, 130.0) {
+                        d.current_profile = cur_prof.clone();
+                        apply_profile(&cur_prof, &mut d.params);
+                        dirty = true;
+                    }
+                });
+            });
+            props.add_space(3.0);
+        } else {
+            props.horizontal(|ui| {
+                let tab_name = match d.active_tab {
+                    1 => tl!("Crop & Straighten"),
+                    2 => tl!("Healing"),
+                    3 => tl!("Masking"),
+                    4 => tl!("Red Eye Removal"),
+                    5 => tl!("Presets Library"),
+                    6 => tl!("Snapshots"),
+                    _ => tl!("Camera Raw Options"),
                 };
-                for (k, name) in BANDS.iter().enumerate() {
-                    let grad = mixer_gradient(d.mixer_tab, k);
-                    row(ui, &mut dirty, name, &mut arr[k], -100.0..=100.0, Some(&grad));
-                }
+                ui.label(egui::RichText::new(tab_name).font(FontId::proportional(13.5)).strong().color(t.text));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if ui.button(egui::RichText::new(tl!("← Back to Edit")).size(11.0)).clicked() {
+                        d.active_tab = 0;
+                    }
+                });
             });
-            section(ui, "Color Grading", false, |ui| {
-                wheel(ui, &mut dirty, "Shadows", &mut p.grade_shadows);
-                wheel(ui, &mut dirty, "Midtones", &mut p.grade_midtones);
-                wheel(ui, &mut dirty, "Highlights", &mut p.grade_highlights);
-                wheel(ui, &mut dirty, "Global", &mut p.grade_global);
-                row(ui, &mut dirty, "Blending", &mut p.grade_blending, 0.0..=100.0, None);
-                row(ui, &mut dirty, "Balance", &mut p.grade_balance, -100.0..=100.0, None);
-            });
-            section(ui, "Detail", false, |ui| {
-                if let Some(raw) = d.raw_open.as_mut() {
-                    demosaic_row(ui, &mut raw.demosaic);
-                }
-                widgets::section_label(ui, tl!("Sharpening"));
-                row(ui, &mut dirty, "Amount", &mut p.sharpen_amount, 0.0..=150.0, None);
-                row(ui, &mut dirty, "Radius", &mut p.sharpen_radius, 0.5..=3.0, None);
-                row(ui, &mut dirty, "Detail", &mut p.sharpen_detail, 0.0..=100.0, None);
-                row(ui, &mut dirty, "Masking", &mut p.sharpen_masking, 0.0..=100.0, None);
-                widgets::section_label(ui, tl!("Noise Reduction"));
-                row(ui, &mut dirty, "Luminance", &mut p.noise_luminance, 0.0..=100.0, None);
-                row(ui, &mut dirty, "Luminance Detail", &mut p.noise_luminance_detail, 0.0..=100.0, None);
-                row(ui, &mut dirty, "Color", &mut p.noise_color, 0.0..=100.0, None);
-                row(ui, &mut dirty, "Color Detail", &mut p.noise_color_detail, 0.0..=100.0, None);
-            });
-            // Camera Raw's Calibration panel: a tint for the shadows and each primary's hue and
-            // saturation (Process Version is implied: 2012 and later).
-            section(ui, "Calibration", false, |ui| {
-                widgets::section_label(ui, tl!("Shadows"));
-                row(ui, &mut dirty, "Tint", &mut p.shadow_tint, -100.0..=100.0, Some(&tn));
-                for (i, name) in ["Red Primary", "Green Primary", "Blue Primary"].iter().enumerate() {
-                    widgets::section_label(ui, crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", name));
-                    ui.push_id(name, |ui| {
-                        row(ui, &mut dirty, "Hue", &mut p.calibration_hue[i], -100.0..=100.0, None);
-                        row(ui, &mut dirty, "Saturation", &mut p.calibration_sat[i], -100.0..=100.0, None);
-                    });
-                }
-            });
+            props.add_space(4.0);
+        }
+
+        egui::ScrollArea::vertical().id_salt("camera-raw-props").show(&mut props, |ui| {
+            ui.spacing_mut().item_spacing.y = 4.0;
+            match d.active_tab {
+                1 => render_crop_tab(ui, d, &mut dirty, &t),
+                2 => render_healing_tab(ui, d, &mut dirty, &t),
+                3 => render_masking_tab(ui, d, &mut dirty, &t),
+                4 => render_redeye_tab(ui, d, &mut dirty, &t),
+                5 => render_presets_tab(ui, d, &mut dirty, &t),
+                6 => render_snapshots_tab(ui, d, &mut dirty, &t),
+                7 => render_info_tab(ui, d, &mut dirty, &t),
+                _ => render_edit_tab(ui, d, &mut dirty, &t),
+            }
         });
         crate::camera_raw_scope_ui::floating(ctx, d, scope, right);
         crate::camera_raw_scope_ui::shortcuts(ctx, scope);

@@ -32,7 +32,7 @@ mod overlay;
 mod panel;
 mod pointer;
 
-use defaults::apply;
+pub(crate) use defaults::apply;
 #[cfg(test)]
 use defaults::{default_style_params, default_styles, shown_scale};
 pub use defaults::{foreground_changed, open_color_picker};

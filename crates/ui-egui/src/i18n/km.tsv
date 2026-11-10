@@ -4448,3 +4448,221 @@ navigator	Zoom	ការពង្រីក/បង្រួម (Zoom)
 	AI Inpaint (Cloudflare Workers AI)	លុបដោយ AI (Cloudflare Workers AI)
 	Photorealistic AI object & watermark removal (Cloudflare / LaMa)	លុប watermark ឬរូបភាពមិនចង់បានដោយ AI (Cloudflare Workers AI / LaMa)
 	1-Click AI Inpaint: Auto-detect & erase watermarks, text & stamps with Cloudflare / LaMa AI	AI Inpaint ចុចម្តងបានផលភ្លាម៖ ស្វែងរក និងលុប watermark ដោយ Cloudflare / LaMa AI
+	3D Styles	រចនាប័ទ្ម 3D
+	3D & Text Styles	រចនាប័ទ្ម 3D & អក្សរ
+	3D Text Styles	រចនាប័ទ្មអក្សរ 3D
+	3D Text Effects	រចនាប័ទ្មអក្សរ 3D
+	All Layer Styles… (Fx)	រចនាប័ទ្មស្រទាប់ទាំងអស់… (Fx)
+	3D Luxury Gold	មាសប្រណីត 3D
+	3D Metallic Chrome	ក្រូមដែក 3D
+	3D Comic Pop	គំនូរជីវចល 3D
+	3D Retro Synthwave	រីដ្រូស៊ីនថ៍ 3D
+	3D Cinema Epic	ភាពយន្តវីរភាព 3D
+	3D Glossy Candy	ស្ករគ្រាប់ភ្លឺ 3D
+	3D Cyberpunk Neon	សាយបឺផាំងនីអុង 3D
+	3D Rose Gold	មាសផ្កាកុលាប 3D
+	3D Emerald Gem	ត្បូងមរកត 3D
+	3D Fiery Lava	កម្អែភ្លើង 3D
+	3D Deep Extrusion	ផុសជម្រៅ 3D
+	3D Glass Crystal	គ្រីស្តាល់កញ្ចក់ 3D
+	3D Royal Ruby Gem	ត្បូងទទឹមក្រហមឆ្អៅ 3D
+	3D Frozen Ice Frost	ទឹកកកកក 3D
+	3D Pure 24K Gold Bar	ដុំមាសសុទ្ធ 24K 3D
+	3D Holographic Foil	ឥន្ទធនូ Hologram 3D
+	3D Sci-Fi Matrix Tech	បច្ចេកវិទ្យា Matrix 3D
+	3D Sunset Miami Beach	ថ្ងៃលិច Miami 3D
+	3D Liquid Mercury Metal	ដែកបារតរាវ 3D
+	3D Toxic Slime	ទឹករំអិលបៃតងរលោង 3D
+	3D Royal Amethyst	ត្បូងទទឹមស្វាយរាជវាំង 3D
+	3D Titanium Stealth	ទីតានីញ៉ូមខ្មៅ 3D
+	3D Bubble Gum Pop	ស្ករកៅស៊ូប៉ោង 3D
+	3D Vintage Carved Wood	ឆ្លាក់ឈើបុរាណ 3D
+	Glow & Neon	ពន្លឺភ្លើង Neon
+	Neon Cyber Cyan	Neon ខៀវស៊ីយ៉ាន
+	Neon Electric Pink	Neon ផ្កាឈូកអគ្គិសនី
+	Neon Acid Lime	Neon បៃតងខ្ចី
+	Neon Sunset Orange	Neon ពណ៌ទឹកក្រូច
+	Neon Deep Purple	Neon ពណ៌ស្វាយចាស់
+	Glass & Acrylic	កញ្ចក់ និងជ័រថ្លា
+	Frosted Glassmorphism	កញ្ចក់ស្រអាប់ Glassmorphism
+	Clear Bubble Glass	កញ្ចក់ពពុះថ្លា
+	Smoked Dark Glass	កញ្ចក់ខ្មៅផ្សែង
+	Aqua Water Droplet	ដំណក់ទឹកថ្លាស្អាត
+	Metals & Foil	លោហៈធាតុ និងមាស
+	Polished Silver	ប្រាក់ភ្លឺរលោង
+	Antique Bronze	សំរឹទ្ធបុរាណ
+	Brushed Copper	ទង់ដែងខាត់
+	Dark Gunmetal	ដែកកាំភ្លើងខ្មៅ
+	Platinum Mirror	កញ្ចក់ប្លាទីន
+	Vintage & Retro	បែបបុរាណ Retro
+	Vintage 70s Groovy	បែបបុរាណទសវត្សរ៍ ៧០
+	80s Arcade Synth	ហ្គេម Arcade ទសវត្សរ៍ ៨០
+	Vintage Stamp Press	ត្រាបោះពុម្ពបុរាណ
+	Golden Age Hollywood	យុគមាសហូលីវូដ
+	Layer Style Presets (Fx)	ពុម្ភរចនាប័ទ្មស្រទាប់ (Fx)
+	Apply 1-Click Layer Styles (3D, Neon, Gold, Glass)	អនុវត្តរចនាប័ទ្មស្រទាប់ 1-Click (3D, Neon, Gold, Glass)
+	✨ Styles	✨ រចនាប័ទ្ម
+	Khmer Typography Styles	ក្បាច់អក្សរខ្មែរ
+	English Typography Styles	ក្បាច់អក្សរអង់គ្លេស
+	Khmer Royal Moul Gold	អក្សរមាសរាជវាំង (Royal Gold)
+	Khmer Ancient Temple Stone	ក្បាច់ឆ្លាក់ថ្មប្រាសាទ (Temple Stone)
+	Khmer Elegant Neon Glow	ក្បាច់ជ្រៀងពន្លឺ Neon (Neon Glow)
+	Khmer Modern Chrome	ក្បាច់អក្សរក្រូម៉េប្រាក់ (Modern Chrome)
+	Khmer Carved Teak Wood	ក្បាច់អក្សរឈើឆ្លាក់បុរាណ (Carved Wood)
+	Khmer Red Ruby Gem	ក្បាច់អក្សរត្បូងទទឹម (Red Ruby)
+	Khmer Heritage Tricolor	ក្បាច់អក្សរទង់ជាតិខ្មែរ (Heritage Tricolor)
+	Khmer Frozen Crystal	ក្បាច់អក្សរទឹកកកគ្រីស្តាល់ (Frozen Crystal)
+	Khmer Cyber Acid Neon	ក្បាច់អក្សរអគ្គិសនី Cyber (Acid Neon)
+	Khmer Antique Bronze & Gold	ក្បាច់អក្សរមាសបុរាណ (Antique Gold)
+	Royal 24K Luxury Gold	មាសសុទ្ធ 24K (Royal 24K Gold)
+	Cyberpunk 2077 Neon	ពន្លឺភ្លើង Cyberpunk 2077
+	Futuristic Chrome Mirror	ក្រូម៉េកញ្ចក់ចាំងផ្លេក (Chrome Mirror)
+	Gothic Blackletter Dark	ក្បាច់អក្សរហ្គោធិកបុរាណ (Gothic Dark)
+	80s Retro Synthwave	បែបបុរាណ 80s (Retro Synthwave)
+	3D Comic Pop-Art	គំនូរជីវចល 3D (Comic Pop-Art)
+	Frosted Crystal Glass	កញ្ចក់ថ្លាទំនើប (Crystal Glass)
+	Fire Blaze Inferno	ភ្លើងឆេះសន្ធោសន្ធៅ (Fire Blaze)
+	Deep Amethyst Crystal	ត្បូងស្វាយចាំងពន្លឺ (Amethyst Crystal)
+	Stealth Black Titanium	ដែកទីតានីញ៉ូមខ្មៅរលោង (Black Titanium)
+	🎨 ក្បាច់អក្សរ	🎨 ក្បាច់អក្សរ
+	🎨 Font Styles (ក្បាច់អក្សរ KM & EN)	🎨 ក្បាច់អក្សរ (KM & EN)
+	🎨 Font Styles	🎨 ក្បាច់អក្សរ
+	Profile:	កម្រងពណ៌ Profile:
+	Adobe Color	Adobe Color (ធម្មជាតិ)
+	Adobe Portrait	Adobe Portrait (ស្បែកមនុស្ស)
+	Adobe Landscape	Adobe Landscape (ទេសភាព)
+	Adobe Vivid	Adobe Vivid (រស់រវើកច្បាស់)
+	Adobe Monochrome	Adobe Monochrome (ស-ខ្មៅ)
+	Adobe Standard	Adobe Standard (ស្តង់ដារ)
+	White Balance:	សមតុល្យពណ៌ស:
+	White Balance	សមតុល្យពណ៌ស
+	As Shot	ដើម (As Shot)
+	Daylight	ពន្លឺថ្ងៃ (Daylight)
+	Cloudy	មេឃស្រទំ (Cloudy)
+	Shade	ម្លប់ (Shade)
+	Tungsten	អំពូលពងមាន់ (Tungsten)
+	Fluorescent	អំពូលម៉ែត្រ (Fluorescent)
+	Auto WB	Auto WB (ស្វ័យប្រវត្តិ)
+	Auto calculate white balance from image	គណនាសមតុល្យពណ៌សដោយស្វ័យប្រវត្តិតាមរូបភាព
+	Reset all settings to default	កំណត់ប៉ារ៉ាម៉ែត្រទាំងអស់ទៅលំនាំដើមឡើងវិញ
+	Camera Raw Presets (1-Click Grading)	ពុម្ពពណ៌ Camera Raw (ចុច 1-Click ដំណើរការភ្លាម)
+	Portraits	រូបថតមនុស្ស (Portraits)
+	Natural Portrait Glow	ស្បែកធម្មជាតិស្រស់ថ្លា (Natural Glow)
+	Enhance skin tone with soft contrast and warmth	កែសម្រួលពណ៌សម្បុរស្បែកឱ្យស្រស់ស្អាតទន់ភ្លន់
+	Glamour Soft Skin	ស្បែកម៉ត់រលោង (Glamour Soft)
+	Smooth skin texture and gentle highlights	បន្ទន់ស្បែកឱ្យម៉ត់ខៃ និងបន្ថយភាពរដុប
+	Crisp Studio Portrait	ស្ទូឌីយោមុតស្រួច (Studio Crisp)
+	Studio sharpness with enhanced clarity	ភាពមុតស្រួចកម្រិតខ្ពស់បែបស្ទូឌីយោ
+	Golden Warm Skin	ស្បែកពណ៌មាស (Golden Skin)
+	Warm golden glow for radiant skin	ពន្លឺមាសកក់ក្តៅរំលេចសម្រស់
+	Moody Dark Portrait	រូបថតមនុស្សបែបស្ងប់ស្ងាត់ (Moody Dark)
+	Dramatic shadows and rich contrast	ស្រមោលដិត និងកម្រិតខុសគ្នាជ្រៅ
+	Cinematic & Travel	ភាពយន្ត និងទេសចរណ៍ (Cinematic)
+	Cinematic Teal & Orange	ភាពយន្តហូលីវូដ (Teal & Orange)
+	Hollywood blockbuster split toning	ស្ទីលភាពយន្តហូលីវូដបែងចែកពណ៌ខៀវនិងទឹកក្រូច
+	Golden Hour Sunset	ពន្លឺថ្ងៃរៀបលិច (Golden Hour)
+	Rich golden warmth and vivid sunset tones	ពន្លឺពណ៌មាសនាពេលថ្ងៃរៀបលិចដ៏ស្រស់ស្អាត
+	Moody Nordic Forest	ព្រៃភ្នំអាថ៌កំបាំង (Moody Forest)
+	Cool desaturated shadows with rich greens	ព្រៃភ្នំត្រជាក់បែបអឺរ៉ុបខាងជើង
+	Cyberpunk Neon Night	រាត្រីពន្លឺ Neon (Cyberpunk)
+	Futuristic vivid contrast with deep neon glow	ពន្លឺភ្លើង Neon ចែងចាំងនារាត្រីអនាគត
+	Warm Hollywood Film	ហូលីវូដបុរាណ (Warm Hollywood)
+	Classic warm cinema look with subtle grain	បែបភាពយន្តបុរាណមានគ្រាប់ហ្វីលស្រាលៗ
+	Landscape & Nature	ទេសភាពធម្មជាតិ (Landscape)
+	Landscape Vibrant Pop	ទេសភាពស្រស់បំព្រង (Vibrant Pop)
+	Punchy greens and blues with rich dynamic range	បង្កើនពណ៌បៃតង និងផ្ទៃមេឃឱ្យស្រស់បំព្រង
+	Deep Blue Ocean & Sky	មេឃ និងសមុទ្រខៀវស្រងាត់ (Deep Blue)
+	Vivid cyan and azure hues with clear contrast	ផ្ទៃសមុទ្រ និងផ្ទៃមេឃពណ៌ខៀវស្រងាត់
+	Emerald Green Foliage	ព្រៃឈើបៃតងខ្ចី (Emerald Green)
+	Lush vibrant vegetation and forest foliage	រុក្ខជាតិបៃតងខ្ចីស្រស់ស្រាយ
+	Autumn Warm Gold	ស្លឹកឈើជ្រុះពណ៌មាស (Autumn Gold)
+	Warm foliage with deep amber and orange	រដូវស្លឹកឈើជ្រុះពណ៌លឿងទុំ
+	Dramatic Storm Clouds	ផ្ទៃមេឃមានពពកខ្មៅ (Storm Clouds)
+	Intense sky texture and stormy mood	ផ្ទៃមេឃមុតស្រួចបែបព្យុះភ្លៀង
+	B&W High Contrast Punch	ស-ខ្មៅដិតច្បាស់ (High Contrast)
+	Punchy dynamic monochrome with rich blacks	ស-ខ្មៅកម្រិតពណ៌ខ្លាំង និងខ្មៅដិតជ្រៅ
+	B&W Soft Fine Art	ស-ខ្មៅទន់ភ្លន់បែបសិល្បៈ (Soft Fine Art)
+	Gentle monochrome with smooth tonal gradations	ស-ខ្មៅទន់ភ្លន់បែបគំនូរសិល្បៈ
+	B&W Dramatic Film Grain	ស-ខ្មៅហ្វីលបុរាណ (Film Grain)
+	Classic silver halide film grain with bold contrast	ហ្វីលស-ខ្មៅបុរាណមានគ្រាប់រដុបបែបធម្មជាតិ
+	B&W Sepia Antique Tone	ស-ខ្មៅបែប Sepia បុរាណ
+	Warm antique sepia toning from the early 1900s	ពណ៌ស-ខ្មៅស្ទីល Sepia សម័យបុរាណ
+	Vintage 1970s Warm	ហ្វីលពណ៌ទសវត្សរ៍ ៧០ (Vintage 70s)
+	Warm nostalgic analog photography with grain	រូបថតហ្វីលកក់ក្តៅបែបអតីតកាល
+	Matte 1980s Faded Film	ហ្វីល Matte ស្លេក (Matte 80s)
+	Lifted blacks and faded vintage palette	ខ្មៅស្រាលស្ទីលទសវត្សរ៍ ៨០
+	Instant Polaroid Nostalgia	រូបថត Polaroid បុរាណ
+	Retro instant camera tones and vignette	ស្ទីលកាមេរ៉ា Polaroid មានគែមស្រអាប់
+	Urban & Architecture	ទីក្រុង និងវិថី (Urban)
+	Urban Architecture HDR	ស្ថាបត្យកម្មច្បាស់ត្រជាក់ (Urban HDR)
+	Crisp micro-contrast for modern cityscapes	កម្រិតលម្អិតច្បាស់ត្រជាក់សម្រាប់ទេសភាពទីក្រុង
+	Night City Lights	វិថីរាត្រីភ្លើងចែងចាំង (Night City)
+	Deep night shadows with boosted colorful lights	ពន្លឺភ្លើងចម្រុះពណ៌នារាត្រីកណ្តាលទីក្រុង
+	Edit (E)	កែសម្រួល (E)
+	Presets (Shift+P)	គំរូកំណត់ស្រាប់ (Shift+P)
+	Masking (M)	ការបិទបាំង (M)
+	Red Eye Removal	ការលុបភ្នែកក្រហម
+	More Options	ជម្រើសបន្ថែម
+	White Balance Sampler (I)	ឧបករណ៍វាស់តុល្យភាពពណ៌ស (I)
+	Grid Overlay	បន្ទាត់ក្រឡាចត្រង្គ (Grid)
+	High Dynamic Range (SDR display active)	ជួរពន្លឺខ្ពស់ HDR (អេក្រង់ SDR កំពុងដំណើរការ)
+	Convert to Black & White	បម្លែងទៅជា ស-ខ្មៅ (B&W)
+	Browse Presets & Profiles	រកមើលគំរូស្រាប់ និងទម្រង់ពណ៌
+	Parametric Curve	ខ្សែក្រាហ្វិកប៉ារ៉ាម៉ែត្រ (Parametric)
+	Point Curve (RGB)	ខ្សែក្រាហ្វិកចំណុច (RGB)
+	Red Channel	ប៉ុស្តិ៍ពណ៌ក្រហម (Red)
+	Green Channel	ប៉ុស្តិ៍ពណ៌បៃតង (Green)
+	Blue Channel	ប៉ុស្តិ៍ពណ៌ខៀវ (Blue)
+	Crop & Straighten	កាត់តម្រឹម និងបង្វិល (Crop & Rotate)
+	Crop Aspect Ratio & Rotation	សមាមាត្រកាត់ និងការបង្វិល
+	1:1 (Square)	១:១ (ការ៉េ)
+	4:5 (Portrait)	៤:៥ (បញ្ឈរ)
+	16:9 (Widescreen)	១៦:៩ (ផ្ដេកទូលាយ)
+	Free Form	សេរី (Free Form)
+	Aspect:	សមាមាត្រ:
+	↺ 90° Left	↺ ៩០° ឆ្វេង
+	↻ 90° Right	↻ ៩០° ស្តាំ
+	⇄ Flip H	⇄ ផ្កាប់ផ្ដេក
+	⇅ Flip V	⇅ ផ្កាប់បញ្ឈរ
+	Reset Crop	កំណត់កាត់ឡើងវិញ
+	Healing / Spot Removal	ជួសជុលស្នាម និងចំណុចកខ្វក់ (Healing)
+	Remove blemishes, sensor dust, and distractions.	លុបបំបាត់ស្នាមអុចៗ ធូលីសេនស័រ និងវត្ថុរំខានផ្សេងៗ
+	✨ Auto Clean Spots	✨ សម្អាតស្នាមដោយស្វ័យប្រវត្តិ
+	Automatically detect and heal dust and blemishes	ស្វែងរក និងជួសជុលស្នាមប្រឡាក់ និងធូលីដោយស្វ័យប្រវត្តិ
+	Masking & Local Adjustments	ការបិទបាំង និងកែសម្រួលជាក់លាក់ (Masking)
+	Create selective local adjustments using AI & gradients.	បង្កើតការកែសម្រួលតាមតំបន់ដោយប្រើ AI និង Gradient
+	🔘 Select Subject	🔘 ជ្រើសរើសតួអង្គ (Subject)
+	AI subject segmentation mask	AI ស្វែងរកតួអង្គចម្បងដោយស្វ័យប្រវត្តិ
+	☁ Select Sky	☁ ជ្រើសរើសផ្ទៃមេឃ (Sky)
+	AI sky detection mask	AI ស្វែងរកផ្ទៃមេឃដោយស្វ័យប្រវត្តិ
+	🌄 Select Background	🌄 ជ្រើសរើសផ្ទៃខាងក្រោយ (Background)
+	Inverted subject mask	ផ្ទៃខាងក្រោយបញ្ច្រាសពីតួអង្គ
+	▱ Linear Gradient	▱ បន្ទាត់ជម្រាល (Linear Gradient)
+	◎ Radial Gradient	◎ រង្វង់ជម្រាល (Radial Gradient)
+	🖌️ Brush Mask	🖌️ ជក់គូសបាំង (Brush Mask)
+	Mask Tone Adjustments	កែសម្រួលពន្លឺលើផ្ទៃបាំង
+	Correct red flash reflection in pupils.	កែតម្រូវពណ៌ក្រហមនៃកែវភ្នែកដោយសារពន្លឺ Flash
+	Auto Correct Red Eye	កែសម្រួលភ្នែកក្រហមស្វ័យប្រវត្តិ
+	Presets Library (1-Click Grading)	បណ្ណាល័យគំរូពណ៌ស្រាប់ (1-Click Grading)
+	Official Adobe Camera Raw & Photographic Presets	គំរូកំណត់ផ្លូវការ Adobe Camera Raw និងស្ទីលថតរូប
+	Save and compare different versions of your adjustments.	រក្សាទុក និងប្រៀបធៀបកំណែផ្សេងៗនៃការកែសម្រួល
+	+ Create Snapshot	+ បង្កើតរូបភាពថតទុក (Snapshot)
+	Restore this snapshot	ត្រឡប់ទៅការកំណត់រូបថតនេះវិញ
+	Delete snapshot	លុបរូបថតទុកនេះ
+	Camera Raw Information & Preferences	ព័ត៌មាន និងការកំណត់ Camera Raw
+	Proxy Size	ទំហំរូបភាពគំរូ (Proxy)
+	Color Pipeline	ប្រព័ន្ធពណ៌ (Color Pipeline)
+	Acceleration	ការបង្កើនល្បឿន (Hardware Acceleration)
+	↺ Reset All Settings	↺ កំណត់ឡើងវិញទាំងអស់
+	← Back to Edit	← ត្រឡប់ទៅកែសម្រួល (Edit)
+	Zoom In (Z)	ពង្រីក (Z)
+	Fit in View / Pan (H)	សមនឹងអេក្រង់ / អូស (H)
+	Crop & Rotate (C)	កាត់តម្រឹម និងបង្វិល (C)
+	Healing (B)	ជួសជុលស្នាម (B)
+	Red Eye Removal (Y)	លុបភ្នែកក្រហម (Y)
+	Fit in View (H)	សមនឹងអេក្រង់ (H)
+	Adobe Color Presets	គំរូពណ៌ Adobe Color
+	Adobe B&W Presets	គំរូពណ៌ស-ខ្មៅ Adobe B&W
+	Adobe Creative & Vintage	គំរូពណ៌ច្នៃប្រឌិត និងបុរាណ Adobe
+	Portraits (Adobe ACR)	គំរូពណ៌រូបថតមនុស្ស (Portraits)
+	Grain & Effects	គ្រាប់ហ្វីល និង Effects

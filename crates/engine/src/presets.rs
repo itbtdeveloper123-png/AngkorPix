@@ -235,6 +235,17 @@ impl Session {
         }
         if let Some(g) = p.styles {
             st.styles = g;
+            for b in styles::builtin() {
+                if let Some(existing) = st.styles.iter_mut().find(|e| e.name == b.name) {
+                    for item in b.items {
+                        if !existing.items.iter().any(|i| i.name == item.name) {
+                            existing.items.push(item);
+                        }
+                    }
+                } else if !["Basics", "Text Effects", "Buttons"].contains(&b.name.as_str()) {
+                    st.styles.push(b);
+                }
+            }
         }
         if let Some(g) = p.shapes {
             st.shapes = g;
