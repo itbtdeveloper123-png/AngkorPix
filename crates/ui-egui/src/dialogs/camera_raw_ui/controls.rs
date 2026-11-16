@@ -121,7 +121,6 @@ fn cr_slider_track(
     hi: f32,
     gradient: Option<&[Color32]>,
 ) -> egui::Response {
-    let t = Tokens::get(ui.ctx());
     let w = ui.available_width().max(40.0);
     let (rect, mut resp) = ui.allocate_exact_size(vec2(w, 14.0), Sense::click_and_drag());
     let track_pad = 5.0;
@@ -168,31 +167,32 @@ fn cr_slider_track(
             painter.add(mesh);
         }
     } else {
-        // Subtle dark neutral track
-        painter.rect_filled(track, 1.5, t.field_border);
+        // Subtle dark neutral track matching Photoshop
+        painter.rect_filled(track, 1.0, Color32::from_gray(55));
         // Center tick mark at 0.0 if 0 is inside range
         if lo < 0.0 && hi > 0.0 {
             let zero_f = (-lo / (hi - lo)).clamp(0.0, 1.0);
             let zero_x = track.left() + zero_f * track.width();
             painter.line_segment(
-                [pos2(zero_x, track.top() - 2.0), pos2(zero_x, track.bottom() + 2.0)],
-                Stroke::new(1.0, Color32::from_gray(120)),
+                [pos2(zero_x, track.top() - 2.0), pos2(zero_x, track.bottom() + 1.0)],
+                Stroke::new(1.0, Color32::from_gray(135)),
             );
         }
     }
 
-    // 2. Draw Photoshop 2022 upward-pointing triangle thumb ▲
-    let knob_y = track.center().y;
+    // 2. Draw Photoshop 2022 upward-pointing triangle thumb ▲ pointing up into track
+    let tip_y = track.bottom();
+    let base_y = tip_y + 6.5;
     let (fill, stroke) = if resp.dragged() || resp.hovered() {
-        (Color32::WHITE, Stroke::new(1.0, Color32::from_black_alpha(200)))
+        (Color32::WHITE, Stroke::new(1.0, Color32::from_black_alpha(220)))
     } else {
-        (Color32::from_gray(215), Stroke::new(1.0, Color32::from_black_alpha(160)))
+        (Color32::from_gray(215), Stroke::new(1.0, Color32::from_black_alpha(170)))
     };
 
     let mut thumb_mesh = egui::Mesh::default();
-    let pt_top = pos2(knob_x, knob_y - 4.5);
-    let pt_bl = pos2(knob_x - 4.0, knob_y + 4.5);
-    let pt_br = pos2(knob_x + 4.0, knob_y + 4.5);
+    let pt_top = pos2(knob_x, tip_y);
+    let pt_bl = pos2(knob_x - 4.5, base_y);
+    let pt_br = pos2(knob_x + 4.5, base_y);
     thumb_mesh.colored_vertex(pt_top, fill);
     thumb_mesh.colored_vertex(pt_bl, fill);
     thumb_mesh.colored_vertex(pt_br, fill);
@@ -205,6 +205,69 @@ fn cr_slider_track(
     painter.line_segment([pt_br, pt_top], stroke);
 
     resp
+}
+
+fn cr_slider_row_with_disclosure(
+    ui: &mut egui::Ui,
+    dirty: &mut bool,
+    label: &str,
+    v: &mut f32,
+    range: std::ops::RangeInclusive<f32>,
+    decimals: usize,
+    open: &mut bool,
+) -> egui::Response {
+    let t = Tokens::get(ui.ctx());
+    let tr_label = crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", label);
+    let (lo, hi) = (*range.start(), *range.end());
+
+    let mut dv_changed = false;
+    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = 4.0;
+        let l_resp = ui.label(
+            egui::RichText::new(tr_label)
+                .font(FontId::proportional(12.0))
+                .color(t.text_dim),
+        );
+        if l_resp.on_hover_text(tr_label).double_clicked() {
+            *v = 0.0;
+            *dirty = true;
+        }
+
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let arrow = if *open { "▼" } else { "◀" };
+            if ui.small_button(arrow).on_hover_text(tl!("Toggle more options")).clicked() {
+                *open = !*open;
+            }
+
+            let dv = ui.add_sized(
+                [44.0, 18.0],
+                egui::DragValue::new(v)
+                    .range(range.clone())
+                    .speed(if decimals > 0 { 0.01 } else { 1.0 })
+                    .max_decimals(decimals)
+                    .min_decimals(decimals),
+            );
+            if dv.changed() {
+                dv_changed = true;
+            }
+        });
+    });
+
+    if dv_changed {
+        *dirty = true;
+    }
+
+    ui.add_space(1.0);
+    let s_resp = cr_slider_track(ui, v, lo, hi, None);
+    if s_resp.changed() {
+        *dirty = true;
+    }
+    if s_resp.double_clicked() {
+        *v = 0.0;
+        *dirty = true;
+    }
+    ui.add_space(2.0);
+    s_resp
 }
 
 fn cr_slider_row(
@@ -1090,32 +1153,38 @@ fn render_edit_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool,
         row(ui, dirty, "Texture", &mut p.texture, -100.0..=100.0, None);
         row(ui, dirty, "Clarity", &mut p.clarity, -100.0..=100.0, None);
         row(ui, dirty, "Dehaze", &mut p.dehaze, -100.0..=100.0, None);
-        widgets::section_label(ui, tl!("Vignetting"));
-        let mut style = p.vignette_style.clone();
-        if widgets::dropdown(
-            ui,
-            "cr-vig-style",
-            tl!("Vignetting"),
-            &mut style,
-            &[
-                ("highlightPriority".to_string(), tl!("Highlight Priority")),
-                ("colorPriority".to_string(), tl!("Color Priority")),
-                ("paintOverlay".to_string(), tl!("Paint Overlay")),
-            ],
-            200.0,
-        ) {
-            p.vignette_style = style;
-            *dirty = true;
+        cr_slider_row_with_disclosure(ui, dirty, "Vignette", &mut p.vignette_amount, -100.0..=100.0, 0, &mut d.vignette_open);
+        if d.vignette_open {
+            ui.indent("cr-vignette-sub", |ui| {
+                let mut style = p.vignette_style.clone();
+                if widgets::dropdown(
+                    ui,
+                    "cr-vig-style",
+                    tl!("Vignetting"),
+                    &mut style,
+                    &[
+                        ("highlightPriority".to_string(), tl!("Highlight Priority")),
+                        ("colorPriority".to_string(), tl!("Color Priority")),
+                        ("paintOverlay".to_string(), tl!("Paint Overlay")),
+                    ],
+                    160.0,
+                ) {
+                    p.vignette_style = style;
+                    *dirty = true;
+                }
+                row(ui, dirty, "Midpoint", &mut p.vignette_midpoint, 0.0..=100.0, None);
+                row(ui, dirty, "Roundness", &mut p.vignette_roundness, -100.0..=100.0, None);
+                row(ui, dirty, "Feather", &mut p.vignette_feather, 0.0..=100.0, None);
+                row(ui, dirty, "Highlights", &mut p.vignette_highlights, 0.0..=100.0, None);
+            });
         }
-        row(ui, dirty, "Amount", &mut p.vignette_amount, -100.0..=100.0, None);
-        row(ui, dirty, "Midpoint", &mut p.vignette_midpoint, 0.0..=100.0, None);
-        row(ui, dirty, "Roundness", &mut p.vignette_roundness, -100.0..=100.0, None);
-        row(ui, dirty, "Feather", &mut p.vignette_feather, 0.0..=100.0, None);
-        row(ui, dirty, "Highlights", &mut p.vignette_highlights, 0.0..=100.0, None);
-        widgets::section_label(ui, tl!("Grain"));
-        row(ui, dirty, "Amount", &mut p.grain_amount, 0.0..=100.0, None);
-        row(ui, dirty, "Size", &mut p.grain_size, 0.0..=100.0, None);
-        row(ui, dirty, "Roughness", &mut p.grain_roughness, 0.0..=100.0, None);
+        cr_slider_row_with_disclosure(ui, dirty, "Grain", &mut p.grain_amount, 0.0..=100.0, 0, &mut d.grain_open);
+        if d.grain_open {
+            ui.indent("cr-grain-sub", |ui| {
+                row(ui, dirty, "Size", &mut p.grain_size, 0.0..=100.0, None);
+                row(ui, dirty, "Roughness", &mut p.grain_roughness, 0.0..=100.0, None);
+            });
+        }
     }) {
         *dirty = true;
     }

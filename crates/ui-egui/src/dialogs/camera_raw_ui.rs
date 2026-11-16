@@ -122,6 +122,8 @@ pub struct CameraRawDialog {
     pub preset_search: String,
     pub section_open: [bool; 8],
     pub section_enabled: [bool; 8],
+    pub vignette_open: bool,
+    pub grain_open: bool,
     pub heal_spots: Vec<[f32; 3]>,
     pub mask_drag_start: Option<Pos2>,
     pub mask_drag_end: Option<Pos2>,
