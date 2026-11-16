@@ -2,7 +2,7 @@
 ; Native Pro Image Editor & Photoshop Alternative (Creative Suite by ArtPixels)
 
 #define MyAppName "AngkorPix"
-#define MyAppVersion "0.21.0"
+#define MyAppVersion "0.22.0"
 #define MyAppPublisher "ArtPixels / IT BT"
 #define MyAppURL "https://github.com/itbtdeveloper123-png/AngkorPix"
 #define MyAppExeName "angkorpix.exe"
