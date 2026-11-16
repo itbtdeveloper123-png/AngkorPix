@@ -1,6 +1,7 @@
 # Khmer (km) catalog for AngkorPix. Columns: context <TAB> source <TAB> translation
 # Clean-room Khmer localisation using standard and natural Khmer computing & graphic design terminology.
 #
+@id	language.name	ភាសាខ្មែរ
 # Channel Options and New Spot Channel (#3761)
 	Channel Color	ពណ៌ឆានែល
 	Color Indicates:	ពណ៌បង្ហាញ:
