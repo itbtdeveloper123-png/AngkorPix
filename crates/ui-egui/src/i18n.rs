@@ -433,6 +433,11 @@ pub fn tr(lang: Lang, s: &str) -> &str {
         match s {
             "Relight…" => return "កែសម្រួលពន្លឺ (Relight)…",
             "Relight" => return "កែសម្រួលពន្លឺ (Relight)",
+            "Generative Fill…" => return "បំពេញរូបភាពដោយ AI (Generative Fill)…",
+            "Generative Fill" => return "បំពេញរូបភាពដោយ AI (Generative Fill)",
+            "✨ Generative Fill" => return "✨ បំពេញរូបភាពដោយ AI (Generative Fill)",
+            "Describe what you want to generate..." => return "ពិពណ៌នាអ្វីដែលអ្នកចង់ឱ្យ AI បង្កើត...",
+            "Generate" => return "បង្កើត (Generate)",
             "Quick Compare (Before/After)" => return "ប្រៀបធៀបរូបភាពដើម (Quick Compare)",
             "Angle" => return "មុំពន្លឺ (Angle)",
             "Elevation" => return "កម្ពស់ពន្លឺ (Elevation)",

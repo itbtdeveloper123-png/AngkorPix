@@ -490,6 +490,7 @@ fn run_ai_inpaint(
     bounds: Rect,
     mask_cov: Option<&[f32]>,
     engine: Option<&str>,
+    prompt: Option<&str>,
 ) -> std::result::Result<Vec<[f32; 4]>, String> {
     let w = bounds.width();
     let h = bounds.height();
@@ -578,6 +579,13 @@ fn run_ai_inpaint(
         cmd.arg("--engine").arg(eng);
     }
 
+    if let Some(pr) = prompt {
+        let trimmed = pr.trim();
+        if !trimmed.is_empty() {
+            cmd.arg("--prompt").arg(trimmed);
+        }
+    }
+
     if let Some(ref mf) = mask_file_opt {
         cmd.arg("--mask").arg(mf.path());
         cmd.arg("--auto-shadows");
@@ -635,6 +643,7 @@ fn run_ai_inpaint(
     _bounds: Rect,
     _mask_cov: Option<&[f32]>,
     _engine: Option<&str>,
+    _prompt: Option<&str>,
 ) -> std::result::Result<Vec<[f32; 4]>, String> {
     Err("AI inpainting requires desktop native runtime".into())
 }
@@ -660,6 +669,7 @@ fn ai_remove(s: &mut Session, p: &Value) -> Result<Value> {
     };
 
     let engine_param = p.get("engine").and_then(Value::as_str);
+    let prompt_param = p.get("prompt").and_then(Value::as_str);
     let history_label = match engine_param {
         Some("cloudflare") => "AI Inpaint (Cloudflare Workers AI)",
         Some("lama") => "AI Inpaint (LaMa)",
@@ -667,7 +677,7 @@ fn ai_remove(s: &mut Session, p: &Value) -> Result<Value> {
     };
 
     // Try AI Inpaint
-    match run_ai_inpaint(&d.doc, pid, bounds, mask_cov.as_deref(), engine_param) {
+    match run_ai_inpaint(&d.doc, pid, bounds, mask_cov.as_deref(), engine_param, prompt_param) {
         Ok(res_rgba) => {
             s.edit(history_label, |doc, _| {
                 let l = doc.layer_mut(pid).ok_or(EngineError::NoLayer(pid))?;
@@ -694,6 +704,69 @@ fn ai_remove(s: &mut Session, p: &Value) -> Result<Value> {
                 Ok(json!({"status": "success", "engine": "fallback_content_aware"}))
             } else {
                 // Auto watermark fallback: native stroke detection + deleteAndFill
+                auto_clean_watermark_native(s)
+            }
+        }
+    }
+}
+
+/// 16. Generative Fill: AI Text Prompt to inpaint matching Photoshop 2026/2027
+fn generative_fill(s: &mut Session, p: &Value) -> Result<Value> {
+    let d = s.active().ok_or(EngineError::NoDocument)?;
+    let pid = d.active_layer.ok_or_else(|| EngineError::Other("no active layer".into()))?;
+
+    let doc_bounds = d.doc.bounds();
+    let l = d.doc.layer(pid).ok_or(EngineError::NoLayer(pid))?;
+    let surf = l.surface().ok_or_else(|| EngineError::Other("the active layer has no pixels".into()))?;
+    let bounds = surf.content_bounds().intersect(&doc_bounds);
+    if bounds.is_empty() {
+        return Err(EngineError::Other("the active layer is empty".into()));
+    }
+
+    let has_selection = d.doc.selection.as_ref().is_some_and(|sel| !sel.content_bounds().is_empty());
+    let mask_cov = if has_selection {
+        Some(photocraft_algo::selection::mask_from_surface(d.doc.selection.as_ref(), bounds))
+    } else {
+        None
+    };
+
+    let prompt_param = p.get("prompt").and_then(Value::as_str);
+    let engine_param = p.get("engine").and_then(Value::as_str);
+    let history_label = if let Some(pr) = prompt_param {
+        if !pr.trim().is_empty() {
+            "Generative Fill"
+        } else {
+            "AI Inpaint"
+        }
+    } else {
+        "Generative Fill"
+    };
+
+    match run_ai_inpaint(&d.doc, pid, bounds, mask_cov.as_deref(), engine_param, prompt_param) {
+        Ok(res_rgba) => {
+            s.edit(history_label, |doc, _| {
+                let l = doc.layer_mut(pid).ok_or(EngineError::NoLayer(pid))?;
+                let surf = l.surface_mut().ok_or_else(|| EngineError::Other("no surface".into()))?;
+                let fmt = surf.format();
+                let mut flat_data = Vec::with_capacity(res_rgba.len() * fmt.channels());
+                let mut enc = [0.0f32; 8];
+                for px in &res_rgba {
+                    let n = photocraft_raster::from_rgba_into(&fmt, *px, &mut enc);
+                    flat_data.extend_from_slice(&enc[..n]);
+                }
+                surf.write_region(bounds, &flat_data);
+                surf.prune();
+                doc.selection = None;
+                Ok(())
+            })?;
+            Ok(json!({"status": "success", "prompt": prompt_param.unwrap_or(""), "engine": engine_param.unwrap_or("auto")}))
+        }
+        Err(_) => {
+            if has_selection {
+                let _ = s.execute("edit.deleteAndFillSelection", json!({}))?;
+                let _ = s.execute("select.deselect", json!({}));
+                Ok(json!({"status": "success", "engine": "fallback_content_aware"}))
+            } else {
                 auto_clean_watermark_native(s)
             }
         }
@@ -852,6 +925,16 @@ pub fn specs() -> Vec<CommandSpec> {
             run: ai_remove,
             journal: true,
         },
+        CommandSpec {
+            id: "edit.generativeFill",
+            label: "Generative Fill…",
+            menu: &["Edit"],
+            shortcut: None,
+            params: r#"{"prompt": ""}"#,
+            enabled: has_pixels,
+            run: generative_fill,
+            journal: true,
+        },
     ]
 }
 
@@ -966,6 +1049,15 @@ mod tests {
 
         let res = s.execute("quickAction.aiRemove", json!({}));
         assert!(res.is_ok());
+        assert!(s.active().unwrap().doc.selection.is_none());
+    }
+
+    #[test]
+    fn generative_fill_executes_safely() {
+        let mut s = sample_session();
+        s.execute("select.rect", json!({"x": 10, "y": 10, "width": 20, "height": 20})).unwrap();
+        s.execute("edit.fill", json!({"color": "#ffffff"})).unwrap();
+        assert!(s.execute("edit.generativeFill", json!({"prompt": "test prompt"})).is_ok());
         assert!(s.active().unwrap().doc.selection.is_none());
     }
 }

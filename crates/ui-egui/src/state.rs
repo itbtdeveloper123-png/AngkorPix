@@ -634,6 +634,12 @@ pub struct UiState {
     /// Active category filter in the Adjustments panel presets ("all", "Portraits", "Landscape", etc.).
     #[serde(default)]
     pub adjustments_category: String,
+    /// Prompt text entered for Generative Fill.
+    #[serde(default)]
+    pub generative_fill_prompt: String,
+    /// Whether the Generative Fill prompt input is currently expanded in the Contextual Task Bar.
+    #[serde(default)]
+    pub generative_fill_expanded: bool,
 }
 
 impl Default for UiState {
@@ -756,6 +762,8 @@ impl Default for UiState {
             contextual_task_bar_pos: None,
             contextual_task_bar_pinned: false,
             adjustments_category: "all".into(),
+            generative_fill_prompt: String::new(),
+            generative_fill_expanded: false,
         }
     }
 }

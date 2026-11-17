@@ -373,12 +373,101 @@ def inpaint_cloudflare(img_pil, mask_pil, prompt="clean seamless natural backgro
     final_img.paste(blended_crop_pil, (x0, y0))
     return final_img
 
+def generate_fill_prompt(img_pil, mask_pil, prompt):
+    """
+    Photoshop-Style Generative Fill (Text Prompt to Inpaint).
+    Uses high-speed AI image synthesis (Pollinations.ai FLUX / Cloudflare Workers AI)
+    to generate realistic textures and objects matching the text prompt, composited
+    seamlessly with feathering into the user-selected area.
+    """
+    import urllib.request
+    import urllib.parse
+    import io
+    from scipy.ndimage import gaussian_filter
+
+    w_orig, h_orig = img_pil.size
+    mask_np = (np.array(mask_pil.convert("L")) > 10).astype(np.uint8)
+
+    if not np.any(mask_np):
+        return img_pil
+
+    rows = np.any(mask_np, axis=1)
+    cols = np.any(mask_np, axis=0)
+    rmin, rmax = int(np.where(rows)[0][0]), int(np.where(rows)[0][-1])
+    cmin, cmax = int(np.where(cols)[0][0]), int(np.where(cols)[0][-1])
+
+    bw = cmax - cmin + 1
+    bh = rmax - rmin + 1
+
+    # Check if this is a scene-wide generation (e.g. background replacement or full image)
+    is_scene_wide = (bw >= int(w_orig * 0.75) and bh >= int(h_orig * 0.75))
+
+    sys.stderr.write(f"[PhotoCraft AI] Generative Fill with prompt: '{prompt}' (box: {bw}x{bh})...\n")
+
+    full_prompt = f"{prompt.strip()}, 8k uhd, photorealistic, cinematic lighting, sharp details"
+    encoded_prompt = urllib.parse.quote(full_prompt)
+
+    if is_scene_wide:
+        gen_w = 768 if w_orig >= h_orig else 512
+        gen_h = 512 if w_orig >= h_orig else 768
+    else:
+        aspect = bw / max(bh, 1)
+        if aspect >= 1.4:
+            gen_w, gen_h = 768, 512
+        elif aspect <= 0.7:
+            gen_w, gen_h = 512, 768
+        else:
+            gen_w, gen_h = 512, 512
+
+    poll_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width={gen_w}&height={gen_h}&nologo=true&model=flux"
+    req = urllib.request.Request(poll_url, headers={"User-Agent": "Photocraft-dev/0.23.1"})
+
+    generated_img = None
+    try:
+        with urllib.request.urlopen(req, timeout=35) as resp:
+            data = resp.read()
+            generated_img = Image.open(io.BytesIO(data)).convert("RGB")
+    except Exception as e:
+        sys.stderr.write(f"[PhotoCraft AI] Online generation notice ({e}), falling back to LaMa Inpainting...\n")
+        return None
+
+    if generated_img is None:
+        return None
+
+    if is_scene_wide:
+        gen_scaled = generated_img.resize((w_orig, h_orig), Image.Resampling.LANCZOS)
+        base_np = np.array(img_pil.convert("RGB")).astype(np.float32) / 255.0
+        gen_np = np.array(gen_scaled).astype(np.float32) / 255.0
+        m_np = np.array(mask_pil.convert("L")).astype(np.float32) / 255.0
+        m_soft = gaussian_filter(m_np, sigma=1.5)[..., np.newaxis]
+        m_soft = np.clip(m_soft * 1.1, 0.0, 1.0)
+        blended = gen_np * m_soft + base_np * (1.0 - m_soft)
+        return Image.fromarray((blended * 255.0).clip(0, 255).astype(np.uint8))
+    else:
+        gen_scaled = generated_img.resize((bw, bh), Image.Resampling.LANCZOS)
+        crop_base = img_pil.crop((cmin, rmin, cmax + 1, rmax + 1)).convert("RGB")
+        crop_mask = mask_pil.crop((cmin, rmin, cmax + 1, rmax + 1)).convert("L")
+
+        base_np = np.array(crop_base).astype(np.float32) / 255.0
+        gen_np = np.array(gen_scaled).astype(np.float32) / 255.0
+        m_np = np.array(crop_mask).astype(np.float32) / 255.0
+        m_soft = gaussian_filter(m_np, sigma=1.2)[..., np.newaxis]
+        m_soft = np.clip(m_soft * 1.1, 0.0, 1.0)
+
+        blended_crop = gen_np * m_soft + base_np * (1.0 - m_soft)
+        blended_pil = Image.fromarray((blended_crop * 255.0).clip(0, 255).astype(np.uint8))
+
+        result = img_pil.copy()
+        result.paste(blended_pil, (cmin, rmin))
+        return result
+
 def main():
     parser = argparse.ArgumentParser(description="LaMa & Cloudflare AI Inpainting Runner")
     parser.add_argument("--input", required=True, help="Path to input image")
     parser.add_argument("--mask", default=None, help="Optional path to binary/grayscale mask image")
     parser.add_argument("--auto-watermark", action="store_true", help="Auto detect watermarks, text, and stamps")
     parser.add_argument("--auto-shadows", action="store_true", help="Auto detect and include cast shadows and reflections linked to the object")
+    parser.add_argument("--prompt", default=None, help="Text prompt for Generative Fill (Text-to-Image / Inpaint)")
     parser.add_argument("--output", required=True, help="Path to save inpainted result")
     parser.add_argument("--model", default=None, help="Explicit path to lama.onnx model")
     parser.add_argument("--engine", default="auto", choices=["auto", "lama", "cloudflare"],
@@ -405,16 +494,19 @@ def main():
             mask = detect_watermark(img)
 
         res = None
-        if args.engine == "cloudflare":
+        if args.prompt and args.prompt.strip():
+            res = generate_fill_prompt(img, mask, args.prompt.strip())
+
+        if res is None and args.engine == "cloudflare":
             sys.stderr.write("[PhotoCraft AI] Running Cloudflare Workers AI Inpainting...\n")
             res = inpaint_cloudflare(img, mask)
-        elif args.engine == "lama":
+        elif res is None and args.engine == "lama":
             if not model_path:
                 print("ERROR: LaMa model (lama.onnx) not found in models/", file=sys.stderr)
                 sys.exit(1)
             sys.stderr.write("[PhotoCraft AI] Running Local LaMa ONNX Inpainting...\n")
             res = inpaint_image(img, mask, model_path)
-        else: # auto
+        elif res is None: # auto
             if model_path and os.path.exists(model_path):
                 try:
                     sys.stderr.write("[PhotoCraft AI] Running Local LaMa ONNX Inpainting...\n")

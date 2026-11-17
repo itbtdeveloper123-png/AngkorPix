@@ -272,8 +272,51 @@ fn task_button(ui: &mut Ui, icon: Option<&str>, label: Option<&str>, tooltip: &s
     }
 }
 
+/// Photoshop-style Generative Fill prompt bar inside the Contextual Task Bar
+fn render_generative_prompt_bar(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) -> bool {
+    if !app.ui.generative_fill_expanded {
+        return false;
+    }
+
+    let (rect, _resp) = ui.allocate_exact_size(vec2(18.0, 26.0), Sense::hover());
+    crate::icons::image("sparkles", 16.0, Color32::from_rgb(168, 85, 247)).paint_at(ui, rect);
+
+    let input_resp = ui.add(
+        egui::TextEdit::singleline(&mut app.ui.generative_fill_prompt)
+            .desired_width(260.0)
+            .hint_text(tl!("Describe what you want to generate..."))
+    );
+
+    let enter_pressed = input_resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+    let gen_clicked = task_button(ui, Some("wand-sparkles"), Some(tl!("Generate")), tl!("Generate with AI (Enter)"), t).clicked();
+
+    if enter_pressed || gen_clicked {
+        let prompt = app.ui.generative_fill_prompt.trim().to_string();
+        let _ = crate::menus::invoke(app, ui.ctx(), "edit.generativeFill", json!({"prompt": prompt}));
+        app.ui.generative_fill_expanded = false;
+    }
+
+    if task_button(ui, Some("x"), None, tl!("Cancel"), t).clicked() {
+        app.ui.generative_fill_expanded = false;
+    }
+
+    separator(ui, t);
+    true
+}
+
 /// Context when there is an active selection
 fn render_selection_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
+    if render_generative_prompt_bar(app, ui, t) {
+        return;
+    }
+
+    // 1. Generative Fill (Photoshop's #1 action on selection)
+    if task_button(ui, Some("sparkles"), Some(tl!("✨ Generative Fill")), tl!("Generative Fill: Describe what to create or fill (Photoshop 2027)"), t).clicked() {
+        app.ui.generative_fill_expanded = true;
+    }
+
+    separator(ui, t);
+
     if task_button(ui, Some("lasso-select"), Some(tl!("Select and Mask…")), tl!("Refine selection edge (Cmd+Alt+R)"), t).clicked() {
         let _ = crate::menus::invoke(app, ui.ctx(), "select.selectAndMask", json!({}));
     }
@@ -599,6 +642,15 @@ impl Default for PosterComposerState {
 
 /// Default context when idle on an image/raster layer with no active selection (matches Photoshop 2026)
 fn render_default_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
+    if render_generative_prompt_bar(app, ui, t) {
+        return;
+    }
+
+    // 0. Generative Fill (Photoshop 2026/2027)
+    if task_button(ui, Some("sparkles"), Some(tl!("✨ Generative Fill")), tl!("Generative Fill / Generate Image: Describe what to create or fill (Photoshop 2027)"), t).clicked() {
+        app.ui.generative_fill_expanded = true;
+    }
+
     // 1. Select Subject (wand-sparkles icon + label)
     if task_button(ui, Some("wand-sparkles"), Some(tl!("Select Subject")), tl!("Automatically detect and select subject"), t).clicked() {
         let _ = crate::menus::invoke(app, ui.ctx(), "select.subject", json!({}));
