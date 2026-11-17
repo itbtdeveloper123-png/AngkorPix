@@ -201,34 +201,8 @@ impl CameraRawDialog {
         if self.show_before { &self.before_histogram } else { &self.after_histogram }
     }
 
-    /// Params for the engine: only the settings that differ from the defaults.
-    pub fn command_params(&self) -> Value {
-        non_defaults(&self.params)
-    }
-
-    fn image(px: &[[f32; 4]], w: usize, h: usize, display: &photocraft_engine::display_color::CanvasDisplay) -> egui::ColorImage {
-        // Bands copied straight from `px`, converted in parallel (#4682), not a whole copy of the
-        // proxy converted on one thread.
-        crate::camera_raw_detail_ui::display_image(Rect::new(0, 0, w as i32, h as i32), display, |r, out| {
-            let start = (r.y0.max(0) as usize).saturating_mul(w);
-            if let Some(src) = px.get(start..start.saturating_add(out.len())) {
-                out.copy_from_slice(src);
-            }
-        })
-    }
-
-    /// Develops the proxy with the current settings and shows it, on this thread. The control
-    /// channel and the first frame use this, so a reply always describes its own settings; the
-    /// dialog's own controls go through [`Self::request_render`].
-    pub(crate) fn render(&mut self, ctx: &egui::Context) {
-        // A render still running on the worker has older settings than this one.
-        self.pending = None;
-        let frame = self.proxy_job().run();
-        self.publish(ctx, frame);
-        self.dirty = false;
-    }
-
-    fn proxy_job(&self) -> ProxyJob {
+    /// Returns effective develop parameters taking section enable/disable state into account.
+    pub fn effective_params(&self) -> CameraRaw {
         let mut params = self.params.clone();
         if !self.section_enabled[0] {
             params.exposure = 0.0;
@@ -282,6 +256,38 @@ impl CameraRawDialog {
             params.calibration_hue = [0.0; 3];
             params.calibration_sat = [0.0; 3];
         }
+        params
+    }
+
+    /// Params for the engine: only the settings that differ from the defaults.
+    pub fn command_params(&self) -> Value {
+        non_defaults(&self.effective_params())
+    }
+
+    fn image(px: &[[f32; 4]], w: usize, h: usize, display: &photocraft_engine::display_color::CanvasDisplay) -> egui::ColorImage {
+        // Bands copied straight from `px`, converted in parallel (#4682), not a whole copy of the
+        // proxy converted on one thread.
+        crate::camera_raw_detail_ui::display_image(Rect::new(0, 0, w as i32, h as i32), display, |r, out| {
+            let start = (r.y0.max(0) as usize).saturating_mul(w);
+            if let Some(src) = px.get(start..start.saturating_add(out.len())) {
+                out.copy_from_slice(src);
+            }
+        })
+    }
+
+    /// Develops the proxy with the current settings and shows it, on this thread. The control
+    /// channel and the first frame use this, so a reply always describes its own settings; the
+    /// dialog's own controls go through [`Self::request_render`].
+    pub(crate) fn render(&mut self, ctx: &egui::Context) {
+        // A render still running on the worker has older settings than this one.
+        self.pending = None;
+        let frame = self.proxy_job().run();
+        self.publish(ctx, frame);
+        self.dirty = false;
+    }
+
+    fn proxy_job(&self) -> ProxyJob {
+        let params = self.effective_params();
 
         ProxyJob {
             proxy: self.proxy.clone(),

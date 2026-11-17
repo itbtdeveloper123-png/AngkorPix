@@ -122,15 +122,21 @@ fn cr_slider_track(
     gradient: Option<&[Color32]>,
 ) -> egui::Response {
     let w = ui.available_width().max(40.0);
-    let (rect, mut resp) = ui.allocate_exact_size(vec2(w, 14.0), Sense::click_and_drag());
+    let (rect, mut resp) = ui.allocate_exact_size(vec2(w, 20.0), Sense::click_and_drag());
     let track_pad = 5.0;
     let track = ERect::from_min_max(
-        pos2(rect.left() + track_pad, rect.center().y - 1.5),
-        pos2(rect.right() - track_pad, rect.center().y + 1.5),
+        pos2(rect.left() + track_pad, rect.top() + 5.0),
+        pos2(rect.right() - track_pad, rect.top() + 8.0),
     );
 
-    if let Some(p) = resp.interact_pointer_pos()
-        && (resp.dragged() || resp.clicked())
+    let pointer_pos = resp
+        .interact_pointer_pos()
+        .or_else(|| ui.input(|i| i.pointer.interact_pos()))
+        .or_else(|| ui.input(|i| i.pointer.latest_pos()))
+        .or_else(|| resp.hover_pos());
+
+    if (resp.dragged() || resp.clicked())
+        && let Some(p) = pointer_pos
     {
         let f = ((p.x - track.left()) / track.width()).clamp(0.0, 1.0);
         let nv = lo + f * (hi - lo);
@@ -138,6 +144,12 @@ fn cr_slider_track(
             *value = nv;
             resp.mark_changed();
         }
+    }
+
+    if resp.double_clicked() {
+        let def = if lo <= 0.0 && hi >= 0.0 { 0.0 } else { (lo + hi) * 0.5 };
+        *value = def;
+        resp.mark_changed();
     }
 
     let f = if hi > lo {
@@ -181,7 +193,7 @@ fn cr_slider_track(
     }
 
     // 2. Draw Photoshop 2022 upward-pointing triangle thumb ▲ pointing up into track
-    let tip_y = track.bottom();
+    let tip_y = track.bottom() + 0.5;
     let base_y = tip_y + 6.5;
     let (fill, stroke) = if resp.dragged() || resp.hovered() {
         (Color32::WHITE, Stroke::new(1.0, Color32::from_black_alpha(220)))
@@ -234,8 +246,32 @@ fn cr_slider_row_with_disclosure(
         }
 
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            let arrow = if *open { "▼" } else { "◀" };
-            if ui.small_button(arrow).on_hover_text(tl!("Toggle more options")).clicked() {
+            let (btn_rect, btn_resp) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::click());
+            if btn_resp.hovered() {
+                ui.painter().rect_filled(btn_rect, t.radius_sm, Color32::from_white_alpha(20));
+            }
+            let bc = btn_rect.center();
+            let mut arrow_mesh = egui::Mesh::default();
+            if *open {
+                // Down
+                let p0 = pos2(bc.x - 3.5, bc.y - 2.0);
+                let p1 = pos2(bc.x + 3.5, bc.y - 2.0);
+                let p2 = pos2(bc.x, bc.y + 2.5);
+                arrow_mesh.colored_vertex(p0, t.text_dim);
+                arrow_mesh.colored_vertex(p1, t.text_dim);
+                arrow_mesh.colored_vertex(p2, t.text_dim);
+            } else {
+                // Left
+                let p0 = pos2(bc.x + 2.0, bc.y - 3.5);
+                let p1 = pos2(bc.x - 3.0, bc.y);
+                let p2 = pos2(bc.x + 2.0, bc.y + 3.5);
+                arrow_mesh.colored_vertex(p0, t.text_dim);
+                arrow_mesh.colored_vertex(p1, t.text_dim);
+                arrow_mesh.colored_vertex(p2, t.text_dim);
+            }
+            arrow_mesh.add_triangle(0, 1, 2);
+            ui.painter().add(arrow_mesh);
+            if btn_resp.on_hover_text(tl!("Toggle more options")).clicked() {
                 *open = !*open;
             }
 
@@ -363,19 +399,34 @@ fn section(
         painter.rect_filled(head_rect, t.radius_sm, Color32::from_white_alpha(18));
     }
 
-    let arrow = if *open { "▾" } else { "▸" };
+    // Direct vector drawing of the disclosure triangle arrow (prevents missing tofu glyphs in all font fallbacks)
+    let arrow_cx = head_rect.left() + 9.0;
+    let arrow_cy = head_rect.center().y;
     let arrow_col = if *open { t.accent } else { t.text_dim };
-    painter.text(
-        pos2(head_rect.left() + 4.0, head_rect.center().y),
-        Align2::LEFT_CENTER,
-        arrow,
-        FontId::proportional(13.0),
-        arrow_col,
-    );
+    let mut arrow_mesh = egui::Mesh::default();
+    if *open {
+        // Pointing down: (cx - 4.0, cy - 2.5), (cx + 4.0, cy - 2.5), (cx, cy + 3.0)
+        let p0 = pos2(arrow_cx - 4.0, arrow_cy - 2.5);
+        let p1 = pos2(arrow_cx + 4.0, arrow_cy - 2.5);
+        let p2 = pos2(arrow_cx, arrow_cy + 3.0);
+        arrow_mesh.colored_vertex(p0, arrow_col);
+        arrow_mesh.colored_vertex(p1, arrow_col);
+        arrow_mesh.colored_vertex(p2, arrow_col);
+    } else {
+        // Pointing right: (cx - 2.5, cy - 4.0), (cx + 3.5, cy), (cx - 2.5, cy + 4.0)
+        let p0 = pos2(arrow_cx - 2.5, arrow_cy - 4.0);
+        let p1 = pos2(arrow_cx + 3.5, arrow_cy);
+        let p2 = pos2(arrow_cx - 2.5, arrow_cy + 4.0);
+        arrow_mesh.colored_vertex(p0, arrow_col);
+        arrow_mesh.colored_vertex(p1, arrow_col);
+        arrow_mesh.colored_vertex(p2, arrow_col);
+    }
+    arrow_mesh.add_triangle(0, 1, 2);
+    painter.add(arrow_mesh);
 
     let title_col = if *enabled { t.text } else { t.text_faint };
     painter.text(
-        pos2(head_rect.left() + 18.0, head_rect.center().y),
+        pos2(head_rect.left() + 20.0, head_rect.center().y),
         Align2::LEFT_CENTER,
         title_tr,
         FontId::proportional(12.5),
@@ -418,7 +469,12 @@ fn section(
 
     let mut toggled = false;
     if resp.clicked() {
-        if eye_hover {
+        let click_pos = resp
+            .interact_pointer_pos()
+            .or_else(|| ui.input(|i| i.pointer.interact_pos()))
+            .or_else(|| ui.input(|i| i.pointer.latest_pos()));
+        let is_eye = click_pos.map_or(eye_hover, |p| eye_rect.contains(p));
+        if is_eye {
             *enabled = !*enabled;
             toggled = true;
         } else {
@@ -1359,18 +1415,35 @@ fn render_snapshots_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut 
 
 fn render_info_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool, t: &Tokens) {
     let p = &mut d.params;
-    ui.label(egui::RichText::new(tl!("Camera Raw Information & Preferences")).font(FontId::proportional(11.5)).color(t.text_dim));
+    ui.label(egui::RichText::new(tl!("Camera Raw Information & Preferences")).font(FontId::proportional(13.0)).strong().color(t.text));
     ui.add_space(8.0);
+
+    widgets::section_label(ui, tl!("Display & Overlays"));
+    if widgets::checkbox(ui, &mut d.show_grid, tl!("Show Grid (3×3)")).changed() {
+        *dirty = true;
+    }
+    if widgets::checkbox(ui, &mut d.show_before, tl!("Before / After Preview (Y)")).changed() {
+        *dirty = true;
+    }
+
+    ui.add_space(8.0);
+    widgets::section_label(ui, tl!("System & Pipeline"));
     ui.label(format!("{}: {} × {} px", tl!("Image Size"), d.full_w, d.full_h));
     ui.label(format!("{}: {} × {} px", tl!("Proxy Size"), d.pw, d.ph));
     ui.label(format!("{}: {}", tl!("Color Pipeline"), "32-bit Floating Point Linear sRGB"));
     ui.label(format!("{}: {}", tl!("Acceleration"), if d.gpu.is_some() { "GPU DirectML/Vulkan" } else { "CPU Multithreaded (Rayon)" }));
+
     ui.add_space(12.0);
-    if ui.button(tl!("↺ Reset All Settings")).clicked() {
+    widgets::section_label(ui, tl!("Reset Options"));
+    if ui.button(tl!("↺ Reset All Settings")).on_hover_text(tl!("Restore all development sliders to defaults")).clicked() {
         *p = CameraRaw::default();
         d.current_wb_preset = "As Shot".to_string();
         d.current_profile = "Adobe Color".to_string();
         *dirty = true;
+    }
+    ui.add_space(6.0);
+    if ui.button(tl!("← Return to Edit")).clicked() {
+        d.active_tab = 0;
     }
 }
 
@@ -1584,10 +1657,13 @@ fn draw(app: &mut PhotocraftApp, ctx: &egui::Context, own_window: bool) {
         props.horizontal(|ui| {
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui.small_button("⛶").on_hover_text(tl!("Toggle Full Screen")).clicked() {
-                    // toggle full screen
+                    let cur_fs = ctx.input(|i| i.viewport().fullscreen.unwrap_or(false));
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(!cur_fs));
                 }
-                if ui.small_button("⚙").on_hover_text(tl!("Camera Raw Preferences…")).clicked() {
-                    d.active_tab = 7;
+                let is_settings = d.active_tab == 7;
+                let set_btn = egui::Button::new("⚙").selected(is_settings);
+                if ui.add(set_btn).on_hover_text(tl!("Camera Raw Preferences…")).clicked() {
+                    d.active_tab = if is_settings { 0 } else { 7 };
                 }
                 if ui.small_button("📥").on_hover_text(tl!("Save Settings… (XMP)")).clicked() {
                     action = Some("save");
