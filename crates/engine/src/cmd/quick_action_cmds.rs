@@ -569,46 +569,93 @@ fn run_ai_inpaint(
     let script_path = script_candidates.into_iter().find(|p| p.exists())
         .ok_or_else(|| "scripts/inpaint_infer.py not found".to_string())?;
 
-    let py_cmd = if cfg!(windows) { "python" } else { "python3" };
-    let mut cmd = std::process::Command::new(py_cmd);
-    cmd.arg(script_path)
-        .arg("--input").arg(in_file.path())
-        .arg("--output").arg(&out_path);
-
-    if let Some(eng) = engine {
-        cmd.arg("--engine").arg(eng);
+    let mut py_candidates = Vec::new();
+    #[cfg(windows)]
+    {
+        for p in [
+            "C:\\Python314\\python.exe",
+            "C:\\Python313\\python.exe",
+            "C:\\Python312\\python.exe",
+            "C:\\Python311\\python.exe",
+            "C:\\Python310\\python.exe",
+        ] {
+            if std::path::Path::new(p).exists() {
+                py_candidates.push(std::ffi::OsString::from(p));
+            }
+        }
+        if let Ok(local_appdata) = std::env::var("LOCALAPPDATA") {
+            let base = std::path::PathBuf::from(local_appdata).join("Programs\\Python");
+            if let Ok(entries) = std::fs::read_dir(base) {
+                for entry in entries.flatten() {
+                    let exe = entry.path().join("python.exe");
+                    if exe.exists() {
+                        py_candidates.push(exe.into_os_string());
+                    }
+                }
+            }
+        }
     }
+    py_candidates.push(std::ffi::OsString::from(if cfg!(windows) { "python" } else { "python3" }));
 
-    if let Some(pr) = prompt {
-        let trimmed = pr.trim();
-        if !trimmed.is_empty() {
-            cmd.arg("--prompt").arg(trimmed);
+    let mut last_err = String::new();
+    let mut success = false;
+
+    for py_cmd in &py_candidates {
+        let mut cmd = std::process::Command::new(py_cmd);
+        cmd.arg(&script_path)
+            .arg("--input").arg(in_file.path())
+            .arg("--output").arg(&out_path);
+
+        if let Some(eng) = engine {
+            cmd.arg("--engine").arg(eng);
+        }
+
+        if let Some(pr) = prompt {
+            let trimmed = pr.trim();
+            if !trimmed.is_empty() {
+                cmd.arg("--prompt").arg(trimmed);
+            }
+        }
+
+        if let Some(ref mf) = mask_file_opt {
+            cmd.arg("--mask").arg(mf.path());
+            cmd.arg("--auto-shadows");
+        } else if prompt.is_some_and(|pr| !pr.trim().is_empty()) {
+            // Full-canvas Generative Fill: do not pass --auto-watermark
+        } else {
+            cmd.arg("--auto-watermark");
+        }
+
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            const CREATE_NO_WINDOW: u32 = 0x08000000;
+            cmd.creation_flags(CREATE_NO_WINDOW);
+        }
+
+        match cmd.output() {
+            Ok(output) => {
+                if output.status.success() {
+                    success = true;
+                    break;
+                } else {
+                    let err_msg = String::from_utf8_lossy(&output.stderr);
+                    let err_trimmed = err_msg.trim();
+                    last_err = if err_trimmed.is_empty() {
+                        String::from_utf8_lossy(&output.stdout).to_string()
+                    } else {
+                        err_trimmed.to_string()
+                    };
+                }
+            }
+            Err(e) => {
+                last_err = format!("failed to launch {py_cmd:?}: {e}");
+            }
         }
     }
 
-    if let Some(ref mf) = mask_file_opt {
-        cmd.arg("--mask").arg(mf.path());
-        cmd.arg("--auto-shadows");
-    } else {
-        cmd.arg("--auto-watermark");
-    }
-
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        const CREATE_NO_WINDOW: u32 = 0x08000000;
-        cmd.creation_flags(CREATE_NO_WINDOW);
-    }
-
-    let output = cmd.output().map_err(|e| format!("failed to execute Python ({py_cmd}): {e}"))?;
-    if !output.status.success() {
-        let err_msg = String::from_utf8_lossy(&output.stderr);
-        let err_trimmed = err_msg.trim();
-        return Err(if err_trimmed.is_empty() {
-            String::from_utf8_lossy(&output.stdout).to_string()
-        } else {
-            err_trimmed.to_string()
-        });
+    if !success {
+        return Err(if last_err.is_empty() { "AI script execution failed".into() } else { last_err });
     }
 
     if !out_path.exists() {
@@ -656,9 +703,12 @@ fn ai_remove(s: &mut Session, p: &Value) -> Result<Value> {
     let doc_bounds = d.doc.bounds();
     let l = d.doc.layer(pid).ok_or(EngineError::NoLayer(pid))?;
     let surf = l.surface().ok_or_else(|| EngineError::Other("the active layer has no pixels".into()))?;
-    let bounds = surf.content_bounds().intersect(&doc_bounds);
-    if bounds.is_empty() {
-        return Err(EngineError::Other("the active layer is empty".into()));
+    let mut bounds = surf.content_bounds().intersect(&doc_bounds);
+    if bounds.is_empty() || bounds.width() < 4 || bounds.height() < 4 {
+        bounds = doc_bounds;
+    }
+    if bounds.is_empty() || bounds.width() < 4 || bounds.height() < 4 {
+        return Err(EngineError::Other("document dimensions too small".into()));
     }
 
     let has_selection = d.doc.selection.as_ref().is_some_and(|sel| !sel.content_bounds().is_empty());
@@ -718,9 +768,12 @@ fn generative_fill(s: &mut Session, p: &Value) -> Result<Value> {
     let doc_bounds = d.doc.bounds();
     let l = d.doc.layer(pid).ok_or(EngineError::NoLayer(pid))?;
     let surf = l.surface().ok_or_else(|| EngineError::Other("the active layer has no pixels".into()))?;
-    let bounds = surf.content_bounds().intersect(&doc_bounds);
-    if bounds.is_empty() {
-        return Err(EngineError::Other("the active layer is empty".into()));
+    let mut bounds = surf.content_bounds().intersect(&doc_bounds);
+    if bounds.is_empty() || bounds.width() < 4 || bounds.height() < 4 {
+        bounds = doc_bounds;
+    }
+    if bounds.is_empty() || bounds.width() < 4 || bounds.height() < 4 {
+        return Err(EngineError::Other("document dimensions too small".into()));
     }
 
     let has_selection = d.doc.selection.as_ref().is_some_and(|sel| !sel.content_bounds().is_empty());
@@ -761,7 +814,12 @@ fn generative_fill(s: &mut Session, p: &Value) -> Result<Value> {
             })?;
             Ok(json!({"status": "success", "prompt": prompt_param.unwrap_or(""), "engine": engine_param.unwrap_or("auto")}))
         }
-        Err(_) => {
+        Err(err) => {
+            if let Some(pr) = prompt_param
+                && !pr.trim().is_empty()
+            {
+                return Err(EngineError::Other(format!("Generative AI notice: {err}")));
+            }
             if has_selection {
                 let _ = s.execute("edit.deleteAndFillSelection", json!({}))?;
                 let _ = s.execute("select.deselect", json!({}));

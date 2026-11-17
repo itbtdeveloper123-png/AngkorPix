@@ -287,12 +287,22 @@ fn render_generative_prompt_bar(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens
             .hint_text(tl!("Describe what you want to generate..."))
     );
 
-    let enter_pressed = input_resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+    let enter_pressed = ui.input(|i| i.key_pressed(egui::Key::Enter)) && (input_resp.has_focus() || input_resp.lost_focus());
     let gen_clicked = task_button(ui, Some("wand-sparkles"), Some(tl!("Generate")), tl!("Generate with AI (Enter)"), t).clicked();
 
     if enter_pressed || gen_clicked {
         let prompt = app.ui.generative_fill_prompt.trim().to_string();
-        let _ = crate::menus::invoke(app, ui.ctx(), "edit.generativeFill", json!({"prompt": prompt}));
+        app.ui.status = tl!("✨ Generating with AI…").into();
+        match crate::menus::invoke(app, ui.ctx(), "edit.generativeFill", json!({"prompt": prompt})) {
+            Ok(_) => {
+                app.ui.status = tl!("✨ Generative Fill complete").into();
+                app.ui.status_error = false;
+            }
+            Err(e) => {
+                app.ui.status = format!("Generative AI notice: {e}");
+                app.ui.status_error = true;
+            }
+        }
         app.ui.generative_fill_expanded = false;
     }
 

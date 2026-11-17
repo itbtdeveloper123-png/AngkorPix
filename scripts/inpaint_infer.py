@@ -488,6 +488,10 @@ def main():
             if args.auto_shadows:
                 sys.stderr.write("[PhotoCraft AI] Checking for linked cast shadows and reflections...\n")
                 mask = expand_mask_to_shadows(img, mask)
+        elif args.prompt and args.prompt.strip() and not args.auto_watermark:
+            # Full-canvas Generative Fill / Text-to-Image when no mask is specified
+            sys.stderr.write("[PhotoCraft AI] Full-canvas Generative Fill (Text-to-Image / Scene Generation)...\n")
+            mask = Image.new("L", img.size, 255)
         else:
             # Auto-detect watermarks/text across the image (dewatermark.ai style)
             sys.stderr.write("[PhotoCraft AI] Auto-detecting watermarks and text across the image...\n")

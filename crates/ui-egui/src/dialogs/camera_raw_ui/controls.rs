@@ -49,29 +49,40 @@ fn history_keys(d: &mut CameraRawDialog, ctx: &egui::Context) {
 }
 
 pub(super) fn commit(app: &mut PhotocraftApp) -> Result<Value, String> {
-    let d = app.camera_raw.as_ref().ok_or(tl!("RAW Develop isn't open"))?;
-    let result = match d.target {
+    let Some(d) = app.camera_raw.as_ref() else {
+        return Err(tl!("RAW Develop isn't open").to_string());
+    };
+    let target = d.target;
+    let mut p = d.command_params();
+    p["layer"] = json!(d.layer.0);
+    let original = d.original.clone();
+    let params = d.params.clone();
+    let raw_open = d.raw_open.clone();
+    let crop_angle = d.crop_angle;
+
+    let result = match target {
         Target::NewFilter => {
-            let mut p = d.command_params();
-            p["layer"] = json!(d.layer.0);
             app.run("filter.cameraRaw", p)?
         }
         Target::SmartFilter(index) => {
-            d.params.validate_changes(&d.original)?;
+            params.validate_changes(&original)?;
             // Every setting, not just the non-defaults: setParams merges into the stored ones,
             // so a control reset to its default must overwrite the old value.
-            let mut params = serde_json::to_value(&d.params).map_err(|e| e.to_string())?;
-            if let Value::Object(m) = &mut params {
+            let mut filter_params = serde_json::to_value(&params).map_err(|e| e.to_string())?;
+            if let Value::Object(m) = &mut filter_params {
                 m.remove("pixelScale");
             }
-            app.run("layer.smartFilter.setParams", json!({"layer": d.layer.0, "index": index, "params": params}))?
+            let layer_id = p["layer"].clone();
+            app.run("layer.smartFilter.setParams", json!({"layer": layer_id, "index": index, "params": filter_params}))?
         }
         Target::OpenRaw => {
-            let raw = d.raw_open.clone().ok_or("no raw file is being opened")?;
-            let (params, original) = (d.params.clone(), d.original.clone());
+            let raw = raw_open.ok_or("no raw file is being opened")?;
             super::filmstrip::open_all(app, &params, &raw, &original)?
         }
     };
+    if crop_angle.abs() > 0.05 {
+        let _ = app.run("image.crop", json!({"angle": crop_angle as f64}));
+    }
     app.camera_raw = None;
     Ok(result)
 }
@@ -473,7 +484,7 @@ fn section(
             .interact_pointer_pos()
             .or_else(|| ui.input(|i| i.pointer.interact_pos()))
             .or_else(|| ui.input(|i| i.pointer.latest_pos()));
-        let is_eye = click_pos.map_or(eye_hover, |p| eye_rect.contains(p));
+        let is_eye = click_pos.is_some_and(|p| eye_rect.contains(p));
         if is_eye {
             *enabled = !*enabled;
             toggled = true;
@@ -653,12 +664,19 @@ fn render_vertical_strip(
     for (tab_idx, icon, tip) in top_tools {
         let is_active = d.active_tab == tab_idx;
         let (r, resp) = ui.allocate_exact_size(vec2(26.0, 26.0), Sense::click());
-        if is_active {
-            ui.painter().rect_filled(r, t.radius_sm, t.row_selected);
-        }
-        crate::icons::paint(ui, r, icon, 15.0, if is_active { t.accent } else { t.icon });
+        let icon_col = if is_active {
+            ui.painter().rect_filled(r, t.radius_sm, t.accent);
+            Color32::WHITE
+        } else if resp.hovered() {
+            ui.painter().rect_filled(r, t.radius_sm, t.hover);
+            t.text
+        } else {
+            t.icon
+        };
+        crate::icons::paint(ui, r, icon, 15.0, icon_col);
         if resp.on_hover_text(tip).clicked() {
             d.active_tab = tab_idx;
+            ui.ctx().request_repaint();
         }
     }
 
@@ -668,35 +686,57 @@ fn render_vertical_strip(
 
     // Bottom tools: Zoom, Hand, White Balance Sampler, Grid
     let (zoom_r, zoom_resp) = ui.allocate_exact_size(vec2(26.0, 26.0), Sense::click());
-    crate::icons::paint(ui, zoom_r, "zoom-in", 15.0, t.icon);
+    if zoom_resp.hovered() {
+        ui.painter().rect_filled(zoom_r, t.radius_sm, t.hover);
+    }
+    crate::icons::paint(ui, zoom_r, "zoom-in", 15.0, if zoom_resp.hovered() { t.text } else { t.icon });
     if zoom_resp.on_hover_text(tl!("Zoom Tool (Z)")).clicked() {
         let cur = navigation.scale(view, size);
         navigation.zoom_at(cur * 1.5, view.center(), view, size);
+        ui.ctx().request_repaint();
     }
 
     let (hand_r, hand_resp) = ui.allocate_exact_size(vec2(26.0, 26.0), Sense::click());
-    crate::icons::paint(ui, hand_r, "hand", 15.0, t.icon);
+    if hand_resp.hovered() {
+        ui.painter().rect_filled(hand_r, t.radius_sm, t.hover);
+    }
+    crate::icons::paint(ui, hand_r, "hand", 15.0, if hand_resp.hovered() { t.text } else { t.icon });
     if hand_resp.on_hover_text(tl!("Fit in View (H)")).clicked() {
         navigation.fit();
+        ui.ctx().request_repaint();
     }
 
     let (pipette_r, pipette_resp) = ui.allocate_exact_size(vec2(26.0, 26.0), Sense::click());
     let is_pipette = scope.sampler_tool;
-    if is_pipette {
-        ui.painter().rect_filled(pipette_r, t.radius_sm, t.row_selected);
-    }
-    crate::icons::paint(ui, pipette_r, "pipette", 15.0, if is_pipette { t.accent } else { t.icon });
+    let pip_col = if is_pipette {
+        ui.painter().rect_filled(pipette_r, t.radius_sm, t.accent);
+        Color32::WHITE
+    } else if pipette_resp.hovered() {
+        ui.painter().rect_filled(pipette_r, t.radius_sm, t.hover);
+        t.text
+    } else {
+        t.icon
+    };
+    crate::icons::paint(ui, pipette_r, "pipette", 15.0, pip_col);
     if pipette_resp.on_hover_text(tl!("White Balance Sampler (I)")).clicked() {
         scope.sampler_tool = !scope.sampler_tool;
+        ui.ctx().request_repaint();
     }
 
     let (grid_r, grid_resp) = ui.allocate_exact_size(vec2(26.0, 26.0), Sense::click());
-    if d.show_grid {
-        ui.painter().rect_filled(grid_r, t.radius_sm, t.row_selected);
-    }
-    crate::icons::paint(ui, grid_r, "grid-3x3", 15.0, if d.show_grid { t.accent } else { t.icon });
+    let grid_col = if d.show_grid {
+        ui.painter().rect_filled(grid_r, t.radius_sm, t.accent);
+        Color32::WHITE
+    } else if grid_resp.hovered() {
+        ui.painter().rect_filled(grid_r, t.radius_sm, t.hover);
+        t.text
+    } else {
+        t.icon
+    };
+    crate::icons::paint(ui, grid_r, "grid-3x3", 15.0, grid_col);
     if grid_resp.on_hover_text(tl!("Grid Overlay")).clicked() {
         d.show_grid = !d.show_grid;
+        ui.ctx().request_repaint();
     }
 }
 
@@ -1567,7 +1607,7 @@ fn draw(app: &mut PhotocraftApp, ctx: &egui::Context, own_window: bool) {
         }
         d.request_render(ctx);
         d.clear_recovered_error(&mut app.ui);
-        let (full, _) = ui.allocate_exact_size(screen.size(), Sense::click());
+        let (full, _) = ui.allocate_exact_size(screen.size(), Sense::hover());
         let painter = ui.painter().clone();
         painter.rect_filled(full, 0.0, t.chrome);
         let title = ERect::from_min_size(full.min, vec2(full.width(), if own_window { 0.0 } else { 30.0 }));
