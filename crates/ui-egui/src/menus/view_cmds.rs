@@ -104,6 +104,7 @@ pub struct ViewOptions {
     pub pixel_aspect_correction: bool,
     pub pattern_preview: bool,
     pub pixel_art_preview: bool,
+    pub quick_compare: bool,
     /// Window › Arrange layout of the document area: "tabs" or a tile/n-up layout id.
     pub arrange: String,
     /// Where the borders between arranged documents were dragged (#10101): fractions of the
@@ -140,6 +141,7 @@ impl Default for ViewOptions {
             pixel_aspect_correction: true,
             pattern_preview: false,
             pixel_art_preview: false,
+            quick_compare: false,
             arrange: "tabs".into(),
             arrange_splits: Vec::new(),
             font_preview_size: "medium".into(),

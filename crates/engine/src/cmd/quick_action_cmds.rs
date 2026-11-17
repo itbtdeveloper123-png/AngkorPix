@@ -580,6 +580,7 @@ fn run_ai_inpaint(
 
     if let Some(ref mf) = mask_file_opt {
         cmd.arg("--mask").arg(mf.path());
+        cmd.arg("--auto-shadows");
     } else {
         cmd.arg("--auto-watermark");
     }

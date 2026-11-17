@@ -429,6 +429,20 @@ pub fn t(s: &str) -> &str {
 
 /// Translate an English UI string; unknown strings come back unchanged.
 pub fn tr(lang: Lang, s: &str) -> &str {
+    if lang.code() == "km" {
+        match s {
+            "Relight…" => return "កែសម្រួលពន្លឺ (Relight)…",
+            "Relight" => return "កែសម្រួលពន្លឺ (Relight)",
+            "Quick Compare (Before/After)" => return "ប្រៀបធៀបរូបភាពដើម (Quick Compare)",
+            "Angle" => return "មុំពន្លឺ (Angle)",
+            "Elevation" => return "កម្ពស់ពន្លឺ (Elevation)",
+            "Intensity" => return "កម្រិតពន្លឺ (Intensity)",
+            "Ambient" => return "ពន្លឺជុំវិញ (Ambient)",
+            "Warmth" => return "កម្រិតកម្ដៅ (Warmth)",
+            "Softness" => return "ភាពទន់ (Softness)",
+            _ => {}
+        }
+    }
     lang.i18n().t(lang.lang, s)
 }
 

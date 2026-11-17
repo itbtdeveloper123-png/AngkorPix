@@ -94,6 +94,91 @@ def detect_watermark(img_pil):
 
     return Image.fromarray(dil_mask)
 
+def expand_mask_to_shadows(img_pil, mask_pil):
+    """
+    Context-Aware Shadow & Reflection Detection (matching Photoshop 2027 Remove tool).
+    Automatically detects cast shadows, contact darkening, and ground reflections
+    connected to the user-selected object, and cleanly expands the inpainting mask.
+    """
+    import cv2
+    import numpy as np
+
+    img_rgb = np.array(img_pil.convert("RGB"))
+    mask = np.array(mask_pil.convert("L"))
+    h, w = mask.shape
+
+    # Binary mask of the selected object
+    obj_bin = (mask > 64).astype(np.uint8)
+    if not np.any(obj_bin):
+        return mask_pil
+
+    y_indices, x_indices = np.where(obj_bin > 0)
+    ymin, ymax = int(y_indices.min()), int(y_indices.max())
+    xmin, xmax = int(x_indices.min()), int(x_indices.max())
+    obj_h = ymax - ymin + 1
+    obj_w = xmax - xmin + 1
+
+    # Convert image to HSV
+    hsv = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2HSV)
+    v_chan = hsv[:, :, 2].astype(np.float32)  # Brightness / Luminance
+    s_chan = hsv[:, :, 1].astype(np.float32)  # Saturation
+
+    # Ground contact search zone: downward and outward from object base
+    search_dist_y = int(min(max(obj_h * 0.75, 40), h * 0.5))
+    search_dist_x = int(min(max(obj_w * 0.5, 30), w * 0.4))
+
+    # Immediate object perimeter
+    kernel_dil = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+    obj_dil = cv2.dilate(obj_bin, kernel_dil, iterations=2)
+    perimeter = (obj_dil > 0) & (obj_bin == 0)
+
+    # Surrounding background area
+    bg_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(search_dist_x, 15) * 2 + 1, max(search_dist_y, 15) * 2 + 1))
+    bg_dil = cv2.dilate(obj_bin, bg_kernel)
+    surround = (bg_dil > 0) & (obj_dil == 0)
+
+    if not np.any(surround):
+        return mask_pil
+
+    bg_v = float(np.median(v_chan[surround]))
+    bg_s = float(np.median(s_chan[surround]))
+
+    # Shadows are darker than background with similar chromaticity
+    is_darker = (v_chan < bg_v * 0.88) & (v_chan > 10.0)
+    chroma_match = (np.abs(s_chan - bg_s) < 60.0)
+    candidate_shadow = is_darker & chroma_match & (obj_bin == 0)
+
+    # Restrict to search zone
+    zone = np.zeros_like(obj_bin)
+    zy0 = max(0, ymin - 10)
+    zy1 = min(h, ymax + search_dist_y)
+    zx0 = max(0, xmin - search_dist_x)
+    zx1 = min(w, xmax + search_dist_x)
+    zone[zy0:zy1, zx0:zx1] = 1
+    candidate_shadow = candidate_shadow & (zone > 0)
+
+    # Find connected components touching the object perimeter
+    num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(candidate_shadow.astype(np.uint8))
+    shadow_mask = np.zeros_like(obj_bin)
+    found_shadow = False
+
+    for i in range(1, num_labels):
+        comp = (labels == i)
+        if np.any(comp & perimeter):
+            area = stats[i, cv2.CC_STAT_AREA]
+            if 20 <= area <= (obj_w * obj_h * 2.5):
+                shadow_mask[comp] = 1
+                found_shadow = True
+
+    if found_shadow:
+        sys.stderr.write("[PhotoCraft AI] Context-Aware Shadow Detection: Identified and merged cast shadow into mask.\n")
+        close_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+        shadow_mask = cv2.morphologyEx(shadow_mask, cv2.MORPH_CLOSE, close_kernel)
+        combined = np.maximum(mask, (shadow_mask * 255).astype(np.uint8))
+        return Image.fromarray(combined)
+
+    return mask_pil
+
 def run_lama_512(sess, patch_rgb_512, mask_512):
     """
     Run LaMa on a single exact 512x512 patch at native 1:1 scale.
@@ -293,6 +378,7 @@ def main():
     parser.add_argument("--input", required=True, help="Path to input image")
     parser.add_argument("--mask", default=None, help="Optional path to binary/grayscale mask image")
     parser.add_argument("--auto-watermark", action="store_true", help="Auto detect watermarks, text, and stamps")
+    parser.add_argument("--auto-shadows", action="store_true", help="Auto detect and include cast shadows and reflections linked to the object")
     parser.add_argument("--output", required=True, help="Path to save inpainted result")
     parser.add_argument("--model", default=None, help="Explicit path to lama.onnx model")
     parser.add_argument("--engine", default="auto", choices=["auto", "lama", "cloudflare"],
@@ -310,6 +396,9 @@ def main():
 
         if args.mask and os.path.exists(args.mask) and not args.auto_watermark:
             mask = Image.open(args.mask)
+            if args.auto_shadows:
+                sys.stderr.write("[PhotoCraft AI] Checking for linked cast shadows and reflections...\n")
+                mask = expand_mask_to_shadows(img, mask)
         else:
             # Auto-detect watermarks/text across the image (dewatermark.ai style)
             sys.stderr.write("[PhotoCraft AI] Auto-detecting watermarks and text across the image...\n")

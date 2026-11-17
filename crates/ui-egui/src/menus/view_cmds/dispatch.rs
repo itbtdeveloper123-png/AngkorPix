@@ -50,6 +50,7 @@ pub fn handles(id: &str) -> bool {
             | "view.pixelAspectRatioCorrection"
             | "view.patternPreview"
             | "view.pixelArtPreview"
+            | "view.quickCompare"
             | "view.rotateView"
             | "view.rotateLeft"
             | "view.rotateRight"
@@ -178,6 +179,7 @@ pub fn checked(app: &PhotocraftApp, id: &str) -> Option<bool> {
         "view.pixelAspectRatioCorrection" => o.pixel_aspect_correction,
         "view.patternPreview" => o.pattern_preview,
         "view.pixelArtPreview" => o.pixel_art_preview,
+        "view.quickCompare" => o.quick_compare,
         _ => return None,
     })
 }
@@ -426,6 +428,10 @@ fn run(app: &mut PhotocraftApp, ctx: &egui::Context, id: &str, p: &Value) -> Res
         "view.pixelArtPreview" => {
             o.pixel_art_preview = flag_param(p, o.pixel_art_preview);
             Ok(json!(o.pixel_art_preview))
+        }
+        "view.quickCompare" => {
+            o.quick_compare = flag_param(p, o.quick_compare);
+            Ok(json!(o.quick_compare))
         }
         "view.twoHundredPercent" | "view.printSize" => {
             let i = app.session.active_index().ok_or("no document")?;

@@ -2361,6 +2361,73 @@ fn update_polygon_camera(app: &mut PhotocraftApp, ctx: &egui::Context, (idx, pri
     }
 }
 
+fn resolve_canvas_doc(
+    app: &mut PhotocraftApp,
+    ctx: &egui::Context,
+    idx: usize,
+    primary: bool,
+) -> (std::sync::Arc<Document>, bool) {
+    if primary && ctx.input(|i| i.key_pressed(egui::Key::Backslash)) {
+        app.ui.view.quick_compare = !app.ui.view.quick_compare;
+    }
+    if app.ui.view.quick_compare
+        && let Some(st) = app.session.documents().get(idx)
+        && let Some(snap) = st.snapshots.first()
+    {
+        (snap.doc.clone(), true)
+    } else {
+        (app.session.documents()[idx].doc.clone(), false)
+    }
+}
+
+fn paint_quick_compare_hud(painter: &egui::Painter, rect: Rect) {
+    let hud_rect = Rect::from_min_size(
+        pos2(rect.center().x - 130.0, rect.top() + 14.0),
+        vec2(260.0, 28.0),
+    );
+    painter.rect_filled(hud_rect, 6.0, Color32::from_black_alpha(210));
+    painter.rect_stroke(hud_rect, 6.0, egui::Stroke::new(1.0, Color32::from_white_alpha(80)), egui::StrokeKind::Inside);
+    painter.text(
+        hud_rect.center(),
+        egui::Align2::CENTER_CENTER,
+        "👁 Before / Original (\\)",
+        egui::FontId::proportional(12.5),
+        Color32::WHITE,
+    );
+}
+
+fn check_canvas_direct_input(
+    app: &PhotocraftApp,
+    ctx: &egui::Context,
+    rect: Rect,
+    wheel_owner: egui::Id,
+    view: &mut View,
+) {
+    let (pointer_here, hover_here) = ctx.input(|i| {
+        (
+            (i.pointer.any_pressed() || i.pointer.any_down()) && i.pointer.press_origin().is_some_and(|p| rect.contains(p)),
+            i.pointer.hover_pos().is_some_and(|p| rect.contains(p)),
+        )
+    });
+    let direct_input = pointer_here
+        || (hover_here
+            && crate::wheel_nav::read_with(
+                ctx,
+                app.session.prefs().general.zoom_with_scroll_wheel,
+                app.session.prefs().enhanced_controls.zoom_with_trackpad_pinch,
+                app.session.prefs().general.animated_zoom,
+                wheel_owner,
+                hover_here,
+                false,
+                app.session.prefs().enhanced_controls.touch_gestures,
+            )
+            .is_some());
+    if direct_input {
+        view.zoom_animating = false;
+        view.zoom_anchor = None;
+    }
+}
+
 pub fn canvas_view(app: &mut PhotocraftApp, ui: &mut egui::Ui, idx: usize, rect: Rect, mut view: View, primary: bool) -> View {
     let ctx = ui.ctx().clone();
     // The Frame tool starts transforms from pointer events, which carry no context; the options
@@ -2397,30 +2464,8 @@ pub fn canvas_view(app: &mut PhotocraftApp, ui: &mut egui::Ui, idx: usize, rect:
     let wheel_owner = ui.scope_id().with(("canvas-wheel", idx));
     // Direct navigation starts from the authoritative camera. This also means a click or drag
     // never maps through a camera that is still moving under the pointer.
-    let (pointer_here, hover_here) = ctx.input(|i| {
-        (
-            (i.pointer.any_pressed() || i.pointer.any_down()) && i.pointer.press_origin().is_some_and(|p| rect.contains(p)),
-            i.pointer.hover_pos().is_some_and(|p| rect.contains(p)),
-        )
-    });
-    let direct_input = pointer_here
-        || (hover_here
-            && crate::wheel_nav::read_with(
-                &ctx,
-                app.session.prefs().general.zoom_with_scroll_wheel,
-                app.session.prefs().enhanced_controls.zoom_with_trackpad_pinch,
-                app.session.prefs().general.animated_zoom,
-                wheel_owner,
-                hover_here,
-                false,
-                app.session.prefs().enhanced_controls.touch_gestures,
-            )
-            .is_some());
-    if direct_input {
-        view.zoom_animating = false;
-        view.zoom_anchor = None;
-    }
-    let doc = app.session.documents()[idx].doc.clone();
+    check_canvas_direct_input(app, &ctx, rect, wheel_owner, &mut view);
+    let (doc, is_compare_before) = resolve_canvas_doc(app, &ctx, idx, primary);
     let size = [doc.size.width, doc.size.height];
     let aspect = sync_view_to_document(app, &ctx, &mut view, &doc, rect, ppp);
     update_polygon_camera(app, &ctx, (idx, primary), rect, &mut view, ppp, aspect);
@@ -2739,6 +2784,9 @@ pub fn canvas_view(app: &mut PhotocraftApp, ui: &mut egui::Ui, idx: usize, rect:
         camera,
     };
     finish_canvas_view(app, ui, &mut view, &tail);
+    if is_compare_before {
+        paint_quick_compare_hud(&ui.painter_at(rect), rect);
+    }
     view
 }
 

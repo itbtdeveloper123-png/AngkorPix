@@ -1530,3 +1530,18 @@ fn grabbing_the_border_inside_the_active_document_drags_it_without_painting() {
     assert!((shown[0].1.max.x - to.x).abs() < 2.0, "the left cell ends at the border: {:?}, pointer at {}", shown[0].1, to.x);
     assert!((shown[1].1.min.x - to.x).abs() < 2.0, "and the right one starts there: {:?}", shown[1].1);
 }
+
+#[test]
+fn quick_compare_toggles_view_state() {
+    let (mut app, ctx) = app_with(1);
+    assert!(!app.ui.view.quick_compare);
+    assert_eq!(checked(&app, "view.quickCompare"), Some(false));
+
+    menu(&mut app, &ctx, "view.quickCompare", json!({})).unwrap();
+    assert!(app.ui.view.quick_compare);
+    assert_eq!(checked(&app, "view.quickCompare"), Some(true));
+
+    menu(&mut app, &ctx, "view.quickCompare", json!({})).unwrap();
+    assert!(!app.ui.view.quick_compare);
+    assert_eq!(checked(&app, "view.quickCompare"), Some(false));
+}
