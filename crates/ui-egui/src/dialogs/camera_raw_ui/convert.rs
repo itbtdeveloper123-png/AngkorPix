@@ -214,7 +214,7 @@ pub(super) fn open_pixels(
         snapshots: Vec::new(),
         snapshot_name_input: "Snapshot 1".to_string(),
         preset_search: String::new(),
-        section_open: [true, false, true, true, false, false, false, false],
+        section_open: [true, false, false, false, false, false, false, false],
         section_enabled: [true; 8],
         vignette_open: false,
         grain_open: false,

@@ -230,93 +230,6 @@ fn cr_slider_track(
     resp
 }
 
-fn cr_slider_row_with_disclosure(
-    ui: &mut egui::Ui,
-    dirty: &mut bool,
-    label: &str,
-    v: &mut f32,
-    range: std::ops::RangeInclusive<f32>,
-    decimals: usize,
-    open: &mut bool,
-) -> egui::Response {
-    let t = Tokens::get(ui.ctx());
-    let tr_label = crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", label);
-    let (lo, hi) = (*range.start(), *range.end());
-
-    let mut dv_changed = false;
-    ui.horizontal(|ui| {
-        ui.spacing_mut().item_spacing.x = 4.0;
-        let l_resp = ui.label(
-            egui::RichText::new(tr_label)
-                .font(FontId::proportional(12.0))
-                .color(t.text_dim),
-        );
-        if l_resp.on_hover_text(tr_label).double_clicked() {
-            *v = 0.0;
-            *dirty = true;
-        }
-
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            let (btn_rect, btn_resp) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::click());
-            if btn_resp.hovered() {
-                ui.painter().rect_filled(btn_rect, t.radius_sm, Color32::from_white_alpha(20));
-            }
-            let bc = btn_rect.center();
-            let mut arrow_mesh = egui::Mesh::default();
-            if *open {
-                // Down
-                let p0 = pos2(bc.x - 3.5, bc.y - 2.0);
-                let p1 = pos2(bc.x + 3.5, bc.y - 2.0);
-                let p2 = pos2(bc.x, bc.y + 2.5);
-                arrow_mesh.colored_vertex(p0, t.text_dim);
-                arrow_mesh.colored_vertex(p1, t.text_dim);
-                arrow_mesh.colored_vertex(p2, t.text_dim);
-            } else {
-                // Left
-                let p0 = pos2(bc.x + 2.0, bc.y - 3.5);
-                let p1 = pos2(bc.x - 3.0, bc.y);
-                let p2 = pos2(bc.x + 2.0, bc.y + 3.5);
-                arrow_mesh.colored_vertex(p0, t.text_dim);
-                arrow_mesh.colored_vertex(p1, t.text_dim);
-                arrow_mesh.colored_vertex(p2, t.text_dim);
-            }
-            arrow_mesh.add_triangle(0, 1, 2);
-            ui.painter().add(arrow_mesh);
-            if btn_resp.on_hover_text(tl!("Toggle more options")).clicked() {
-                *open = !*open;
-            }
-
-            let dv = ui.add_sized(
-                [44.0, 18.0],
-                egui::DragValue::new(v)
-                    .range(range.clone())
-                    .speed(if decimals > 0 { 0.01 } else { 1.0 })
-                    .max_decimals(decimals)
-                    .min_decimals(decimals),
-            );
-            if dv.changed() {
-                dv_changed = true;
-            }
-        });
-    });
-
-    if dv_changed {
-        *dirty = true;
-    }
-
-    ui.add_space(1.0);
-    let s_resp = cr_slider_track(ui, v, lo, hi, None);
-    if s_resp.changed() {
-        *dirty = true;
-    }
-    if s_resp.double_clicked() {
-        *v = 0.0;
-        *dirty = true;
-    }
-    ui.add_space(2.0);
-    s_resp
-}
-
 fn cr_slider_row(
     ui: &mut egui::Ui,
     dirty: &mut bool,
@@ -352,7 +265,7 @@ fn cr_slider_row(
                     .speed(if decimals > 0 { 0.01 } else { 1.0 })
                     .max_decimals(decimals)
                     .min_decimals(decimals),
-            );
+            ).accessible_name(tr_label);
             if dv.changed() {
                 dv_changed = true;
             }
@@ -366,6 +279,7 @@ fn cr_slider_row(
     // Row 2: Full-width track with triangular thumb (▲)
     ui.add_space(1.0);
     let s_resp = cr_slider_track(ui, v, lo, hi, grad);
+    s_resp.widget_info(|| egui::WidgetInfo::slider(ui.is_enabled(), *v as f64, tr_label));
     if s_resp.changed() {
         *dirty = true;
     }
@@ -404,6 +318,7 @@ fn section(
     let t = Tokens::get(ui.ctx());
     let title_tr = crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", title);
     let (head_rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 26.0), Sense::click());
+    resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::DisclosureTriangle, ui.is_enabled(), *open, title_tr));
     let painter = ui.painter_at(head_rect);
     let is_hovered = resp.hovered();
     if is_hovered {
@@ -1208,6 +1123,7 @@ fn render_edit_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool,
     }
 
     if section(ui, "Color", &mut sec_open[1], &mut sec_en[1], |ui| {
+        widgets::section_label(ui, if d.current_wb_preset == "As Shot" { tl!("White Balance: As Shot") } else { tl!("White Balance: Custom") });
         ui.horizontal(|ui| {
             ui.label(tl!("White Balance:"));
             let wb_options = [
@@ -1249,38 +1165,32 @@ fn render_edit_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool,
         row(ui, dirty, "Texture", &mut p.texture, -100.0..=100.0, None);
         row(ui, dirty, "Clarity", &mut p.clarity, -100.0..=100.0, None);
         row(ui, dirty, "Dehaze", &mut p.dehaze, -100.0..=100.0, None);
-        cr_slider_row_with_disclosure(ui, dirty, "Vignette", &mut p.vignette_amount, -100.0..=100.0, 0, &mut d.vignette_open);
-        if d.vignette_open {
-            ui.indent("cr-vignette-sub", |ui| {
-                let mut style = p.vignette_style.clone();
-                if widgets::dropdown(
-                    ui,
-                    "cr-vig-style",
-                    tl!("Vignetting"),
-                    &mut style,
-                    &[
-                        ("highlightPriority".to_string(), tl!("Highlight Priority")),
-                        ("colorPriority".to_string(), tl!("Color Priority")),
-                        ("paintOverlay".to_string(), tl!("Paint Overlay")),
-                    ],
-                    160.0,
-                ) {
-                    p.vignette_style = style;
-                    *dirty = true;
-                }
-                row(ui, dirty, "Midpoint", &mut p.vignette_midpoint, 0.0..=100.0, None);
-                row(ui, dirty, "Roundness", &mut p.vignette_roundness, -100.0..=100.0, None);
-                row(ui, dirty, "Feather", &mut p.vignette_feather, 0.0..=100.0, None);
-                row(ui, dirty, "Highlights", &mut p.vignette_highlights, 0.0..=100.0, None);
-            });
+        widgets::section_label(ui, tl!("Vignetting"));
+        let mut style = p.vignette_style.clone();
+        if widgets::dropdown(
+            ui,
+            "cr-vig-style",
+            tl!("Vignetting"),
+            &mut style,
+            &[
+                ("highlightPriority".to_string(), tl!("Highlight Priority")),
+                ("colorPriority".to_string(), tl!("Color Priority")),
+                ("paintOverlay".to_string(), tl!("Paint Overlay")),
+            ],
+            200.0,
+        ) {
+            p.vignette_style = style;
+            *dirty = true;
         }
-        cr_slider_row_with_disclosure(ui, dirty, "Grain", &mut p.grain_amount, 0.0..=100.0, 0, &mut d.grain_open);
-        if d.grain_open {
-            ui.indent("cr-grain-sub", |ui| {
-                row(ui, dirty, "Size", &mut p.grain_size, 0.0..=100.0, None);
-                row(ui, dirty, "Roughness", &mut p.grain_roughness, 0.0..=100.0, None);
-            });
-        }
+        row(ui, dirty, "Amount", &mut p.vignette_amount, -100.0..=100.0, None);
+        row(ui, dirty, "Midpoint", &mut p.vignette_midpoint, 0.0..=100.0, None);
+        row(ui, dirty, "Roundness", &mut p.vignette_roundness, -100.0..=100.0, None);
+        row(ui, dirty, "Feather", &mut p.vignette_feather, 0.0..=100.0, None);
+        row(ui, dirty, "Highlights", &mut p.vignette_highlights, 0.0..=100.0, None);
+        widgets::section_label(ui, tl!("Grain"));
+        row(ui, dirty, "Amount", &mut p.grain_amount, 0.0..=100.0, None);
+        row(ui, dirty, "Size", &mut p.grain_size, 0.0..=100.0, None);
+        row(ui, dirty, "Roughness", &mut p.grain_roughness, 0.0..=100.0, None);
     }) {
         *dirty = true;
     }
@@ -1290,29 +1200,28 @@ fn render_edit_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool,
             ui.label(egui::RichText::new(tl!("Adjust")).font(FontId::proportional(11.5)).color(t.text_dim));
             ui.add_space(2.0);
             let p_sel = d.curve_channel == 0;
-            if ui.selectable_label(p_sel, "∿").on_hover_text(tl!("Parametric Curve")).clicked() {
+            if ui.selectable_label(p_sel, "Parametric").on_hover_text(tl!("Parametric Curve")).clicked() {
                 d.curve_channel = 0;
             }
             let rgb_sel = d.curve_channel == 1;
-            let rgb_txt = egui::RichText::new("⚪").color(if rgb_sel { t.text } else { t.text_dim });
-            if ui.selectable_label(rgb_sel, rgb_txt).on_hover_text(tl!("Point Curve (RGB)")).clicked() {
+            if ui.selectable_label(rgb_sel, "RGB").on_hover_text(tl!("Point Curve (RGB)")).clicked() {
                 d.curve_channel = 1;
                 d.curve_state = Default::default();
             }
             let r_sel = d.curve_channel == 2;
-            let r_txt = egui::RichText::new("🔴").color(Color32::from_rgb(240, 70, 70));
+            let r_txt = egui::RichText::new("R").color(Color32::from_rgb(240, 70, 70));
             if ui.selectable_label(r_sel, r_txt).on_hover_text(tl!("Red Channel")).clicked() {
                 d.curve_channel = 2;
                 d.curve_state = Default::default();
             }
             let g_sel = d.curve_channel == 3;
-            let g_txt = egui::RichText::new("🟢").color(Color32::from_rgb(60, 210, 80));
+            let g_txt = egui::RichText::new("G").color(Color32::from_rgb(60, 210, 80));
             if ui.selectable_label(g_sel, g_txt).on_hover_text(tl!("Green Channel")).clicked() {
                 d.curve_channel = 3;
                 d.curve_state = Default::default();
             }
             let b_sel = d.curve_channel == 4;
-            let b_txt = egui::RichText::new("🔵").color(Color32::from_rgb(60, 150, 255));
+            let b_txt = egui::RichText::new("B").color(Color32::from_rgb(60, 150, 255));
             if ui.selectable_label(b_sel, b_txt).on_hover_text(tl!("Blue Channel")).clicked() {
                 d.curve_channel = 4;
                 d.curve_state = Default::default();
@@ -1320,14 +1229,14 @@ fn render_edit_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut bool,
         });
         ui.add_space(4.0);
 
+        let ch_idx = if d.curve_channel == 0 { 0 } else { d.curve_channel - 1 };
+        d.curve_rect = Some(curve_editor(ui, p, dirty, &mut d.curve_state, ch_idx));
+
         if d.curve_channel == 0 {
             row(ui, dirty, "Highlights", &mut p.curve_highlights, -100.0..=100.0, None);
             row(ui, dirty, "Lights", &mut p.curve_lights, -100.0..=100.0, None);
             row(ui, dirty, "Darks", &mut p.curve_darks, -100.0..=100.0, None);
             row(ui, dirty, "Shadows", &mut p.curve_shadows, -100.0..=100.0, None);
-        } else {
-            let ch_idx = d.curve_channel - 1;
-            d.curve_rect = Some(curve_editor(ui, p, dirty, &mut d.curve_state, ch_idx));
         }
     }) {
         *dirty = true;
@@ -1438,11 +1347,11 @@ fn render_snapshots_tab(ui: &mut egui::Ui, d: &mut CameraRawDialog, dirty: &mut 
         let mut to_remove = None;
         for (idx, (name, snap)) in d.snapshots.iter().enumerate() {
             ui.horizontal(|ui| {
-                if ui.button(format!("📷 {name}")).on_hover_text(tl!("Restore this snapshot")).clicked() {
+                if ui.button(name).on_hover_text(tl!("Restore this snapshot")).clicked() {
                     *p = snap.clone();
                     *dirty = true;
                 }
-                if ui.small_button("🗑").on_hover_text(tl!("Delete snapshot")).clicked() {
+                if ui.small_button("✕").on_hover_text(tl!("Delete snapshot")).clicked() {
                     to_remove = Some(idx);
                 }
             });

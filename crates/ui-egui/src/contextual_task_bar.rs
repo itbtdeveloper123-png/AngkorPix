@@ -112,17 +112,17 @@ pub fn window(app: &mut PhotocraftApp, ctx: &egui::Context) {
                         crate::widgets::style_spectrum_popup_menu(ui);
                         ui.set_min_width(220.0);
 
-                        ui.menu_button(tl!("⚡ 1-Click Pro Actions"), |ui| {
+                        ui.menu_button(tl!("1-Click Pro Actions"), |ui| {
                             crate::widgets::style_spectrum_popup_menu(ui);
                             render_one_click_tools_popup_content(app, ui, &t);
                         });
 
-                        ui.menu_button(tl!("🎨 Smart Poster Composer"), |ui| {
+                        ui.menu_button(tl!("Smart Poster Composer"), |ui| {
                             crate::widgets::style_spectrum_popup_menu(ui);
                             render_poster_composer_content(app, ui, &t);
                         });
 
-                        ui.menu_button(tl!("💡 Pro Cutout Tips"), |ui| {
+                        ui.menu_button(tl!("Pro Cutout Tips"), |ui| {
                             crate::widgets::style_spectrum_popup_menu(ui);
                             render_cutout_tips_content(app, ui);
                         });
@@ -321,7 +321,7 @@ fn render_selection_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
     }
 
     // 1. Generative Fill (Photoshop's #1 action on selection)
-    if task_button(ui, Some("sparkles"), Some(tl!("✨ Generative Fill")), tl!("Generative Fill: Describe what to create or fill (Photoshop 2027)"), t).clicked() {
+    if task_button(ui, Some("sparkles"), Some(tl!("Generative Fill")), tl!("Generative Fill: Describe what to create or fill (Photoshop 2027)"), t).clicked() {
         app.ui.generative_fill_expanded = true;
     }
 
@@ -340,13 +340,13 @@ fn render_selection_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
     }
 
     // Delete & Fill (1-Click Watermark / Object Inpainting)
-    if task_button(ui, Some("wand-sparkles"), Some(tl!("🪄 Delete & Fill")), tl!("Automatically remove watermark or object using Content-Aware Inpainting (Shift+Delete)"), t).clicked() {
+    if task_button(ui, Some("wand-sparkles"), Some(tl!("Delete & Fill")), tl!("Automatically remove watermark or object using Content-Aware Inpainting (Shift+Delete)"), t).clicked() {
         let _ = crate::menus::invoke(app, ui.ctx(), "edit.deleteAndFillSelection", json!({}));
         let _ = crate::menus::invoke(app, ui.ctx(), "select.deselect", json!({}));
     }
 
     // AI Inpaint (Cloudflare Workers AI / LaMa Generative Model)
-    let inpaint_sel_btn = task_button(ui, Some("sparkles"), Some(tl!("🧠 AI Inpaint")), tl!("Photorealistic AI object & watermark removal (Cloudflare / LaMa)"), t);
+    let inpaint_sel_btn = task_button(ui, Some("sparkles"), Some(tl!("AI Inpaint")), tl!("Photorealistic AI object & watermark removal (Cloudflare / LaMa)"), t);
     egui::Popup::menu(&inpaint_sel_btn).show(|ui| {
         crate::widgets::style_spectrum_popup_menu(ui);
         ui.set_min_width(220.0);
@@ -501,8 +501,8 @@ fn render_type_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
         let _ = crate::menus::invoke(app, ui.ctx(), "layer.type.warp", json!({}));
     }
 
-    // 🎨 Decorative Font Styles (ក្បាច់អក្សរ KM & EN) & 3D Quick Selector Popup
-    let styles_btn = task_button(ui, Some("sparkles"), Some(tl!("🎨 ក្បាច់អក្សរ")), tl!("🎨 Font Styles (ក្បាច់អក្សរ KM & EN)"), t);
+    // Decorative Font Styles (ក្បាច់អក្សរ KM & EN) & 3D Quick Selector Popup
+    let styles_btn = task_button(ui, Some("sparkles"), Some(tl!("ក្បាច់អក្សរ")), tl!("Font Styles (ក្បាច់អក្សរ KM & EN)"), t);
     egui::Popup::menu(&styles_btn).show(|ui| {
         render_styles_popup_content(app, ui);
     });
@@ -703,7 +703,7 @@ fn render_default_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
     });
 
     // 2c. 1-Click AI Inpaint / Dewatermark (Cloudflare Workers AI / LaMa)
-    let inpaint_btn = task_button(ui, Some("sparkles"), Some(tl!("🧠 AI Inpaint")), tl!("1-Click AI Inpaint: Auto-detect & erase watermarks, text & stamps with Cloudflare / LaMa AI"), t);
+    let inpaint_btn = task_button(ui, Some("sparkles"), Some(tl!("AI Inpaint")), tl!("1-Click AI Inpaint: Auto-detect & erase watermarks, text & stamps with Cloudflare / LaMa AI"), t);
     egui::Popup::menu(&inpaint_btn).show(|ui| {
         crate::widgets::style_spectrum_popup_menu(ui);
         ui.set_min_width(220.0);
@@ -721,7 +721,7 @@ fn render_default_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
     }
 
     // 2d. Auto Clean Watermark (1-click automatic text and watermark detection & removal)
-    if task_button(ui, Some("eraser"), Some(tl!("🤖 Clean Watermark")), tl!("Auto detect & remove watermarks, text and logos in 1-click"), t).clicked() {
+    if task_button(ui, Some("eraser"), Some(tl!("Clean Watermark")), tl!("Auto detect & remove watermarks, text and logos in 1-click"), t).clicked() {
         let _ = crate::menus::invoke(app, ui.ctx(), "quickAction.autoCleanWatermark", json!({}));
     }
 
@@ -809,7 +809,7 @@ fn render_default_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
 pub(crate) fn render_styles_popup_content(app: &mut PhotocraftApp, ui: &mut Ui) {
     crate::widgets::style_spectrum_popup_menu(ui);
     ui.set_min_width(260.0);
-    ui.label(egui::RichText::new(tl!("🎨 Font Styles (ក្បាច់អក្សរ KM & EN)")).font(theme::semibold(12.0)));
+    ui.label(egui::RichText::new(tl!("Font Styles (ក្បាច់អក្សរ KM & EN)")).font(theme::semibold(12.0)));
     ui.add_space(4.0);
 
     let mut chosen = None;
@@ -817,19 +817,7 @@ pub(crate) fn render_styles_popup_content(app: &mut PhotocraftApp, ui: &mut Ui) 
         if group.items.is_empty() {
             continue;
         }
-        let group_icon = match group.name.as_str() {
-            "Khmer Typography Styles" => "🇰🇭 ",
-            "English Typography Styles" => "🇬🇧 ",
-            "3D Text Effects" => "✨ ",
-            "Glow & Neon" => "💡 ",
-            "Glass & Acrylic" => "💎 ",
-            "Metals & Foil" => "🏆 ",
-            "Vintage & Retro" => "📻 ",
-            "Text Effects" => "🎨 ",
-            "Buttons" => "🔘 ",
-            _ => "📁 ",
-        };
-        let menu_label = format!("{}{}", group_icon, tl!(&group.name));
+        let menu_label = tl!(&group.name);
         ui.menu_button(menu_label, |ui| {
             crate::widgets::style_spectrum_popup_menu(ui);
             ui.set_min_width(220.0);
@@ -864,19 +852,19 @@ fn render_bg_engine_menu_content(app: &mut PhotocraftApp, ui: &mut Ui) {
     let is_plastic = current_method == photocraft_engine::prefs::RemoveBackgroundMethod::Plastic;
     let is_ai = current_method == photocraft_engine::prefs::RemoveBackgroundMethod::Ai;
 
-    if ui.selectable_label(is_api, tl!("🌐 Cloud HD (Poof.bg - 11 Keys Auto Rotation)")).clicked() {
+    if ui.selectable_label(is_api, tl!("Cloud HD (Poof.bg - 11 Keys Auto Rotation)")).clicked() {
         app.session.edit_prefs(|p| p.tools.remove_background_method = photocraft_engine::prefs::RemoveBackgroundMethod::Api);
         let _ = crate::menus::invoke(app, ui.ctx(), "layer.removeBackground", json!({ "method": "api" }));
         ui.close();
     }
 
-    if ui.selectable_label(current_method == photocraft_engine::prefs::RemoveBackgroundMethod::Heuristic, tl!("⚡ Standard (Fast & Built-in)")).clicked() {
+    if ui.selectable_label(current_method == photocraft_engine::prefs::RemoveBackgroundMethod::Heuristic, tl!("Standard (Fast & Built-in)")).clicked() {
         app.session.edit_prefs(|p| p.tools.remove_background_method = photocraft_engine::prefs::RemoveBackgroundMethod::Heuristic);
         let _ = crate::menus::invoke(app, ui.ctx(), "layer.removeBackground", json!({ "method": "heuristic" }));
         ui.close();
     }
 
-    if ui.selectable_label(is_ai, tl!("✨ Local AI Model (Auto Detect)")).clicked() {
+    if ui.selectable_label(is_ai, tl!("Local AI Model (Auto Detect)")).clicked() {
         app.session.edit_prefs(|p| p.tools.remove_background_method = photocraft_engine::prefs::RemoveBackgroundMethod::Ai);
         let _ = crate::menus::invoke(app, ui.ctx(), "layer.removeBackground", json!({ "method": "ai" }));
         ui.close();
@@ -885,25 +873,25 @@ fn render_bg_engine_menu_content(app: &mut PhotocraftApp, ui: &mut Ui) {
     ui.separator();
     ui.label(egui::RichText::new(tl!("Photoshop Pro Native Cutouts (រូបមន្ត PS ផ្ទាល់ លឿនភ្លាមៗ < 0.1s):")).small().strong());
 
-    if ui.selectable_label(is_glass, tl!("🍸 PS Glass / Transparent (ដបកែវ/បំពង់ថ្លា - ភ្លាមៗ)")).clicked() {
+    if ui.selectable_label(is_glass, tl!("PS Glass / Transparent (ដបកែវ/បំពង់ថ្លា - ភ្លាមៗ)")).clicked() {
         app.session.edit_prefs(|p| p.tools.remove_background_method = photocraft_engine::prefs::RemoveBackgroundMethod::Glass);
         let _ = crate::menus::invoke(app, ui.ctx(), "layer.removeBackground", json!({ "method": "glass", "glass": true, "ai": false }));
         ui.close();
     }
 
-    if ui.selectable_label(is_tree, tl!("🌳 PS Tree / Foliage (ដើមឈើ/ស្លឹកឈើ - Channel Masking)")).clicked() {
+    if ui.selectable_label(is_tree, tl!("PS Tree / Foliage (ដើមឈើ/ស្លឹកឈើ - Channel Masking)")).clicked() {
         app.session.edit_prefs(|p| p.tools.remove_background_method = photocraft_engine::prefs::RemoveBackgroundMethod::Tree);
         let _ = crate::menus::invoke(app, ui.ctx(), "layer.removeBackground", json!({ "method": "tree", "ai": false }));
         ui.close();
     }
 
-    if ui.selectable_label(is_cloud, tl!("☁️ PS Cloud / Sky (ពពក/មេឃ/ផ្សែង - Blend If)")).clicked() {
+    if ui.selectable_label(is_cloud, tl!("PS Cloud / Sky (ពពក/មេឃ/ផ្សែង - Blend If)")).clicked() {
         app.session.edit_prefs(|p| p.tools.remove_background_method = photocraft_engine::prefs::RemoveBackgroundMethod::Cloud);
         let _ = crate::menus::invoke(app, ui.ctx(), "layer.removeBackground", json!({ "method": "cloud", "ai": false }));
         ui.close();
     }
 
-    if ui.selectable_label(is_plastic, tl!("🛍️ PS Plastic Wrap (ថង់ប្លាស្ទិក - Multi-Pass)")).clicked() {
+    if ui.selectable_label(is_plastic, tl!("PS Plastic Wrap (ថង់ប្លាស្ទិក - Multi-Pass)")).clicked() {
         app.session.edit_prefs(|p| p.tools.remove_background_method = photocraft_engine::prefs::RemoveBackgroundMethod::Plastic);
         let _ = crate::menus::invoke(app, ui.ctx(), "layer.removeBackground", json!({ "method": "plastic", "ai": false }));
         ui.close();
@@ -917,18 +905,18 @@ fn render_cutout_tips_content(app: &mut PhotocraftApp, ui: &mut Ui) {
     ui.set_max_width(560.0);
 
     ui.horizontal(|ui| {
-        ui.heading(tl!("💡 Photoshop Pro Cutout Tips & Steps"));
+        ui.heading(tl!("Photoshop Pro Cutout Tips & Steps"));
     });
     ui.label(egui::RichText::new(tl!("រៀនពីបច្ចេកទេសជំនាញក្នុង Photoshop និងចុចកាត់ស្វ័យប្រវត្តិតាមរូបមន្តនីមួយៗ")).small().weak());
     ui.separator();
 
     egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
         // Section 1: Glass & Transparent Objects
-        ui.collapsing(tl!("🍸 1. ដបកែវ និងបំពង់ថ្លា (Glass & Transparent Objects)"), |ui| {
+        ui.collapsing(tl!("1. ដបកែវ និងបំពង់ថ្លា (Glass & Transparent Objects)"), |ui| {
             ui.label(egui::RichText::new(tl!("• បញ្ហា: កញ្ចក់ថ្លាគ្មានពណ៌ផ្ទាល់ខ្លួនទេ (ឆ្លុះតុឈើ និងជញ្ជាំងចាស់)។ ការកាត់ធម្មតានឹងជាប់រូបតុឈើ និងសាឡុង ឬរលុបកែវខាងក្នុងចោល។")).small());
             ui.label(egui::RichText::new(tl!("• ជំហានក្នុង Photoshop (Commercial Glass Retouching):")).strong().small());
             ui.label(egui::RichText::new(tl!("   1. Pen Tool (P) កាត់រាងគ្រោងដបខាងក្រៅ (Silhouette Mask)។\n   2. បំបែកជា ២ ស្រទាប់ក្នុង Folder Group:\n      - Layer ក្រោម (Multiply): Desaturate (Ctrl+Shift+U) លុបពណ៌តុឈើត្នោតចោល រួចទាញកម្រិតឱ្យផ្ទៃកណ្តាលដបទៅជាពណ៌សសុទ្ធ (ដើម្បីឱ្យ Multiply Mode លុបរូបតុឈើចាស់ចោល ១០០% ក្លាយជាថ្លា) ដោយរក្សាទុកតែគែមដប និងបាតដប។\n      - Layer លើ (Screen): Desaturate និងប្រើ Levels (Ctrl+L) ទាញខ្មៅជិត ០ ទុកតែពន្លឺចាំងសៗ (Specular Highlights)។\n   3. ពេលដាក់លើ Background ថ្មី ដបកែវនឹងថ្លាឆ្លុះ Background នោះ ១០០% ដោយគ្មានជាប់ពណ៌តុឈើ ឬជញ្ជាំងចាស់ឡើយ។")).small());
-            if ui.button(tl!("⚡ អនុវត្តកាត់ដបកែវភ្លាមៗ (PS Native Glass Cutout - Instant)")).clicked() {
+            if ui.button(tl!("អនុវត្តកាត់ដបកែវភ្លាមៗ (PS Native Glass Cutout - Instant)")).clicked() {
                 let _ = crate::menus::invoke(app, ui.ctx(), "layer.removeBackground", json!({ "method": "glass", "glass": true, "ai": false }));
                 ui.close();
             }
@@ -937,11 +925,11 @@ fn render_cutout_tips_content(app: &mut PhotocraftApp, ui: &mut Ui) {
         ui.separator();
 
         // Section 2: Trees & Foliage
-        ui.collapsing(tl!("🌳 2. ដើមឈើ និងស្លឹកស្មុគស្មាញ (Trees & Foliage against Sky)"), |ui| {
+        ui.collapsing(tl!("2. ដើមឈើ និងស្លឹកស្មុគស្មាញ (Trees & Foliage against Sky)"), |ui| {
             ui.label(egui::RichText::new(tl!("• បញ្ហា: ស្លឹកឈើតូចៗរាប់ពាន់ជាប់មេឃខៀវ/ស។ AI ទូទៅតែងតែរលុបស្លឹកតូចៗ ឬសល់រង្វង់ខៀវ (Color Fringing) ជុំវិញស្លឹក។")).small());
             ui.label(egui::RichText::new(tl!("• ជំហានក្នុង Photoshop (Channel Masking):")).strong().small());
             ui.label(egui::RichText::new(tl!("   1. បើក Channels Panel រកមើល Blue Channel (ព្រោះមេឃខៀវភ្លឺខ្លាំង ឯស្លឹកឈើងងឹតខ្មៅ Contrast ដាច់ខ្លាំង)។\n   2. Duplicate Blue Channel រួចចុច Ctrl+L (Levels) ទាញឱ្យស្លឹកខ្មៅដាច់ និងមេឃសសុទ្ធ។\n   3. ចុច Ctrl+I (Invert) ឱ្យដើមឈើស (Reveal) និងមេឃខ្មៅ (Hide)។\n   4. Ctrl+Click លើ Channel នោះដើម្បីយក Selection មកបង្កើត Layer Mask លើរូបដើម។\n   5. ប្រើ Layer > Matting > Defringe ដើម្បីលុបពណ៌ខៀវមេឃដែលសល់តាមគែមស្លឹក។")).small());
-            if ui.button(tl!("⚡ អនុវត្តកាត់ដើមឈើភ្លាមៗ (PS Native Tree Cutout - Instant)")).clicked() {
+            if ui.button(tl!("អនុវត្តកាត់ដើមឈើភ្លាមៗ (PS Native Tree Cutout - Instant)")).clicked() {
                 let _ = crate::menus::invoke(app, ui.ctx(), "layer.removeBackground", json!({ "method": "tree", "ai": false }));
                 ui.close();
             }
@@ -950,11 +938,11 @@ fn render_cutout_tips_content(app: &mut PhotocraftApp, ui: &mut Ui) {
         ui.separator();
 
         // Section 3: Clouds & Smoke
-        ui.collapsing(tl!("☁️ 3. ពពក មេឃ និងផ្សែង (Clouds, Sky & Smoke)"), |ui| {
+        ui.collapsing(tl!("3. ពពក មេឃ និងផ្សែង (Clouds, Sky & Smoke)"), |ui| {
             ui.label(egui::RichText::new(tl!("• បញ្ហា: ពពកមានសភាពទន់ និងថ្លាពាក់កណ្តាល (Semi-transparent) រលាយចូលមេឃ មិនអាចកាត់ដោយគែមរឹងបានឡើយ។")).small());
             ui.label(egui::RichText::new(tl!("• ជំហានក្នុង Photoshop (Blend If):")).strong().small());
             ui.label(egui::RichText::new(tl!("   1. Double click លើ Layer ដើម្បីបើក Layer Style > Blending Options។\n   2. ត្រង់ Blend If ជ្រើសរើស Blue Channel។\n   3. ចុច Alt + Drag គ្រាប់ស្លាយខាងស្តាំ (Split Slider) មកឆ្វេង ដើម្បីឱ្យមេឃខៀវរលាយបាត់បន្តិចម្តងៗ ដោយសល់ដុំពពកយ៉ាងរលូន។")).small());
-            if ui.button(tl!("⚡ អនុវត្តកាត់ពពកភ្លាមៗ (PS Native Cloud Cutout - Instant)")).clicked() {
+            if ui.button(tl!("អនុវត្តកាត់ពពកភ្លាមៗ (PS Native Cloud Cutout - Instant)")).clicked() {
                 let _ = crate::menus::invoke(app, ui.ctx(), "layer.removeBackground", json!({ "method": "cloud", "ai": false }));
                 ui.close();
             }
@@ -963,11 +951,11 @@ fn render_cutout_tips_content(app: &mut PhotocraftApp, ui: &mut Ui) {
         ui.separator();
 
         // Section 4: Plastic Bags
-        ui.collapsing(tl!("🛍️ 4. ថង់ប្លាស្ទិកថ្លា (Plastic Bags & Wrap)"), |ui| {
+        ui.collapsing(tl!("4. ថង់ប្លាស្ទិកថ្លា (Plastic Bags & Wrap)"), |ui| {
             ui.label(egui::RichText::new(tl!("• បញ្ហា: ថង់ប្លាស្ទិកថ្លាមានផ្នត់ជ្រួញ និងពន្លឺជះ ព្រមទាំងបង្ហាញរបស់នៅខាងក្នុង។")).small());
             ui.label(egui::RichText::new(tl!("• ជំហានក្នុង Photoshop:")).strong().small());
             ui.label(egui::RichText::new(tl!("   1. Mask រាងគ្រោងថង់ខាងក្រៅដោយ Pen Tool។\n   2. Layer ខាងក្រោមដាក់ Blend Mode = Multiply សម្រាប់ស្រមោល និងរបស់ក្នុងថង់។\n   3. Layer ខាងលើប្រើ Filter > Other > High Pass រួចដាក់ Blend Mode = Screen សម្រាប់ពន្លឺចាំងផ្នត់ជ្រួញ។")).small());
-            if ui.button(tl!("⚡ អនុវត្តកាត់ថង់ប្លាស្ទិកភ្លាមៗ (PS Native Plastic Cutout - Instant)")).clicked() {
+            if ui.button(tl!("អនុវត្តកាត់ថង់ប្លាស្ទិកភ្លាមៗ (PS Native Plastic Cutout - Instant)")).clicked() {
                 let _ = crate::menus::invoke(app, ui.ctx(), "layer.removeBackground", json!({ "method": "plastic", "ai": false }));
                 ui.close();
             }
@@ -982,7 +970,7 @@ fn render_poster_composer_content(app: &mut PhotocraftApp, ui: &mut Ui, t: &Toke
         let (icon_r, _) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::hover());
         ui.painter().circle_filled(icon_r.center(), 11.0, Color32::from_rgb(0, 120, 240));
         crate::icons::paint(ui, icon_r, "sparkles", 14.0, Color32::WHITE);
-        ui.heading(tl!("🎨 Smart Poster Composer"));
+        ui.heading(tl!("Smart Poster Composer"));
     });
     ui.label(egui::RichText::new(tl!("រៀបចំ Poster ស្វ័យប្រវត្តពី Layers របស់អ្នក (Auto Composition & Typography)")).small().weak());
     ui.separator();
@@ -994,11 +982,11 @@ fn render_poster_composer_content(app: &mut PhotocraftApp, ui: &mut Ui, t: &Toke
 
     // Visual Style Card Selector
     let styles: [(&str, &str, &str, Color32, &str, &str); 5] = [
-        ("summer_fresh", "🌴 Summer Fresh", "Tropical", Color32::from_rgb(6, 182, 212), "FRESH SUMMER", "100% Pure • Refreshing Taste"),
-        ("luxury_gold", "👑 Luxury Gold", "Premium", Color32::from_rgb(234, 179, 8), "PURE LUXURY", "Exclusive Edition • Premium Craftsmanship"),
-        ("cyberpunk", "⚡ Cyberpunk", "Neon", Color32::from_rgb(236, 72, 153), "CYBER VIBES", "Next-Gen Experience • Limited Drop"),
-        ("super_sale", "🛍️ Super Sale", "50% Off", Color32::from_rgb(239, 68, 68), "SUPER SALE", "Up to 50% Off • Limited Time Offer"),
-        ("minimal_clean", "🌿 Minimal Clean", "Studio", Color32::from_rgb(16, 185, 129), "MINIMAL ART", "Simplicity & Elegance in Every Detail"),
+        ("summer_fresh", "Summer Fresh", "Tropical", Color32::from_rgb(6, 182, 212), "FRESH SUMMER", "100% Pure • Refreshing Taste"),
+        ("luxury_gold", "Luxury Gold", "Premium", Color32::from_rgb(234, 179, 8), "PURE LUXURY", "Exclusive Edition • Premium Craftsmanship"),
+        ("cyberpunk", "Cyberpunk", "Neon", Color32::from_rgb(236, 72, 153), "CYBER VIBES", "Next-Gen Experience • Limited Drop"),
+        ("super_sale", "Super Sale", "50% Off", Color32::from_rgb(239, 68, 68), "SUPER SALE", "Up to 50% Off • Limited Time Offer"),
+        ("minimal_clean", "Minimal Clean", "Studio", Color32::from_rgb(16, 185, 129), "MINIMAL ART", "Simplicity & Elegance in Every Detail"),
     ];
 
     ui.horizontal_wrapped(|ui| {
@@ -1080,7 +1068,7 @@ fn render_poster_composer_content(app: &mut PhotocraftApp, ui: &mut Ui, t: &Toke
     let painter = ui.painter();
     painter.rect_filled(btn_r, CornerRadius::same(6), btn_bg);
     painter.rect_stroke(btn_r, CornerRadius::same(6), Stroke::new(1.0, Color32::from_white_alpha(50)), StrokeKind::Inside);
-    let btn_text = tl!("🚀 Compose Poster Now (បង្កើត Poster ភ្លាមៗ)");
+    let btn_text = tl!("Compose Poster Now (បង្កើត Poster ភ្លាមៗ)");
     let btn_g = painter.layout_no_wrap(btn_text.to_string(), theme::semibold(13.0), Color32::WHITE);
     painter.galley(pos2(btn_r.center().x - btn_g.size().x / 2.0, btn_r.center().y - btn_g.size().y / 2.0), btn_g, Color32::WHITE);
 
@@ -1110,28 +1098,28 @@ fn render_one_click_tools_popup_content(app: &mut PhotocraftApp, ui: &mut Ui, _t
         let (icon_r, _) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::hover());
         ui.painter().circle_filled(icon_r.center(), 11.0, Color32::from_rgb(245, 158, 11));
         crate::icons::paint(ui, icon_r, "sparkles", 14.0, Color32::WHITE);
-        ui.heading(tl!("⚡ 1-Click Pro Quick Actions"));
+        ui.heading(tl!("1-Click Pro Quick Actions"));
     });
     ui.label(egui::RichText::new(tl!("ឧបករណ៍ជំនាញ ចុចមួយភ្លែតបានផលភ្លាមៗ ដោយមិនបាច់សារ៉េអីច្រើន")).small().weak());
     ui.separator();
 
     let actions: [(&str, &str, &str, &str, Color32); 16] = [
-        ("quickAction.aiRemove", "🧠 AI Inpaint / Remove", "លុប Watermark និងវត្ថុដោយ AI (LaMa)", "Photorealistic AI Generative Inpainting", Color32::from_rgb(168, 85, 247)),
-        ("quickAction.autoCleanWatermark", "🤖 Auto Clean Watermark", "លុប Watermark និងអក្សរស្វ័យប្រវត្តិ (1-Click)", "Detect & erase watermarks, text & stamps", Color32::from_rgb(239, 68, 68)),
-        ("quickAction.autoEnhance", "⚡ Auto Enhance", "កែពន្លឺ ពណ៌ និង Contrast ស្វ័យប្រវត្តិ", "Auto Tone + Contrast + Color", Color32::from_rgb(59, 130, 246)),
-        ("layer.removeBackground", "✂️ Remove Background", "កាត់ផ្ទៃក្រោយភ្លាមៗ (< 0.1s)", "Auto subject detection & mask", Color32::from_rgb(16, 185, 129)),
-        ("quickAction.addContactShadow", "🌑 Add Ground Shadow", "ដាក់ស្រមោលជាន់ដីស្វ័យប្រវត្តិ (Floor Contact)", "Realistic ground contact & cast shadow", Color32::from_rgb(107, 114, 128)),
-        ("quickAction.smoothSkin", "✨ Smooth Skin Retouch", "ធ្វើឱ្យស្បែករលោងម៉ដ្ឋបែបធម្មជាតិ", "Frequency separation portrait retouch", Color32::from_rgb(244, 114, 182)),
-        ("quickAction.matchLighting", "💡 Match Lighting & Tone", "តម្រឹមពន្លឺ foreground & background ឱ្យស៊ីគ្នា", "Harmonize color temperature & lighting", Color32::from_rgb(251, 191, 36)),
-        ("quickAction.brightenEyesTeeth", "🦷 Teeth & Eyes Brighten", "ធ្វើឱ្យធ្មេញ និងភ្នែកភ្លឺថ្លាស្អាត", "Clean highlight pop & anti-yellowing", Color32::from_rgb(56, 189, 248)),
-        ("quickAction.autoCenterFit", "📐 Auto Center & Fit", "តម្រឹមរូបឱ្យនៅចំកណ្តាលផ្ទាំង Canvas", "Automatic centering & harmonious alignment", Color32::from_rgb(168, 85, 247)),
-        ("quickAction.stickerOutline", "🏷️ Sticker White Outline", "គែមសព័ទ្ធជុំវិញសម្រាប់កាត់ស្ទីគ័រ", "Die-cut sticker contour outline & shadow", Color32::from_rgb(20, 184, 166)),
-        ("quickAction.blurBackground", "🌫️ Blur Background", "ព្រិលផ្ទៃក្រោយ Portrait Depth / Bokeh", "Sharp subject + creamy bokeh blur", Color32::from_rgb(139, 92, 246)),
-        ("quickAction.blackWhiteBackground", "🎭 B&W Background", "ផ្ទៃក្រោយ ស-ខ្មៅ រំលេចមនុស្ស (Color Splash)", "Vivid subject + dramatic B&W backdrop", Color32::from_rgb(236, 72, 153)),
-        ("quickAction.goldenHour", "🌅 Golden Hour Glow", "ពន្លឺថ្ងៃលិច ស្រទន់កក់ក្តៅ", "Warm amber glow & sunlight grade", Color32::from_rgb(245, 158, 11)),
-        ("quickAction.cinematicTealOrange", "🎬 Cinematic Grade", "ពណ៌កុន Teal & Orange Blockbuster", "Hollywood split-toning movie grade", Color32::from_rgb(6, 182, 212)),
-        ("quickAction.popColors", "✨ Pop Colors & Vibrance", "ពណ៌រស់រវើក HDR Pop", "Dynamic punch for social media", Color32::from_rgb(234, 179, 8)),
-        ("quickAction.studioProductWhite", "🛍️ Studio Product White", "ផ្ទៃក្រោយសស្ទូឌីយោ + ស្រមោលជាន់ដី", "Pure white e-commerce + contact shadow", Color32::from_rgb(99, 102, 241)),
+        ("quickAction.aiRemove", "AI Inpaint / Remove", "លុប Watermark និងវត្ថុដោយ AI (LaMa)", "Photorealistic AI Generative Inpainting", Color32::from_rgb(168, 85, 247)),
+        ("quickAction.autoCleanWatermark", "Auto Clean Watermark", "លុប Watermark និងអក្សរស្វ័យប្រវត្តិ (1-Click)", "Detect & erase watermarks, text & stamps", Color32::from_rgb(239, 68, 68)),
+        ("quickAction.autoEnhance", "Auto Enhance", "កែពន្លឺ ពណ៌ និង Contrast ស្វ័យប្រវត្តិ", "Auto Tone + Contrast + Color", Color32::from_rgb(59, 130, 246)),
+        ("layer.removeBackground", "Remove Background", "កាត់ផ្ទៃក្រោយភ្លាមៗ (< 0.1s)", "Auto subject detection & mask", Color32::from_rgb(16, 185, 129)),
+        ("quickAction.addContactShadow", "Add Ground Shadow", "ដាក់ស្រមោលជាន់ដីស្វ័យប្រវត្តិ (Floor Contact)", "Realistic ground contact & cast shadow", Color32::from_rgb(107, 114, 128)),
+        ("quickAction.smoothSkin", "Smooth Skin Retouch", "ធ្វើឱ្យស្បែករលោងម៉ដ្ឋបែបធម្មជាតិ", "Frequency separation portrait retouch", Color32::from_rgb(244, 114, 182)),
+        ("quickAction.matchLighting", "Match Lighting & Tone", "តម្រឹមពន្លឺ foreground & background ឱ្យស៊ីគ្នា", "Harmonize color temperature & lighting", Color32::from_rgb(251, 191, 36)),
+        ("quickAction.brightenEyesTeeth", "Teeth & Eyes Brighten", "ធ្វើឱ្យធ្មេញ និងភ្នែកភ្លឺថ្លាស្អាត", "Clean highlight pop & anti-yellowing", Color32::from_rgb(56, 189, 248)),
+        ("quickAction.autoCenterFit", "Auto Center & Fit", "តម្រឹមរូបឱ្យនៅចំកណ្តាលផ្ទាំង Canvas", "Automatic centering & harmonious alignment", Color32::from_rgb(168, 85, 247)),
+        ("quickAction.stickerOutline", "Sticker White Outline", "គែមសព័ទ្ធជុំវិញសម្រាប់កាត់ស្ទីគ័រ", "Die-cut sticker contour outline & shadow", Color32::from_rgb(20, 184, 166)),
+        ("quickAction.blurBackground", "Blur Background", "ព្រិលផ្ទៃក្រោយ Portrait Depth / Bokeh", "Sharp subject + creamy bokeh blur", Color32::from_rgb(139, 92, 246)),
+        ("quickAction.blackWhiteBackground", "B&W Background", "ផ្ទៃក្រោយ ស-ខ្មៅ រំលេចមនុស្ស (Color Splash)", "Vivid subject + dramatic B&W backdrop", Color32::from_rgb(236, 72, 153)),
+        ("quickAction.goldenHour", "Golden Hour Glow", "ពន្លឺថ្ងៃលិច ស្រទន់កក់ក្តៅ", "Warm amber glow & sunlight grade", Color32::from_rgb(245, 158, 11)),
+        ("quickAction.cinematicTealOrange", "Cinematic Grade", "ពណ៌កុន Teal & Orange Blockbuster", "Hollywood split-toning movie grade", Color32::from_rgb(6, 182, 212)),
+        ("quickAction.popColors", "Pop Colors & Vibrance", "ពណ៌រស់រវើក HDR Pop", "Dynamic punch for social media", Color32::from_rgb(234, 179, 8)),
+        ("quickAction.studioProductWhite", "Studio Product White", "ផ្ទៃក្រោយសស្ទូឌីយោ + ស្រមោលជាន់ដី", "Pure white e-commerce + contact shadow", Color32::from_rgb(99, 102, 241)),
     ];
 
     egui::ScrollArea::vertical().max_height(460.0).show(ui, |ui| {

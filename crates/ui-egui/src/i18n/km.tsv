@@ -1639,7 +1639,7 @@ cameraRaw	Temperature	សីតុណ្ហភាពពណ៌
 cameraRaw	Vibrance	ភាពស្រស់រស់រវើក (Vibrance)
 cameraRaw	Saturation	ភាពឆ្អែតពណ៌ (Saturation)
 # Phase 4.7 — Camera Raw Curve + Color Mixer
-cameraRaw	Curve	ខ្សែក្រាហ្វិក (Curve)
+cameraRaw	Curve	ខ្សែកោង
 cameraRaw	Color Mixer	ឧបករណ៍លាយពណ៌
 cameraRaw	Hue	ពណ៌លាំ (Hue)
 cameraRaw	Luminance	កម្រិតពន្លឺភ្លឺ (Luminance)
@@ -4438,7 +4438,7 @@ navigator	Zoom	ការពង្រីក/បង្រួម (Zoom)
 	Remove Background (remove.bg Cloud API with 3-key failover)	លុបផ្ទៃខាងក្រោយ (remove.bg Cloud API ជាមួយការប្តូរ Key ស្វ័យប្រវត្តិ)
 	Remove Background (PhotoRoom HD Cloud API with failover)	លុបផ្ទៃខាងក្រោយ (PhotoRoom HD Cloud API ជាមួយការប្តូរស្វ័យប្រវត្តិ)
 	🪄 Delete & Fill	🪄 លុប និងបំពេញ (Delete & Fill)
-	🧠 AI Inpaint	🧠 លុបដោយ AI (AI Inpaint)
+	AI Inpaint	លុបដោយ AI (AI Inpaint)
 	AI Inpaint (LaMa)	លុបដោយ AI (LaMa ONNX)
 	Auto Clean Watermark & Text	សម្អាត Watermark និងអក្សរស្វ័យប្រវត្តិ
 	Automatically remove watermark or object using Content-Aware Inpainting (Shift+Delete)	លុប watermark ឬវត្ថុស្វ័យប្រវត្តិដោយ Content-Aware Inpainting (Shift+Delete)
