@@ -484,6 +484,45 @@ fn auto_clean_watermark_native(s: &mut Session) -> Result<Value> {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
+fn sample_inpaint_pixels(
+    doc: &photocraft_doc::Document,
+    layer_id: LayerId,
+    bounds: Rect,
+    w: u32,
+    h: u32,
+) -> Vec<[f32; 4]> {
+    let mut rgba_vec = vec![[0.0f32; 4]; (w * h) as usize];
+    let mut has_layer_pixels = false;
+    if let Some(l) = doc.layer(layer_id)
+        && let Some(surf) = l.surface()
+    {
+        surf.read_rgba_into(bounds, &mut rgba_vec);
+        if rgba_vec.iter().any(|px| px[3] > 0.001) {
+            has_layer_pixels = true;
+        }
+    }
+
+    if !has_layer_pixels {
+        let comp_surf = photocraft_compose::composite_to_surface(
+            doc,
+            bounds,
+            photocraft_color::PixelFormat::RGBA32F,
+            None,
+        );
+        comp_surf.read_rgba_into(bounds, &mut rgba_vec);
+    }
+
+    // Ensure transparent regions have a neutral white background for diffusion inpainting
+    for px in &mut rgba_vec {
+        if px[3] <= 0.001 {
+            *px = [1.0, 1.0, 1.0, 1.0];
+        }
+    }
+
+    rgba_vec
+}
+
+#[cfg(not(target_arch = "wasm32"))]
 fn run_ai_inpaint(
     doc: &photocraft_doc::Document,
     layer_id: LayerId,
@@ -498,11 +537,7 @@ fn run_ai_inpaint(
         return Err("layer bounds too small".into());
     }
 
-    let l = doc.layer(layer_id).ok_or("no layer")?;
-    let surf = l.surface().ok_or("no surface")?;
-
-    let mut rgba_vec = vec![[0.0f32; 4]; (w * h) as usize];
-    surf.read_rgba_into(bounds, &mut rgba_vec);
+    let rgba_vec = sample_inpaint_pixels(doc, layer_id, bounds, w, h);
 
     let mut u8_img = Vec::with_capacity((w * h * 4) as usize);
     for px in &rgba_vec {
@@ -695,15 +730,63 @@ fn run_ai_inpaint(
     Err("AI inpainting requires desktop native runtime".into())
 }
 
+fn write_inpaint_result(
+    doc: &mut photocraft_doc::Document,
+    active: &mut Option<LayerId>,
+    pid: LayerId,
+    bounds: Rect,
+    res_rgba: &[[f32; 4]],
+    layer_name: &str,
+) {
+    let fmt = doc.pixel_format();
+    let mut flat_data = Vec::with_capacity(res_rgba.len() * fmt.channels());
+    let mut enc = [0.0f32; 8];
+    for px in res_rgba {
+        let n = photocraft_raster::from_rgba_into(&fmt, *px, &mut enc);
+        flat_data.extend_from_slice(&enc[..n]);
+    }
+
+    let mut written = false;
+    if let Some(l) = doc.layer_mut(pid)
+        && let LayerContent::Raster(ref mut surf) = l.content
+    {
+        surf.write_region(bounds, &flat_data);
+        surf.prune();
+        written = true;
+    }
+
+    if !written {
+        let mut new_layer = Layer::raster(layer_name, fmt);
+        if let LayerContent::Raster(ref mut surf) = new_layer.content {
+            surf.write_region(bounds, &flat_data);
+            surf.prune();
+        }
+        let new_id = crate::layer_place::insert_new(doc, Some(pid), new_layer, crate::layer_place::Place::Above);
+        *active = Some(new_id);
+    }
+
+    doc.selection = None;
+}
+
 /// 15. AI Remove / Inpaint: Photorealistic object and watermark removal using LaMa ONNX or Cloudflare Workers AI
 fn ai_remove(s: &mut Session, p: &Value) -> Result<Value> {
     let d = s.active().ok_or(EngineError::NoDocument)?;
-    let pid = d.active_layer.ok_or_else(|| EngineError::Other("no active layer".into()))?;
+    let pid = d.active_layer.or_else(|| d.doc.layers.last().map(|l| l.id)).ok_or_else(|| EngineError::Other("no active layer".into()))?;
 
     let doc_bounds = d.doc.bounds();
-    let l = d.doc.layer(pid).ok_or(EngineError::NoLayer(pid))?;
-    let surf = l.surface().ok_or_else(|| EngineError::Other("the active layer has no pixels".into()))?;
-    let mut bounds = surf.content_bounds().intersect(&doc_bounds);
+    let has_selection = d.doc.selection.as_ref().is_some_and(|sel| !sel.content_bounds().is_empty());
+    let mut bounds = if has_selection {
+        d.doc.selection.as_ref().map(|sel| sel.content_bounds().intersect(&doc_bounds)).unwrap_or(doc_bounds)
+    } else if let Some(surf) = d.doc.layer(pid).and_then(|l| l.surface()) {
+        let cb = surf.content_bounds().intersect(&doc_bounds);
+        if cb.is_empty() || cb.width() < 4 || cb.height() < 4 {
+            doc_bounds
+        } else {
+            cb
+        }
+    } else {
+        doc_bounds
+    };
     if bounds.is_empty() || bounds.width() < 4 || bounds.height() < 4 {
         bounds = doc_bounds;
     }
@@ -711,7 +794,6 @@ fn ai_remove(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(EngineError::Other("document dimensions too small".into()));
     }
 
-    let has_selection = d.doc.selection.as_ref().is_some_and(|sel| !sel.content_bounds().is_empty());
     let mask_cov = if has_selection {
         Some(photocraft_algo::selection::mask_from_surface(d.doc.selection.as_ref(), bounds))
     } else {
@@ -729,19 +811,8 @@ fn ai_remove(s: &mut Session, p: &Value) -> Result<Value> {
     // Try AI Inpaint
     match run_ai_inpaint(&d.doc, pid, bounds, mask_cov.as_deref(), engine_param, prompt_param) {
         Ok(res_rgba) => {
-            s.edit(history_label, |doc, _| {
-                let l = doc.layer_mut(pid).ok_or(EngineError::NoLayer(pid))?;
-                let surf = l.surface_mut().ok_or_else(|| EngineError::Other("no surface".into()))?;
-                let fmt = surf.format();
-                let mut flat_data = Vec::with_capacity(res_rgba.len() * fmt.channels());
-                let mut enc = [0.0f32; 8];
-                for px in &res_rgba {
-                    let n = photocraft_raster::from_rgba_into(&fmt, *px, &mut enc);
-                    flat_data.extend_from_slice(&enc[..n]);
-                }
-                surf.write_region(bounds, &flat_data);
-                surf.prune();
-                doc.selection = None;
+            s.edit(history_label, |doc, active| {
+                write_inpaint_result(doc, active, pid, bounds, &res_rgba, "Cleaned");
                 Ok(())
             })?;
             Ok(json!({"status": "success", "engine": engine_param.unwrap_or("auto"), "mode": if has_selection { "selection" } else { "auto_watermark" }}))
@@ -763,12 +834,22 @@ fn ai_remove(s: &mut Session, p: &Value) -> Result<Value> {
 /// 16. Generative Fill: AI Text Prompt to inpaint matching Photoshop 2026/2027
 fn generative_fill(s: &mut Session, p: &Value) -> Result<Value> {
     let d = s.active().ok_or(EngineError::NoDocument)?;
-    let pid = d.active_layer.ok_or_else(|| EngineError::Other("no active layer".into()))?;
+    let pid = d.active_layer.or_else(|| d.doc.layers.last().map(|l| l.id)).ok_or_else(|| EngineError::Other("no active layer".into()))?;
 
     let doc_bounds = d.doc.bounds();
-    let l = d.doc.layer(pid).ok_or(EngineError::NoLayer(pid))?;
-    let surf = l.surface().ok_or_else(|| EngineError::Other("the active layer has no pixels".into()))?;
-    let mut bounds = surf.content_bounds().intersect(&doc_bounds);
+    let has_selection = d.doc.selection.as_ref().is_some_and(|sel| !sel.content_bounds().is_empty());
+    let mut bounds = if has_selection {
+        d.doc.selection.as_ref().map(|sel| sel.content_bounds().intersect(&doc_bounds)).unwrap_or(doc_bounds)
+    } else if let Some(surf) = d.doc.layer(pid).and_then(|l| l.surface()) {
+        let cb = surf.content_bounds().intersect(&doc_bounds);
+        if cb.is_empty() || cb.width() < 4 || cb.height() < 4 {
+            doc_bounds
+        } else {
+            cb
+        }
+    } else {
+        doc_bounds
+    };
     if bounds.is_empty() || bounds.width() < 4 || bounds.height() < 4 {
         bounds = doc_bounds;
     }
@@ -776,7 +857,6 @@ fn generative_fill(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(EngineError::Other("document dimensions too small".into()));
     }
 
-    let has_selection = d.doc.selection.as_ref().is_some_and(|sel| !sel.content_bounds().is_empty());
     let mask_cov = if has_selection {
         Some(photocraft_algo::selection::mask_from_surface(d.doc.selection.as_ref(), bounds))
     } else {
@@ -797,19 +877,8 @@ fn generative_fill(s: &mut Session, p: &Value) -> Result<Value> {
 
     match run_ai_inpaint(&d.doc, pid, bounds, mask_cov.as_deref(), engine_param, prompt_param) {
         Ok(res_rgba) => {
-            s.edit(history_label, |doc, _| {
-                let l = doc.layer_mut(pid).ok_or(EngineError::NoLayer(pid))?;
-                let surf = l.surface_mut().ok_or_else(|| EngineError::Other("no surface".into()))?;
-                let fmt = surf.format();
-                let mut flat_data = Vec::with_capacity(res_rgba.len() * fmt.channels());
-                let mut enc = [0.0f32; 8];
-                for px in &res_rgba {
-                    let n = photocraft_raster::from_rgba_into(&fmt, *px, &mut enc);
-                    flat_data.extend_from_slice(&enc[..n]);
-                }
-                surf.write_region(bounds, &flat_data);
-                surf.prune();
-                doc.selection = None;
+            s.edit(history_label, |doc, active| {
+                write_inpaint_result(doc, active, pid, bounds, &res_rgba, "Generative Fill");
                 Ok(())
             })?;
             Ok(json!({"status": "success", "prompt": prompt_param.unwrap_or(""), "engine": engine_param.unwrap_or("auto")}))
@@ -979,7 +1048,7 @@ pub fn specs() -> Vec<CommandSpec> {
             menu: &["Edit"],
             shortcut: None,
             params: r#"{}"#,
-            enabled: has_pixels,
+            enabled: has_doc,
             run: ai_remove,
             journal: true,
         },
@@ -989,7 +1058,7 @@ pub fn specs() -> Vec<CommandSpec> {
             menu: &["Edit"],
             shortcut: None,
             params: r#"{"prompt": ""}"#,
-            enabled: has_pixels,
+            enabled: has_doc,
             run: generative_fill,
             journal: true,
         },
@@ -1117,5 +1186,20 @@ mod tests {
         s.execute("edit.fill", json!({"color": "#ffffff"})).unwrap();
         assert!(s.execute("edit.generativeFill", json!({"prompt": "test prompt"})).is_ok());
         assert!(s.active().unwrap().doc.selection.is_none());
+    }
+
+    #[test]
+    fn generative_fill_on_empty_layer_and_adjustment_layer_succeeds() {
+        let mut s = sample_session();
+        // Create an empty layer
+        s.execute("layer.new.layer", json!({})).unwrap();
+        // Running generative fill on an empty layer should not fail with "no surface"
+        let res = s.execute("edit.generativeFill", json!({"prompt": "sunset sky"}));
+        assert!(res.is_ok(), "failed on empty layer: {res:?}");
+
+        // Create an adjustment layer
+        s.execute("layer.newAdjustmentLayer.invert", json!({})).unwrap();
+        let res_adj = s.execute("edit.generativeFill", json!({"prompt": "stars"}));
+        assert!(res_adj.is_ok(), "failed on adjustment layer: {res_adj:?}");
     }
 }
