@@ -7,8 +7,23 @@ Supports rmbg_model.onnx (Bria AI RMBG-1.4 / RMBG-2.0 / BiRefNet) as well as u2n
 import os
 import sys
 import argparse
-import numpy as np
-from PIL import Image
+import tempfile
+import json
+import urllib.request
+import urllib.error
+import io
+
+
+# Optional AI dependencies: imported lazily/safely so pure Cloud API works even without pip packages
+try:
+    import numpy as np
+except ImportError:
+    np = None
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 
 def find_model(explicit_path=None):
     if explicit_path and os.path.exists(explicit_path):
@@ -38,11 +53,7 @@ def find_model(explicit_path=None):
             return c
     return None
 
-import tempfile
-import json
-import urllib.request
-import urllib.error
-import io
+
 
 POOF_BG_API_KEYS = [
     "pk_736079a42dbc7df527d4861ec36b80a2",  # Key 01 (100 Free/month)
@@ -115,11 +126,16 @@ def try_poof_bg_api(input_path, output_path, explicit_key=None):
     exhausted = set(state.get("exhausted", []))
 
     try:
-        orig_img = Image.open(input_path)
-        orig_w, orig_h = orig_img.size
-        buf = io.BytesIO()
-        orig_img.convert("RGBA").save(buf, format="PNG")
-        img_bytes = buf.getvalue()
+        if Image is not None:
+            orig_img = Image.open(input_path)
+            orig_w, orig_h = orig_img.size
+            buf = io.BytesIO()
+            orig_img.convert("RGBA").save(buf, format="PNG")
+            img_bytes = buf.getvalue()
+        else:
+            with open(input_path, "rb") as f:
+                img_bytes = f.read()
+            orig_w, orig_h = None, None
     except Exception as e:
         sys.stderr.write(f"[Poof.bg] Failed to read input image: {e}\n")
         return False
@@ -147,17 +163,23 @@ def try_poof_bg_api(input_path, output_path, explicit_key=None):
             },
         )
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=15) as resp:
                 res_data = resp.read()
-                out_img = Image.open(io.BytesIO(res_data))
-                if out_img.mode != "RGBA":
-                    out_img = out_img.convert("RGBA")
+                if Image is not None and orig_w and orig_h:
+                    try:
+                        out_img = Image.open(io.BytesIO(res_data))
+                        if out_img.mode != "RGBA":
+                            out_img = out_img.convert("RGBA")
+                        if out_img.size != (orig_w, orig_h):
+                            out_img = out_img.resize((orig_w, orig_h), Image.Resampling.LANCZOS)
+                        out_img.save(output_path, format="PNG")
+                    except Exception:
+                        with open(output_path, "wb") as f:
+                            f.write(res_data)
+                else:
+                    with open(output_path, "wb") as f:
+                        f.write(res_data)
 
-                # Guarantee exact matching dimensions with original image
-                if out_img.size != (orig_w, orig_h):
-                    out_img = out_img.resize((orig_w, orig_h), Image.Resampling.LANCZOS)
-
-                out_img.save(output_path, format="PNG")
                 sys.stderr.write(f"[Poof.bg] SUCCESS: Clean transparent HD background removed via Key #{idx + 1}!\n")
                 state["current_index"] = idx
                 save_poof_state(state)
@@ -169,7 +191,10 @@ def try_poof_bg_api(input_path, output_path, explicit_key=None):
             except Exception:
                 pass
             sys.stderr.write(f"[Poof.bg] Key #{idx + 1} returned HTTP {e.code}: {err_body}\n")
-            if e.code in (402, 403, 429) or "quota" in err_body.lower() or "limit" in err_body.lower():
+            if e.code == 403:
+                sys.stderr.write("[Poof.bg] Service returned 403 Forbidden. Skipping Poof.bg pool...\n")
+                return False
+            if e.code in (402, 429) or "quota" in err_body.lower() or "limit" in err_body.lower():
                 sys.stderr.write(f"[Poof.bg] Key #{idx + 1} exhausted! Automatically switching to next key...\n")
                 exhausted.add(idx)
                 state["exhausted"] = list(exhausted)
@@ -181,14 +206,14 @@ def try_poof_bg_api(input_path, output_path, explicit_key=None):
             sys.stderr.write(f"[Poof.bg] Network/connection error on Key #{idx + 1}: {e}\n")
             continue
 
-    sys.stderr.write("[Poof.bg] All 11 Poof.bg API keys were attempted and failed or exhausted.\n")
+    sys.stderr.write("[Poof.bg] All Poof.bg API keys were attempted and failed or exhausted.\n")
     return False
 
 def try_cloud_api(input_path, output_path, explicit_key=None, provider="auto"):
     """
     Unified Cloud AI Cutout with automatic failover:
-    1. Poof.bg HD API (Primary: 100 Free/month, Clean, No Watermark)
-    2. remove.bg Multi-Key Pool (Automatic fallback)
+    1. remove.bg Multi-Key Pool (Primary verified active)
+    2. Poof.bg HD API (Secondary fallback)
     """
     if explicit_key:
         if explicit_key.startswith("pk_") or "poof" in provider:
@@ -196,23 +221,23 @@ def try_cloud_api(input_path, output_path, explicit_key=None, provider="auto"):
             if try_poof_bg_api(input_path, output_path, explicit_key=explicit_key):
                 return True
         else:
-            sys.stderr.write("[AngkorPix Cloud] Trying explicit key with Poof.bg / remove.bg...\n")
-            if try_poof_bg_api(input_path, output_path, explicit_key=explicit_key):
-                return True
+            sys.stderr.write("[AngkorPix Cloud] Trying explicit key with remove.bg / Poof.bg...\n")
             if try_remove_bg_api(input_path, output_path, explicit_key=explicit_key):
                 return True
-
-    if provider in ("auto", "poof", "poofbg"):
-        sys.stderr.write("[AngkorPix Cloud] Trying primary Poof.bg HD API...\n")
-        explicit_poof = explicit_key if explicit_key and explicit_key.startswith("pk_") else None
-        if try_poof_bg_api(input_path, output_path, explicit_key=explicit_poof):
-            return True
-        sys.stderr.write("[AngkorPix Cloud] Poof.bg failed or exhausted, falling back to remove.bg pool...\n")
+            if try_poof_bg_api(input_path, output_path, explicit_key=explicit_key):
+                return True
 
     if provider in ("auto", "removebg"):
         sys.stderr.write("[AngkorPix Cloud] Trying remove.bg API pool...\n")
         explicit_rbg = explicit_key if explicit_key and not explicit_key.startswith("pk_") else None
         if try_remove_bg_api(input_path, output_path, explicit_key=explicit_rbg):
+            return True
+        sys.stderr.write("[AngkorPix Cloud] remove.bg failed or exhausted, checking Poof.bg...\n")
+
+    if provider in ("auto", "poof", "poofbg"):
+        sys.stderr.write("[AngkorPix Cloud] Trying Poof.bg HD API...\n")
+        explicit_poof = explicit_key if explicit_key and explicit_key.startswith("pk_") else None
+        if try_poof_bg_api(input_path, output_path, explicit_key=explicit_poof):
             return True
 
     return False
@@ -220,19 +245,45 @@ def try_cloud_api(input_path, output_path, explicit_key=None, provider="auto"):
 def try_remove_bg_api(input_path, output_path, explicit_key=None):
     """
     Calls remove.bg API to remove background with multi-key automatic failover.
-    Switches to the next key when current key runs out of quota/credits.
+    Supports user custom key from environment or config file.
+    Works with pure standard library (no Pillow or numpy required).
     """
-    keys = [explicit_key] if explicit_key else list(API_KEYS)
+    custom_keys = []
+    if explicit_key:
+        custom_keys.append(explicit_key)
+    env_key = os.environ.get("REMOVE_BG_API_KEY") or os.environ.get("REMOVEBG_API_KEY")
+    if env_key and env_key not in custom_keys:
+        custom_keys.append(env_key.strip())
+
+    appdata = os.environ.get("APPDATA")
+    if appdata:
+        for fname in ["remove_bg_key.txt", "api_key.txt"]:
+            p = os.path.join(appdata, "AngkorPix", fname)
+            if os.path.exists(p):
+                try:
+                    with open(p, "r", encoding="utf-8") as f:
+                        k = f.read().strip()
+                        if k and k not in custom_keys:
+                            custom_keys.append(k)
+                except Exception:
+                    pass
+
+    keys = custom_keys if custom_keys else list(API_KEYS)
     state = load_api_state()
     start_idx = state.get("current_index", 0) % len(keys)
     exhausted = set(state.get("exhausted", []))
 
     try:
-        orig_img = Image.open(input_path)
-        orig_w, orig_h = orig_img.size
-        buf = io.BytesIO()
-        orig_img.convert("RGBA").save(buf, format="PNG")
-        img_bytes = buf.getvalue()
+        if Image is not None:
+            orig_img = Image.open(input_path)
+            orig_w, orig_h = orig_img.size
+            buf = io.BytesIO()
+            orig_img.convert("RGBA").save(buf, format="PNG")
+            img_bytes = buf.getvalue()
+        else:
+            with open(input_path, "rb") as f:
+                img_bytes = f.read()
+            orig_w, orig_h = None, None
     except Exception as e:
         sys.stderr.write(f"[remove.bg] Failed to read input image: {e}\n")
         return False
@@ -250,7 +301,8 @@ def try_remove_bg_api(input_path, output_path, explicit_key=None):
 
     for idx in ordered_indices:
         api_key = keys[idx]
-        sys.stderr.write(f"[remove.bg] Attempting background removal using API Key #{idx + 1} ({api_key[:6]}...{api_key[-4:]})...\n")
+        masked = f"{api_key[:6]}...{api_key[-4:]}" if len(api_key) > 10 else api_key
+        sys.stderr.write(f"[remove.bg] Attempting background removal using API Key #{idx + 1} ({masked})...\n")
 
         req = urllib.request.Request(
             "https://api.remove.bg/v1.0/removebg",
@@ -264,15 +316,21 @@ def try_remove_bg_api(input_path, output_path, explicit_key=None):
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 res_data = resp.read()
-                out_img = Image.open(io.BytesIO(res_data))
-                if out_img.mode != "RGBA":
-                    out_img = out_img.convert("RGBA")
+                if Image is not None and orig_w and orig_h:
+                    try:
+                        out_img = Image.open(io.BytesIO(res_data))
+                        if out_img.mode != "RGBA":
+                            out_img = out_img.convert("RGBA")
+                        if out_img.size != (orig_w, orig_h):
+                            out_img = out_img.resize((orig_w, orig_h), Image.Resampling.LANCZOS)
+                        out_img.save(output_path, format="PNG")
+                    except Exception:
+                        with open(output_path, "wb") as f:
+                            f.write(res_data)
+                else:
+                    with open(output_path, "wb") as f:
+                        f.write(res_data)
 
-                # Guarantee exact matching dimensions with original image
-                if out_img.size != (orig_w, orig_h):
-                    out_img = out_img.resize((orig_w, orig_h), Image.Resampling.LANCZOS)
-
-                out_img.save(output_path, format="PNG")
                 sys.stderr.write(f"[remove.bg] SUCCESS: Background removed using Key #{idx + 1}!\n")
 
                 state["current_index"] = idx

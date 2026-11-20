@@ -90,7 +90,7 @@ Root: HKA; Subkey: "Software\Classes\AngkorPix.LegacyProject\shell\open\command"
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
-Filename: "{app}\setup-ai-directml.cmd"; Description: "Setup AI & DirectML GPU Acceleration (Optional)"; Flags: postinstall skipifsilent shellexec unchecked
+Filename: "{app}\setup-ai-directml.cmd"; Description: "Setup AI & DirectML GPU Acceleration (Automatic Engine Setup)"; Flags: postinstall skipifsilent shellexec
 
 [InstallDelete]
 Type: files; Name: "{app}\{#MyAppExeName}"

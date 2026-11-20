@@ -109,7 +109,9 @@ pub mod history_menu_cmds;
 pub mod history_options_cmds;
 pub mod history_select_cmds;
 pub mod history_source_cmds;
+pub mod id_photo_cmds;
 pub mod image_cmds;
+pub mod khmer_limon_cmds;
 pub mod layer_copy_cmds;
 pub mod layer_css_cmds;
 pub mod layer_label_cmds;
@@ -1426,6 +1428,8 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::stamp_cmds::specs());
     v.extend(crate::align_cmds::specs());
     v.extend(crate::photo_cmds::specs());
+    v.extend(crate::id_photo_cmds::specs());
+    v.extend(crate::khmer_limon_cmds::specs());
     v.extend(crate::lens_cmds::specs());
     v.extend(crate::vp_cmds::specs());
     v.extend(crate::channel_cmds::specs());

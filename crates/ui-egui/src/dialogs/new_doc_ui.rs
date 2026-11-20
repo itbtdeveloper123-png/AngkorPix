@@ -21,6 +21,21 @@ pub type Preset = (&'static str, u32, u32, f32);
 pub const CATEGORIES: &[(&str, &[Preset])] = &[
     ("Recent", &[("Default PhotoCraft Size", 2100, 1500, 300.0), ("HDTV 1080p", 1920, 1080, 72.0)]),
     (
+        "Khmer Print & Studio",
+        &[
+            ("ID Photo 4 x 6 cm", 472, 709, 300.0),
+            ("ID Photo 3 x 4 cm", 354, 472, 300.0),
+            ("ID Photo 2 x 3 cm", 236, 354, 300.0),
+            ("Passport Photo 3.5 x 4.5 cm", 413, 531, 300.0),
+            ("4R Photo Sheet (4 x 6 in)", 1800, 1200, 300.0),
+            ("Wedding Card 13 x 18 cm", 1535, 2126, 300.0),
+            ("Wedding Card 15 x 20 cm", 1772, 2362, 300.0),
+            ("Cambodian Name Card 9 x 5.4 cm", 1063, 638, 300.0),
+            ("Certificate A4 Landscape", 3508, 2480, 300.0),
+            ("Standee Banner 80 x 200 cm", 2835, 7087, 90.0),
+        ],
+    ),
+    (
         "Photo",
         &[
             ("Landscape, 6 x 4", 1800, 1200, 300.0),

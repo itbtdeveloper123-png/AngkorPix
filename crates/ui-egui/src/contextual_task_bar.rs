@@ -725,6 +725,13 @@ fn render_default_context(app: &mut PhotocraftApp, ui: &mut Ui, t: &Tokens) {
         let _ = crate::menus::invoke(app, ui.ctx(), "quickAction.autoCleanWatermark", json!({}));
     }
 
+    // 2e. Export Artboards quick button when document contains artboards
+    if app.session.active().is_some_and(|d| d.doc.has_artboards()) {
+        if task_button(ui, Some("sparkles"), Some(tl!("Export Artboards")), tl!("Export each artboard individually to its own image file"), t).clicked() {
+            let _ = crate::menus::invoke(app, ui.ctx(), "file.export.artboardsToFiles", json!({}));
+        }
+    }
+
     // 3. Adjust Colors (sliders-horizontal icon + label)
     let adj_btn = task_button(ui, Some("sliders-horizontal"), Some(tl!("Adjust Colors")), tl!("Add Adjustment Layer"), t);
     egui::Popup::menu(&adj_btn).show(|ui| {
@@ -1103,7 +1110,10 @@ fn render_one_click_tools_popup_content(app: &mut PhotocraftApp, ui: &mut Ui, _t
     ui.label(egui::RichText::new(tl!("ឧបករណ៍ជំនាញ ចុចមួយភ្លែតបានផលភ្លាមៗ ដោយមិនបាច់សារ៉េអីច្រើន")).small().weak());
     ui.separator();
 
-    let actions: [(&str, &str, &str, &str, Color32); 16] = [
+    let actions: [(&str, &str, &str, &str, Color32); 19] = [
+        ("photo.idPhotoGrid", "ID Photo Studio Grid", "រៀបចំរូបថតកាត 4x6 / 3x4 ពេញក្រដាស 4R / A4", "1-Click passport & ID grid with cutting lines", Color32::from_rgb(14, 165, 233)),
+        ("type.limonToUnicode", "Limon ➔ Khmer Unicode", "បំប្លែងពុម្ពអក្សរ Limon ទៅជា Unicode ស្វ័យប្រវត្តិ", "Convert legacy Limon text layers to Unicode", Color32::from_rgb(234, 88, 12)),
+        ("type.unicodeToLimon", "Khmer Unicode ➔ Limon", "បំប្លែង Unicode ទៅជា Limon សម្រាប់រោងពុម្ព", "Convert Khmer Unicode text back to Limon", Color32::from_rgb(249, 115, 22)),
         ("quickAction.aiRemove", "AI Inpaint / Remove", "លុប Watermark និងវត្ថុដោយ AI (LaMa)", "Photorealistic AI Generative Inpainting", Color32::from_rgb(168, 85, 247)),
         ("quickAction.autoCleanWatermark", "Auto Clean Watermark", "លុប Watermark និងអក្សរស្វ័យប្រវត្តិ (1-Click)", "Detect & erase watermarks, text & stamps", Color32::from_rgb(239, 68, 68)),
         ("quickAction.autoEnhance", "Auto Enhance", "កែពន្លឺ ពណ៌ និង Contrast ស្វ័យប្រវត្តិ", "Auto Tone + Contrast + Color", Color32::from_rgb(59, 130, 246)),

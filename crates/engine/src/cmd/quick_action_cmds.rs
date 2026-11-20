@@ -259,33 +259,86 @@ fn add_contact_shadow(s: &mut Session, _p: &Value) -> Result<Value> {
     Ok(json!({"status": "success", "layer": pid.0}))
 }
 
-/// 9. Smooth Skin Retouch: Non-destructive portrait skin softening with texture retention
+/// 9. Smooth Skin Retouch: Professional Frequency Separation
+/// Splits the image into Low Frequency (Colors & Skin Tones) and High Frequency (Pores & Texture).
+/// High Frequency uses BlendMode::LinearLight for 100% mathematical fidelity.
 fn smooth_skin(s: &mut Session, p: &Value) -> Result<Value> {
-    let d = s.active().ok_or(EngineError::NoDocument)?;
-    let base_id = d.active_layer.ok_or_else(|| EngineError::Other("no active layer".into()))?;
+    let (base_id, bounds, count, orig_rgba, fmt) = {
+        let d = s.active().ok_or(EngineError::NoDocument)?;
+        let base_id = d.active_layer.ok_or_else(|| EngineError::Other("no active layer".into()))?;
+        let doc_bounds = d.doc.bounds();
+        let base_l = d.doc.layer(base_id).ok_or(EngineError::NoLayer(base_id))?;
+        let base_surf = base_l.surface().ok_or_else(|| EngineError::Other("the active layer has no pixels".into()))?;
+        let bounds = base_surf.content_bounds().intersect(&doc_bounds);
+        if bounds.is_empty() {
+            return Err(EngineError::Other("the active layer is empty".into()));
+        }
+
+        let w = bounds.width() as usize;
+        let h = bounds.height() as usize;
+        let count = w.checked_mul(h).ok_or_else(|| EngineError::Other("layer area too large".into()))?;
+        if count > 50_000_000 {
+            return Err(EngineError::Other("layer too large for frequency separation".into()));
+        }
+
+        let mut orig_rgba = vec![[0.0f32; 4]; count];
+        base_surf.read_rgba_into(bounds, &mut orig_rgba);
+        (base_id, bounds, count, orig_rgba, d.doc.pixel_format())
+    };
     let radius = p.get("radius").and_then(Value::as_f64).unwrap_or(4.5).clamp(1.0, 50.0);
-    let opacity = p.get("opacity").and_then(Value::as_f64).unwrap_or(0.75).clamp(0.1, 1.0) as f32;
 
-    // 1. Duplicate active layer
+    // 1. Duplicate active layer for Low Frequency
     let res = s.execute("layer.duplicate", json!({}))?;
-    let smooth_id = res.get("layer").and_then(Value::as_u64).map(LayerId);
+    let low_id = res.get("layer").and_then(Value::as_u64).map(LayerId).ok_or_else(|| EngineError::Other("failed to duplicate layer".into()))?;
 
-    // 2. Apply Gaussian Blur to duplicate
+    // 2. Apply Gaussian Blur to duplicate to extract Low Frequency (colors & tones)
     let _ = s.execute("filter.blur.gaussianBlur", json!({ "radius": radius }))?;
 
-    // 3. Set opacity & name
-    if let Some(id) = smooth_id {
-        s.edit("Smooth Skin", |doc, active| {
-            if let Some(l) = doc.layer_mut(id) {
-                l.name = "✨ Smooth Skin".into();
-                l.opacity = opacity;
-            }
-            *active = Some(id);
-            Ok(())
-        })?;
+    // 3. Read blurred Low Frequency pixels
+    let mut low_rgba = vec![[0.0f32; 4]; count];
+    {
+        let doc = &s.active().ok_or(EngineError::NoDocument)?.doc;
+        let low_l = doc.layer(low_id).ok_or(EngineError::NoLayer(low_id))?;
+        let low_surf = low_l.surface().ok_or_else(|| EngineError::Other("blurred layer has no surface".into()))?;
+        low_surf.read_rgba_into(bounds, &mut low_rgba);
     }
 
-    Ok(json!({"status": "success", "baseLayer": base_id.0, "smoothLayer": smooth_id.map(|id| id.0)}))
+    // 4. Compute High Frequency texture: (orig - low) * 0.5 + 0.5 (Scale 2, Offset 128)
+    let mut high_rgba = vec![0.0f32; count * 4];
+    for (i, (&[or, og, ob, oa], &[lr, lg, lb, _la])) in orig_rgba.iter().zip(low_rgba.iter()).enumerate() {
+        let hr = ((or - lr) * 0.5 + 0.5).clamp(0.0, 1.0);
+        let hg = ((og - lg) * 0.5 + 0.5).clamp(0.0, 1.0);
+        let hb = ((ob - lb) * 0.5 + 0.5).clamp(0.0, 1.0);
+        let idx = i * 4;
+        high_rgba[idx] = hr;
+        high_rgba[idx + 1] = hg;
+        high_rgba[idx + 2] = hb;
+        high_rgba[idx + 3] = oa;
+    }
+
+    // 5. Create High Frequency layer with BlendMode::LinearLight
+    let mut high_surf = Surface::new(fmt);
+    high_surf.write_region(bounds, &high_rgba);
+    let mut high_layer = Layer::new("High Frequency (Texture)", LayerContent::Raster(high_surf));
+    high_layer.blend = BlendMode::LinearLight;
+
+    // 6. Name Low Frequency layer and insert High Frequency layer above it
+    let high_id = s.edit("Frequency Separation", |doc, active| {
+        if let Some(low) = doc.layer_mut(low_id) {
+            low.name = "Low Frequency (Color/Tone)".into();
+        }
+        let hid = doc.insert_above(Some(low_id), high_layer);
+        *active = Some(low_id);
+        Ok(hid)
+    })?;
+
+    Ok(json!({
+        "status": "success",
+        "baseLayer": base_id.0,
+        "lowFrequencyLayer": low_id.0,
+        "highFrequencyLayer": high_id.0,
+        "smoothLayer": low_id.0
+    }))
 }
 
 /// 10. Match Lighting / Tone: Harmonize subject color temperature and tones to background

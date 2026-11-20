@@ -519,7 +519,7 @@ impl Default for Tools {
             pressure_curve: vec![[0.0, 0.0], [1.0, 1.0]],
             bundle_nudges: true,
             nudge_bundle_pause_ms: 1000,
-            remove_background_method: RemoveBackgroundMethod::Api,
+            remove_background_method: RemoveBackgroundMethod::Heuristic,
         }
     }
 }

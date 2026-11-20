@@ -4667,3 +4667,18 @@ navigator	Zoom	ការពង្រីក/បង្រួម (Zoom)
 	Adobe Creative & Vintage	គំរូពណ៌ច្នៃប្រឌិត និងបុរាណ Adobe
 	Portraits (Adobe ACR)	គំរូពណ៌រូបថតមនុស្ស (Portraits)
 	Grain & Effects	គ្រាប់ហ្វីល និង Effects
+	Khmer Print & Studio	បោះពុម្ព & ស្ទូឌីយោខ្មែរ
+	ID Photo 4 x 6 cm	រូបថតកាត 4 x 6 cm
+	ID Photo 3 x 4 cm	រូបថតកាត 3 x 4 cm
+	ID Photo 2 x 3 cm	រូបថតកាត 2 x 3 cm
+	Passport Photo 3.5 x 4.5 cm	រូបថតលិខិតឆ្លងដែន 3.5 x 4.5 cm
+	4R Photo Sheet (4 x 6 in)	ក្រដាសរូបថត 4R (4 x 6 អុីញ)
+	Wedding Card 13 x 18 cm	ធៀបការ 13 x 18 cm
+	Wedding Card 15 x 20 cm	ធៀបការ 15 x 20 cm
+	Cambodian Name Card 9 x 5.4 cm	នាមប័ណ្ណខ្មែរ 9 x 5.4 cm
+	Certificate A4 Landscape	វិញ្ញាបនបត្រ A4 បណ្តោយ
+	Standee Banner 80 x 200 cm	បដា Standee 80 x 200 cm
+@id	photo.idPhotoGrid	រៀបចំរូបថតកាត 4x6 / 3x4 ពេញក្រដាស
+@id	type.limonToUnicode	បំប្លែងពុម្ពអក្សរ Limon ទៅជា Unicode
+@id	type.unicodeToLimon	បំប្លែង Unicode ទៅជា Limon
+	Export Artboards	នាំចេញផ្ទាំងគំនូរ (Artboards)

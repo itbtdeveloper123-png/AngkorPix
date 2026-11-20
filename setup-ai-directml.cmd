@@ -41,14 +41,45 @@ for /d %%D in ("%LOCALAPPDATA%\Programs\Python\Python3*") do (
     )
 )
 
+echo [INFO] Python 3 was not detected on this system.
+echo [INFO] Automatically downloading and installing Python 3.12 (Silent)...
+echo [INFO] Please wait a moment...
+
+powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $installer = Join-Path $env:TEMP 'python-3.12.7-amd64.exe'; Write-Host '[1/2] Downloading official Python 3.12 installer...'; Invoke-WebRequest -Uri 'https://www.python.org/ftp/python/3.12.7/python-3.12.7-amd64.exe' -OutFile $installer; Write-Host '[2/2] Installing Python 3.12 silently with PATH and pip...'; Start-Process $installer -ArgumentList '/quiet InstallAllUsers=1 PrependPath=1 Include_pip=1' -Wait; Remove-Item $installer -Force -ErrorAction SilentlyContinue"
+
+python --version >nul 2>&1
+if %ERRORLEVEL% EQU 0 (
+    set "PY_CMD=python"
+    goto FOUND_PYTHON
+)
+
+py -3 --version >nul 2>&1
+if %ERRORLEVEL% EQU 0 (
+    set "PY_CMD=py -3"
+    goto FOUND_PYTHON
+)
+
+if exist "C:\Program Files\Python312\python.exe" (
+    set "PY_CMD=C:\Program Files\Python312\python.exe"
+    goto FOUND_PYTHON
+)
+
+if exist "C:\Python312\python.exe" (
+    set "PY_CMD=C:\Python312\python.exe"
+    goto FOUND_PYTHON
+)
+
+for /d %%D in ("%LOCALAPPDATA%\Programs\Python\Python3*") do (
+    if exist "%%D\python.exe" (
+        set "PY_CMD=%%D\python.exe"
+        goto FOUND_PYTHON
+    )
+)
+
 color 0C
-echo [ERROR] Python 3 was not detected on this system!
-echo.
-echo AngkorPix AI features (Background Removal, Inpainting) require Python.
-echo Please install Python from:
-echo   1. Official Site: https://www.python.org/downloads/
-echo      (Make sure to check "Add Python to PATH" during installation)
-echo   2. Or install via Microsoft Store: Python 3.12 / 3.11
+echo [ERROR] Auto-installation could not complete.
+echo Please install Python manually from: https://www.python.org/downloads/
+echo (Check 'Add Python to PATH' during installation)
 echo.
 pause
 exit /b 1

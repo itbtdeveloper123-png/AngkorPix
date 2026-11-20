@@ -131,6 +131,8 @@ pub use cmd::pattern_cmds;
 pub use cmd::pattern_fill_cmds;
 pub use cmd::perspective_crop_cmds;
 pub use cmd::photo_cmds;
+pub use cmd::id_photo_cmds;
+pub use cmd::khmer_limon_cmds;
 pub use cmd::pick_cmds;
 pub use cmd::plugin_cmds;
 pub use cmd::poster_cmds;
