@@ -470,11 +470,12 @@ fn run_ai_cutout(doc: &Document, layer_id: LayerId, bounds: Rect, sample_all: bo
                 cmd.creation_flags(CREATE_NO_WINDOW);
             }
 
-            if let Ok(out) = cmd.output() {
-                if out.status.success() && out_path.exists() {
-                    success = true;
-                    break;
-                }
+            if let Ok(out) = cmd.output()
+                && out.status.success()
+                && out_path.exists()
+            {
+                success = true;
+                break;
             }
         }
     }

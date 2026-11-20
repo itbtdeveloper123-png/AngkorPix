@@ -230,7 +230,7 @@ fn run_id_grid(s: &mut Session, p: &Value) -> Result<Value> {
     let mut surf = Surface::new(PixelFormat::RGBA8);
     surf.write_region(Rect::from_xywh(0, 0, sheet_w, sheet_h), &sheet_rgba);
 
-    let layer = Layer::new(&format!("ID Photos ({} Photos)", total_photos), LayerContent::Raster(surf));
+    let layer = Layer::new(format!("ID Photos ({} Photos)", total_photos), LayerContent::Raster(surf));
     new_doc.insert_above(None, layer);
 
     let doc_idx = s.add_document(new_doc, None);

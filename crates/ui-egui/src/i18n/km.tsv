@@ -4681,4 +4681,14 @@ navigator	Zoom	ការពង្រីក/បង្រួម (Zoom)
 @id	photo.idPhotoGrid	រៀបចំរូបថតកាត 4x6 / 3x4 ពេញក្រដាស
 @id	type.limonToUnicode	បំប្លែងពុម្ពអក្សរ Limon ទៅជា Unicode
 @id	type.unicodeToLimon	បំប្លែង Unicode ទៅជា Limon
+@id	type.khmerWordBreak	កាត់ពាក្យខ្មែរ (Word Break ដោយស្វ័យប្រវត្តិ)
+@id	type.khmerStripWordBreak	ដកការកាត់ពាក្យខ្មែរចេញ (Strip Word Break)
+@id	photo.stampWatermark	បោះត្រា Logo / Watermark លើរូបភាព
+@id	photo.smartCropId	កាត់តម្រឹមរូបថត ID ស្វ័យប្រវត្តិ (Smart ID Crop)
+@id	photo.colorGradeStudio	ពណ៌ស្ទីលស្ទូឌីយោខ្មែរ (Studio Color Grade)
+@id	photo.restoreOldPhoto	ជួសជុលរូបថតចាស់ (Restore Old Photo)
+@id	session.checkRecovery	ពិនិត្យឯកសារសង្គ្រោះបន្ទាន់ (Crash Recovery)
+@id	session.saveRecoverySnapshot	រក្សាទុកឯកសារសង្គ្រោះបន្ទាន់ភ្លាមៗ
+@id	session.restoreRecovery	ស្តារឯកសារពីការសង្គ្រោះបន្ទាន់
+@id	session.clearRecovery	សម្អាតឯកសារសង្គ្រោះបន្ទាន់
 	Export Artboards	នាំចេញផ្ទាំងគំនូរ (Artboards)

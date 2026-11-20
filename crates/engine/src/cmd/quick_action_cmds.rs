@@ -260,6 +260,7 @@ fn add_contact_shadow(s: &mut Session, _p: &Value) -> Result<Value> {
 }
 
 /// 9. Smooth Skin Retouch: Professional Frequency Separation
+///
 /// Splits the image into Low Frequency (Colors & Skin Tones) and High Frequency (Pores & Texture).
 /// High Frequency uses BlendMode::LinearLight for 100% mathematical fidelity.
 fn smooth_skin(s: &mut Session, p: &Value) -> Result<Value> {
