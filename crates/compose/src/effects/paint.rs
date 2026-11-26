@@ -33,8 +33,48 @@ pub(super) fn lut_at(l: &[f32], v: f32) -> f32 {
 /// A glow's coverage transfer: its contour applied over the Range (Photoshop maps the glow's
 /// coverage `v` through `contour(min(v / range, 1))`, so the default 50 % doubles a blurred
 /// edge's 0.5 to full strength). `None` = identity.
-pub fn glow_lut(g: &Glow) -> Option<Vec<f32>> {
+///
+/// An outer Softer glow from the Edge with Spread 0 and the Linear contour follows
+/// [`softer_edge_lut`] instead, at every Size and Range (#14958, #15871). Precise, Spread, the
+/// Center source and custom contours keep `ranged_lut` exactly.
+///
+/// Inner glows (`inner`) keep one measured exception (#14929): at Range 1 % with Softer, Size 10,
+/// Spread 0, Linear contour, Edge source, the reach's outermost pixel (`0.0025`) paints nothing.
+/// Every other inner glow keeps `ranged_lut`.
+pub fn glow_lut(g: &Glow, inner: bool) -> Option<Vec<f32>> {
+    let softer_edge = matches!(g.contour, Contour::Linear) && matches!(g.technique, GlowTechnique::Softer) && g.source == GlowSource::Edge && g.spread == 0.0;
+    if softer_edge && !inner {
+        return Some(softer_edge_lut(g.size, g.range));
+    }
+    if softer_edge && g.size == 10.0 && (g.range - 0.01).abs() < 1e-6 {
+        let end = super::blur::tent_kernel(g.size).1.last().copied().unwrap_or(0.0);
+        let full = g.range + 0.75 * end;
+        return Some((0..GLOW_LUT_LEN).map(|k| ((k as f32 / (GLOW_LUT_LEN - 1) as f32 - end) / full).clamp(0.0, 1.0)).collect());
+    }
     ranged_lut(&g.contour, g.range)
+}
+
+/// The Linear transfer of an outer Softer Edge glow with Spread 0:
+/// `(v - floor) / (levels · (1 - floor))`, clamped to 0..=1. `levels` is the Range rounded to a
+/// whole 8-bit level, and `floor` is [`softer_edge_floor`]: the coverage a straight edge gives
+/// the reach's outermost pixel at an even Size, which paints nothing. The `1 - floor` keeps full
+/// coverage at full strength.
+fn softer_edge_lut(size: f32, range: f32) -> Vec<f32> {
+    let range = if range.is_finite() { range.clamp(0.01, 1.0) } else { 1.0 };
+    let levels = (range * 255.0).round() / 255.0;
+    let floor = softer_edge_floor(size);
+    let full = levels * (1.0 - floor);
+    (0..GLOW_LUT_LEN).map(|k| ((k as f32 / (GLOW_LUT_LEN - 1) as f32 - floor) / full).clamp(0.0, 1.0)).collect()
+}
+
+/// The tent's outermost tap (the box's end tap squared) when the box `blur` runs for `size` ends
+/// in partial taps, else 0. Even Sizes end in half taps (1/400 at Size 10, 1/1600 at Size 20).
+/// Odd Sizes end in whole taps, and a Size of one pixel or less has no falloff.
+fn softer_edge_floor(size: f32) -> f32 {
+    match super::blur::box_end_taps(size) {
+        Some((end, next)) if end < 0.999 * next => end * end,
+        _ => 0.0,
+    }
 }
 
 /// The coverage transfer a glow paints through (CPU `glow_map` and the GPU's `MFinish` stage
@@ -74,7 +114,7 @@ pub fn glow_lut(g: &Glow) -> Option<Vec<f32>> {
 /// Inner glows keep `glow_lut` (`inner`): their unreached pixels are the shape's interior, where
 /// Photoshop's behaviour with a high contour is unmeasured. `None` = identity.
 pub fn glow_paint_lut(g: &Glow, inner: bool) -> Option<Vec<f32>> {
-    let lut = glow_lut(g);
+    let lut = glow_lut(g, inner);
     if inner || matches!(g.contour, Contour::Linear) {
         return lut;
     }

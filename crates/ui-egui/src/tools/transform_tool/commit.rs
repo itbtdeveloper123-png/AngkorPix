@@ -43,7 +43,7 @@ pub fn commit(app: &mut PhotocraftApp) {
             Some(w) if !w.is_identity() => p["warp"] = json!(w),
             Some(_) => return,
             None if t.quad == corners(t.rect) => return,
-            None => p["quad"] = json!(t.quad),
+            None => p["quad"] = json!(snapped_quad(t.quad)),
         }
         if let Err(e) = app.run("select.transformSelection", p) {
             keep_open(app, t, preview, e);
@@ -61,7 +61,7 @@ pub fn commit(app: &mut PhotocraftApp) {
                 Some(a) => p["matrix"] = json!(a.m),
                 None => {
                     p["rect"] = json!(t.rect);
-                    p["quad"] = json!(t.quad);
+                    p["quad"] = json!(snapped_quad(t.quad));
                 }
             },
         }
@@ -81,7 +81,7 @@ pub fn commit(app: &mut PhotocraftApp) {
         if t.quad == corners(t.rect) {
             return; // untouched: nothing to do and no history step; a ⌥⌘T copy or a place stays
         }
-        let mut p = json!({"rect": t.rect, "quad": t.quad, "interpolation": t.interpolation});
+        let mut p = json!({"rect": t.rect, "quad": snapped_quad(t.quad), "interpolation": t.interpolation});
         if t.layers.is_empty() {
             p["layer"] = json!(t.layer);
         } else {
@@ -109,6 +109,22 @@ pub fn commit(app: &mut PhotocraftApp) {
         Ok(_) => finish(app, document, LayerId(t.layer), made, true),
         Err(e) => keep_open(app, t, preview, e),
     }
+}
+
+/// How far from a whole pixel a box corner may be and still count as on it. The box turns by
+/// sine and cosine, so Rotate 90° and 180° leave a few ulps (about 1e-13 px) on corners that
+/// belong on the grid, and the warp then gives the layer an extra empty row or column (#16759).
+const GRID_NOISE: f64 = 1e-9;
+
+/// `v` rounded to the nearest whole pixel when it is only float noise away from it; any real
+/// fraction is kept.
+fn whole_if_noise(v: f64) -> f64 {
+    let whole = v.round();
+    if (v - whole).abs() < GRID_NOISE { whole } else { v }
+}
+
+fn snapped_quad(quad: [[f64; 2]; 4]) -> [[f64; 2]; 4] {
+    quad.map(|p| [whole_if_noise(p[0]), whole_if_noise(p[1])])
 }
 
 /// After the transform landed or not: fold the layer the session made into its step, or take it

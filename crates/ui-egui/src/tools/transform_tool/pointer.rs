@@ -180,9 +180,19 @@ pub(super) fn accepts_outside_click(g: Gesture, end: [f64; 2], tol: f64) -> bool
     g.hit == Hit::Outside && (end[0] - g.start[0]).hypot(end[1] - g.start[1]) <= 2.0 * tol / HANDLE_PX
 }
 
-/// Whether a document point is outside the document, on the pasteboard around the canvas.
+/// Whether a document point is on the pasteboard: outside the document, or in an artboard document
+/// outside the bounding box of its visible boards, also within the canvas size (#17019).
 fn on_pasteboard(app: &PhotocraftApp, p: [f64; 2]) -> bool {
-    app.session.active().is_some_and(|st| p[0] < 0.0 || p[1] < 0.0 || p[0] >= f64::from(st.doc.size.width) || p[1] >= f64::from(st.doc.size.height))
+    let Some(st) = app.session.active() else { return false };
+    if let Some(span) = boards_span(&st.doc) {
+        return p[0].is_finite() && p[1].is_finite() && !span.contains(p[0].floor() as i32, p[1].floor() as i32);
+    }
+    p[0] < 0.0 || p[1] < 0.0 || p[0] >= f64::from(st.doc.size.width) || p[1] >= f64::from(st.doc.size.height)
+}
+
+/// The bounding box of the visible artboards, `None` without one (#17019).
+fn boards_span(doc: &photocraft_doc::Document) -> Option<photocraft_geom::Rect> {
+    doc.layers.iter().filter(|l| l.visible).filter_map(|l| l.artboard()).map(|a| a.rect).reduce(|a, b| a.union(&b))
 }
 
 /// Whether a document point lands on pixels of a layer the box doesn't move: the frontmost hit
@@ -198,6 +208,9 @@ fn on_other_layer(app: &PhotocraftApp, t: &TransformSession, p: [f64; 2]) -> boo
     }
     let Some(st) = app.session.active() else { return false };
     let doc = &st.doc;
+    if boards_span(doc).is_some() {
+        return false;
+    }
     // The layers the commit moves: `edit.transform` takes the link group along as it is then, so a
     // layer linked after the box opened counts as moved too.
     let moved = photocraft_engine::transform_cmds::box_targets(doc, &super::begin::moving_layers(t));
