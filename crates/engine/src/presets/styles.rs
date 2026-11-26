@@ -176,6 +176,17 @@ pub fn builtin() -> Vec<Group<StylePreset>> {
                     ]),
                     None,
                 ),
+                s(
+                    "Khmer 3D Carved Wood & Copper (ក្បាច់ឈើឆ្លាក់ទង់ដែង)",
+                    json!([
+                        ["gradientOverlay", {"from": "#4a1c06", "to": "#d86b28", "angle": 90}],
+                        ["bevelEmboss", {"style": "inner", "technique": "chiselHard", "size": 9, "depth": 420, "altitude": 55, "soften": 1}],
+                        ["innerShadow", {"distance": 4, "size": 5, "color": "#230b02", "opacity": 80}],
+                        ["stroke", {"size": 2, "color": "#381203", "position": "outside"}],
+                        ["dropShadow", {"distance": 8, "size": 10, "opacity": 75, "angle": 120}]
+                    ]),
+                    None,
+                ),
             ],
         ),
         Group::new(
