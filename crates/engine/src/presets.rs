@@ -249,6 +249,17 @@ impl Session {
         }
         if let Some(g) = p.shapes {
             st.shapes = g;
+            for b in shapes::builtin() {
+                if let Some(existing) = st.shapes.iter_mut().find(|e| e.name == b.name) {
+                    for item in b.items {
+                        if !existing.items.iter().any(|i| i.name == item.name) {
+                            existing.items.push(item);
+                        }
+                    }
+                } else if !["Symbols", "Arrows", "Speech Bubbles", "Nature", "Animals"].contains(&b.name.as_str()) {
+                    st.shapes.push(b);
+                }
+            }
         }
         if let Some(g) = p.pattern_groups {
             st.pattern_groups = g;

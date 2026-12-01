@@ -1024,6 +1024,15 @@ fn restoring_duplicate_gradient_names_preserves_addressable_presets() {
 // ------------------------------------------------------------------ export presets
 
 #[test]
+fn saved_shapes_merge_new_builtin_khmer_ornaments_group() {
+    let mut s = Session::new();
+    let old_shapes: Vec<_> = super::shapes::builtin().into_iter().filter(|g| g.name != "Khmer Ornaments & Swashes").collect();
+    s.load_presets_json(json!({"shapes": old_shapes}));
+    let khmer = s.presets.shapes.iter().find(|g| g.name == "Khmer Ornaments & Swashes").expect("Khmer Ornaments & Swashes should be merged");
+    assert_eq!(khmer.items.len(), 6);
+}
+
+#[test]
 fn export_presets_survive_a_presets_json_round_trip() {
     let mut s = Session::new();
     s.execute("file.export.presets.save", json!({"name": "Web", "settings": {"format": "jpg", "quality": 70}})).unwrap();
