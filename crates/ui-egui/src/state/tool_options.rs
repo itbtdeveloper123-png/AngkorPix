@@ -38,6 +38,10 @@ pub struct ToolOptions {
     pub bucket_blend_mode: photocraft_color::BlendMode,
     /// Paint Bucket › Mode: Clear, which erases the filled area (see `brush_clear`).
     pub bucket_clear: bool,
+    /// Paint Bucket › Mode: Behind, which fills only the pixels' transparency (#12531). Picking
+    /// it sets `bucket_blend_mode` to Normal, as the Brush's Behind does; picking any other mode
+    /// leaves it.
+    pub bucket_behind: bool,
     /// Type tool: family, style name, size (pt), anti-aliasing and paragraph alignment.
     pub type_font: String,
     pub type_style: String,
@@ -64,6 +68,10 @@ pub struct ToolOptions {
     pub pattern_stamp_angle: f32,
     /// current | currentAndBelow | all
     pub clone_sample: String,
+    /// Healing Brush › Mode: Replace, which copies the source without healing (#12101). Like the
+    /// painting tools' Clear flags it is tool-only: the stroke params carry it, not the brush.
+    #[serde(default)]
+    pub healing_replace: bool,
     /// Spot Healing: contentAware | createTexture | proximityMatch
     pub spot_type: String,
     /// Patch: source (repair the selection) | destination (repair where it is dragged).
@@ -493,6 +501,7 @@ impl Default for ToolOptions {
             bucket_fill_pattern: false,
             bucket_blend_mode: photocraft_color::BlendMode::Normal,
             bucket_clear: false,
+            bucket_behind: false,
             type_font: "Inter".into(),
             type_style: "Regular".into(),
             type_size: 50.0,
@@ -506,6 +515,7 @@ impl Default for ToolOptions {
             pattern_stamp_scale: 100.0,
             pattern_stamp_angle: 0.0,
             clone_sample: "current".into(),
+            healing_replace: false,
             spot_type: "contentAware".into(),
             patch_mode: "source".into(),
             patch_content_aware: false,

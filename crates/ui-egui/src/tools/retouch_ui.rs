@@ -32,11 +32,15 @@ pub(crate) fn clone_params(app: &PhotocraftApp) -> Option<Value> {
         return None;
     }
     let o = &app.ui.tool_options;
-    // The options bar's Mode is the tool's own brush's.
-    let mode = crate::blend_keys::brush_tool_mode(app.ui.tool, app.session.tools.brush.mode);
+    // The options bar's Mode is the tool's own brush's, or Replace for Healing Brush (#12101).
+    let mode = if app.ui.tool == Tool::Healing && o.healing_replace {
+        "replace"
+    } else {
+        crate::blend_keys::brush_tool_mode(app.ui.tool, app.session.tools.brush.mode).label()
+    };
     // View › Pattern Preview: both tools carry a stroke on across the canvas edges (#8883).
     let sample = if clone_stamp_indexed(app) { "current" } else { o.clone_sample.as_str() };
-    let mut p = json!({"aligned": o.clone_aligned, "sampleLayer": sample, "mode": mode.label(), "wrap": app.ui.view.pattern_preview});
+    let mut p = json!({"aligned": o.clone_aligned, "sampleLayer": sample, "mode": mode, "wrap": app.ui.view.pattern_preview});
     if app.ui.tool == Tool::CloneStamp {
         p["opacity"] = json!(app.session.tools.brush.opacity * 100.0);
         p["flow"] = json!(app.session.tools.brush.flow * 100.0);

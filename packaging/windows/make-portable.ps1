@@ -1,11 +1,11 @@
-# ==============================================================================
+﻿# ==============================================================================
 # AngkorPix Portable ZIP Generator for Windows x64
 # Packages a completely self-contained, zero-install portable version of AngkorPix.
 # ==============================================================================
 
 [CmdletBinding()]
 param(
-    [string]$Version = "0.23.3",
+    [string]$Version = "0.24.0",
     [string]$OutputDir = "",
     [string]$ExeSource = ""
 )
