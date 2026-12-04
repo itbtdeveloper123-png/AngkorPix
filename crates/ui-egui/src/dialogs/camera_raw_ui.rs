@@ -62,7 +62,13 @@ const PROXY_SIDE: usize = 900;
 /// split costs more than the work.
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) const PARALLEL_MIN_PIXELS: usize = 16 * 1024;
-const PANEL_W: f32 = 370.0;
+/// The inspector plus its tool strip. Keep the editor compact enough that the photograph remains
+/// the primary surface on a laptop-sized RAW Develop window.
+pub(crate) const PANEL_W: f32 = 300.0;
+/// Tight, but still keyboard-friendly, vertical rhythm for the RAW Develop inspector.
+pub(crate) const INSPECTOR_ITEM_SPACING_Y: f32 = 2.0;
+/// Padding around the inspector content, kept separate from control spacing.
+pub(crate) const INSPECTOR_PADDING: f32 = 8.0;
 const BANDS: [&str; 8] = ["Red", "Orange", "Yellow", "Green", "Aqua", "Blue", "Purple", "Magenta"];
 
 pub struct CameraRawDialog {

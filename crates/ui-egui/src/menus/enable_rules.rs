@@ -199,6 +199,24 @@ pub fn disabled(app: &crate::PhotocraftApp, id: &str) -> bool {
     {
         return true;
     }
+    // A pixel selection on a standalone Pattern fill has no transformable content (#19712).
+    if transform
+        && app.ui.transform.is_none()
+        && target == "pixels"
+        && st.doc.mode == photocraft_doc::ColorMode::Rgb
+        && st.doc.selection.is_some()
+        && active.is_some_and(|layer| {
+            if layer.clipped || !matches!(layer.content, LayerContent::Fill(photocraft_doc::Fill::Pattern { .. })) {
+                return false;
+            }
+            match st.doc.layers.iter().position(|l| l.id == layer.id) {
+                Some(index) => !st.doc.layers.get(index + 1).is_some_and(|above| above.clipped),
+                None => false,
+            }
+        })
+    {
+        return true;
+    }
     // Only these commands depend on the selection; skip walking the layers for the rest.
     if selection_targets(id).is_some() || id == "layer.new.groupFromLayers" {
         return disabled_for_selection(&st.doc, &st.selected_layers(), active, id);

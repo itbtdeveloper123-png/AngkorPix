@@ -1,7 +1,8 @@
 use super::open::{Target, cancel, raw_stage};
 use super::sidecar::{load_settings, report_file_error, save_settings};
 use super::{
-    Align2, BANDS, CameraRaw, CameraRawDialog, Color32, ERect, FontId, PANEL_W, PRESET_GROUPS, PhotocraftApp, Pos2, Sense, Stroke, Tokens, ToneZone, Value, Wheel, curve_lut,
+    Align2, BANDS, CameraRaw, CameraRawDialog, Color32, ERect, FontId, INSPECTOR_ITEM_SPACING_Y, INSPECTOR_PADDING, PANEL_W, PRESET_GROUPS, PhotocraftApp, Pos2, Sense, Stroke,
+    Tokens, ToneZone, Value, Wheel, curve_lut,
     json, pos2, vec2, widgets,
 };
 
@@ -1601,7 +1602,7 @@ fn draw(app: &mut PhotocraftApp, ctx: &egui::Context, own_window: bool) {
             render_vertical_strip(ui, d, scope, navigation, view, size, &t);
         });
 
-        let mut props = ui.new_child(egui::UiBuilder::new().max_rect(props_rect.shrink2(vec2(10.0, 8.0))));
+        let mut props = ui.new_child(egui::UiBuilder::new().max_rect(props_rect.shrink2(vec2(INSPECTOR_PADDING, INSPECTOR_PADDING))));
         // Top action bar above histogram (Export XMP, Settings, Fullscreen) matching Photoshop 2022
         props.horizontal(|ui| {
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -1707,7 +1708,7 @@ fn draw(app: &mut PhotocraftApp, ctx: &egui::Context, own_window: bool) {
         }
 
         egui::ScrollArea::vertical().id_salt("camera-raw-props").show(&mut props, |ui| {
-            ui.spacing_mut().item_spacing.y = 4.0;
+            ui.spacing_mut().item_spacing.y = INSPECTOR_ITEM_SPACING_Y;
             match d.active_tab {
                 1 => render_crop_tab(ui, d, &mut dirty, &t),
                 2 => render_healing_tab(ui, d, &mut dirty, &t),

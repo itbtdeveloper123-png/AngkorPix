@@ -401,10 +401,24 @@ impl PlaceInput {
     fn with_file(s: &Session, name: &str, file: PlaceFile, linked: Option<String>, p: &Value) -> Result<Self> {
         let d = s.active().ok_or(EngineError::NoDocument)?;
         let prefs = s.prefs();
+        let mut params = p.clone();
         let frame_id = match p.get("frame") {
             Some(Value::Bool(false)) => None,
             Some(v) if !v.is_null() => Some(LayerId(v.as_u64().ok_or_else(|| EngineError::Other("frame must be a frame id or false".into()))?)),
-            _ => d.active_layer.and_then(|id| crate::frame_cmds::frame_of(&d.doc, id)),
+            _ => d.active_layer.and_then(|id| {
+                // Import Image uses implicit Place Embedded. With Lock All on the selected
+                // frame, place beside it at the canvas centre so the place transform can open.
+                let locked_frame = linked.is_none() && d.doc.layer(id).is_some_and(|layer| layer.frame.is_some() && layer.locks.all);
+                if locked_frame {
+                    if let Some(fields) = params.as_object_mut() {
+                        fields.remove("center");
+                        fields.remove("centerOnSelection");
+                    }
+                    None
+                } else {
+                    crate::frame_cmds::frame_of(&d.doc, id)
+                }
+            }),
         };
         let frame = frame_id
             .map(|id| {
@@ -444,7 +458,7 @@ impl PlaceInput {
                 PlaceFile::Path(_) => Some(Arc::clone(&d.doc)),
             },
             frame,
-            params: p.clone(),
+            params,
             file,
             linked,
         })

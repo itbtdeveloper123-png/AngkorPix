@@ -1,5 +1,14 @@
 use super::*;
 
+#[test]
+fn raw_develop_inspector_keeps_the_preview_primary() {
+    // The 34 pt tool strip leaves a 266 pt inspector: wide enough for the numeric controls,
+    // without taking a desktop-sized slice from the photograph.
+    assert_eq!(PANEL_W, 300.0);
+    assert_eq!(PANEL_W - 34.0, 266.0);
+    assert_eq!((INSPECTOR_ITEM_SPACING_Y, INSPECTOR_PADDING), (2.0, 8.0));
+}
+
 /// The first raw waiting for the open-time dialog, taken off its filmstrip.
 fn take_queued(app: &mut PhotocraftApp) -> Option<RawOpen> {
     (!app.raw_shelf.is_empty()).then(|| app.raw_shelf.remove(0).raw)

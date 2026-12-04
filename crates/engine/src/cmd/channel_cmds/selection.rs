@@ -95,6 +95,9 @@ pub(super) fn load_selection(s: &mut Session, p: &Value) -> Result<Value> {
         _ => "Load Selection",
     };
     let selected = s.edit(label, |doc, _| {
+        // Loading into no selection starts one, including Subtract and Intersect thumbnail clicks.
+        // A stored selection (even a full tileless surface) keeps its original channel arithmetic.
+        let mode = if doc.selection.is_none() && matches!(mode, SelectionMode::Subtract | SelectionMode::Intersect) { SelectionMode::Replace } else { mode };
         doc.selection = sel::combine(doc.selection.as_ref(), &plane, doc.bounds(), mode);
         Ok(doc.selection.is_some())
     })?;
