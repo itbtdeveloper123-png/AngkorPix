@@ -41,7 +41,7 @@
 	Color Lookup Tables…	តារាងពណ៌ Lookup…
 	Color Settings…	ការកំណត់ ពណ៌…
 	Conditional Mode Change…	ប្តូរ Mode តាមលក្ខខណ្ឌ…
-	Contact Sheet II…	Contact Sheet II…
+	Contact Sheet II…	ផ្ទាំងរូបភាពរួម (Contact Sheet II)…
 	Content-Aware Fill…	បំពេញតាមបរិបទ (Content-Aware)…
 	Content-Aware Scale	ពង្រីកបង្រួមតាមបរិបទ (Content-Aware Scale)
 	Convert to Profile…	បំប្លែងទៅជា Profile ពណ៌…
@@ -248,7 +248,7 @@
 	Edit Contents	កែសម្រួល Contents
 	Enable Layer Mask	របាំង ស្រទាប់ បើកដំណើរការ
 	Enable Vector Mask	របាំង Enable Vector
-	Entropy	Entropy
+	Entropy	អង់ត្រូពី (Entropy)
 	Equalize	ធ្វើឱ្យពណ៌ស្មើគ្នា
 	Exclude Overlapping Shapes	ដកផ្នែកត្រួតស៊ីគ្នាចេញ (Exclude Overlap)
 	Export Contents…	នាំចេញ Contents…
@@ -286,7 +286,7 @@
 	Intersect Shape Areas	យកតែផ្នែកប្រសព្វ (Intersect Shape Areas)
 	Invert	ត្រឡប់ពណ៌ផ្ទុយ
 	Invert…	ត្រឡប់ពណ៌…
-	Kurtosis	Kurtosis
+	Kurtosis	កម្រិតស្រួច (Kurtosis)
 	Lab Color	ពណ៌ Lab
 	Layer Content Options…	ជម្រើស Layer Content…
 	Layer from Background…	ស្រទាប់ពីផ្ទៃខាងក្រោយ…
@@ -358,7 +358,7 @@
 	Shadows/Highlights…	ស្រមោល/ពន្លឺខ្លាំង…
 	Shape	រាង
 	Show Altered Video	បង្ហាញ Altered Video
-	Skewness	Skewness
+	Skewness	ភាពលំអៀង (Skewness)
 	Smart Filter	តម្រងឆ្លាតវៃ (Smart Filter)
 	Smart Object	វត្ថុឆ្លាតវៃ (Smart Object)
 	Smart Objects	វត្ថុឆ្លាតវៃ (Smart Objects)
@@ -472,7 +472,7 @@
 	Convert for Smart Filters	បំប្លែងសម្រាប់តម្រងឆ្លាតវៃ
 	Crystallize…	គ្រីស្តាល់…
 	Custom…	ផ្ទាល់ខ្លួន…
-	De-Interlace…	De-Interlace…
+	De-Interlace…	បំបាត់បន្ទាត់រំញ័រ (De-Interlace)…
 	Despeckle	កាត់បន្ថយគ្រាប់អុច
 	Difference Clouds	ពពកផ្ទុយពណ៌
 	Diffuse…	សាយភាយ…
@@ -504,7 +504,7 @@
 	Liquify…	រំលាយ និងពត់រូប (Liquify)…
 	Maximum…	អតិបរមា…
 	Median…	មធ្យម Median…
-	Mezzotint…	Mezzotint…
+	Mezzotint…	គ្រាប់ពណ៌បុរាណ (Mezzotint)…
 	Minimum…	អប្បបរមា…
 	Mosaic…	ម៉ូសេក (Mosaic)…
 	Motion Blur…	ព្រិលបែបចលនា…
@@ -671,7 +671,7 @@
 	PhotoCraft on GitHub	PhotoCraft លើ GitHub
 	PhotoCraft Website	គេហទំព័រ PhotoCraft
 	Photography	ការថតរូប
-	Pixel Art	Pixel Art
+	Pixel Art	សិល្បៈភីកសែល (Pixel Art)
 	Pro Medium Gray Theme	Theme ប្រផេះមធ្យម Pro
 	Pro Theme	Theme Pro
 	Properties	លក្ខណសម្បត្តិ (Properties)
@@ -962,112 +962,112 @@
 	Add an adjustment	បន្ថែមការកែសម្រួល
 	Levels	កម្រិត
 	Curves	ខ្សែកោង
-	Hue/Saturation	Hue/Saturation
-	Brightness/Contrast	Brightness/Contrast
-	Color Balance	Color Balance
+	Hue/Saturation	ពណ៌ និងកម្រិតឆ្អែត (Hue/Saturation)
+	Brightness/Contrast	ពន្លឺ និងកម្រិតពណ៌ (Brightness/Contrast)
+	Color Balance	តុល្យភាពពណ៌ (Color Balance)
 	Black & White	សខ្មៅ
-	Channel Mixer	Channel Mixer
-	Gradient Map	Gradient Map
-	Color Lookup	Color Lookup
+	Channel Mixer	លាយឆានែលពណ៌ (Channel Mixer)
+	Gradient Map	ផែនទីជម្រាលពណ៌ (Gradient Map)
+	Color Lookup	តារាងពណ៌ (Color Lookup)
 	Photo Filter	តម្រង Photo
 	Selective Color	ពណ៌ Selective
-	Threshold	Threshold
-	Posterize	Posterize
+	Threshold	កម្រិតស-ខ្មៅ (Threshold)
+	Posterize	កាត់បន្ថយកម្រិតពណ៌ (Posterize)
 	Add Stop	បន្ថែមចំណុច Stop
 	Remove stop	ដក stop
 	Auto	ស្វ័យប្រវត្តិ
-	Black, White	Black, White
-	Blue, Red, Yellow	Blue, Red, Yellow
-	Brightness	Brightness
+	Black, White	ខ្មៅ, ស
+	Blue, Red, Yellow	ខៀវ, ក្រហម, លឿង
+	Brightness	ពន្លឺ
 	Channel:	ឆានែល
-	Click to add a point · drag off or {key}-click or Delete to remove	Click to add a point · drag off or {key}-click or Delete to remove
-	Colorize	Colorize
-	Constant	Constant
-	Copper	Copper
+	Click to add a point · drag off or {key}-click or Delete to remove	ចុចដើម្បីបន្ថែមចំណុច · អូសចេញ ឬចុច {key}+ចុច ឬ Delete ដើម្បីលុប
+	Colorize	ដាក់ពណ៌តែមួយ (Colorize)
+	Constant	ថេរ
+	Copper	ពណ៌ទង់ដែង
 	Custom	ផ្ទាល់ខ្លួន
-	Cyan  ·  Red	Cyan  ·  Red
+	Cyan  ·  Red	ខៀវស្រាល  ·  ក្រហម
 	Default	លំនាំដើម
-	Density	Density
+	Density	ដង់ស៊ីតេ
 	Filter:	តម្រង:
-	Foreground to Background	Foreground to Background
-	Gamma Correction	Gamma Correction
+	Foreground to Background	ពណ៌មុខទៅពណ៌ក្រោយ
+	Gamma Correction	កែតម្រូវហ្គាម៉ា (Gamma)
 	Gray	ប្រផេះ
-	Input:	Input:
+	Input:	បញ្ចូល៖
 	Invert has no settings.	Invert has no settings
-	Lightness	Lightness
-	Magenta  ·  Green	Magenta  ·  Green
-	Master	Master
-	Monochrome	Monochrome
-	Offset	Offset
-	Output Channel:	Output Channel:
-	Output Levels:	Output Levels:
-	Output:	Output:
-	Preserve Luminosity	Preserve Luminosity
+	Lightness	ភាពភ្លឺ
+	Magenta  ·  Green	ស្វាយក្រហម  ·  បៃតង
+	Master	ទូទៅ (Master)
+	Monochrome	ពណ៌តែមួយ (Monochrome)
+	Offset	គម្លាត (Offset)
+	Output Channel:	ឆានែលលទ្ធផល៖
+	Output Levels:	កម្រិតលទ្ធផល៖
+	Output:	លទ្ធផល៖
+	Preserve Luminosity	រក្សាកម្រិតពន្លឺដើម
 	Preset:	Preset
-	Threshold Level	Threshold Level
-	Tone:	Tone:
-	Total:	Total:
-	Use Legacy	Use Legacy
-	Violet, Orange	Violet, Orange
-	Yellow  ·  Blue	Yellow  ·  Blue
+	Threshold Level	កម្រិតស-ខ្មៅ
+	Tone:	សម្លេងពណ៌៖
+	Total:	សរុប៖
+	Use Legacy	ប្រើរបៀបចាស់ (Legacy)
+	Violet, Orange	ស្វាយ, ទឹកក្រូច
+	Yellow  ·  Blue	លឿង  ·  ខៀវ
 # Phase 3.9 — Character + Paragraph + Glyphs typography panels
 	Font size	ពុម្ពអក្សរ ទំហំ
-	Leading	Leading
-	Leading (set to the font size × auto-leading when Auto)	Leading (set to the font size × auto-leading when Auto)
-	Tracking	Tracking
-	Tracking (1/1000 em)	Tracking (1/1000 em)
+	Leading	គម្លាតបន្ទាត់ (Leading)
+	Leading (set to the font size × auto-leading when Auto)	Leading (កំណត់ ទៅ the ពុម្ពអក្សរ ទំហំ × ស្វ័យប្រវត្តិ-leading when ស្វ័យប្រវត្តិ)
+	Tracking	គម្លាតតួអក្សរ (Tracking)
+	Tracking (1/1000 em)	គម្លាតតួអក្សរ (1/1000 em)
 	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)
 	Vertical scale	បញ្ឈរ មាត្រដ្ឋាន
 	Horizontal scale	ផ្ដេក មាត្រដ្ឋាន
-	Baseline	Baseline
-	Baseline shift	Baseline shift
+	Baseline	បន្ទាត់មូលដ្ឋាន (Baseline)
+	Baseline shift	រំកិលបន្ទាត់មូលដ្ឋាន
 	Text color	អត្ថបទ ពណ៌
-	Faux Bold	Faux Bold
-	Faux Italic	Faux Italic
-	All Caps	All Caps
-	Small Caps	Small Caps
-	Underline	Underline
-	Strikethrough	Strikethrough
+	Faux Bold	អក្សរដិតសិប្បនិម្មិត
+	Faux Italic	អក្សរទ្រេតសិប្បនិម្មិត
+	All Caps	អក្សរធំទាំងអស់
+	Small Caps	អក្សរធំទំហំតូច
+	Underline	គូសបន្ទាត់ក្រោម
+	Strikethrough	គូសបន្ទាត់កាត់
 	Font	ពុម្ពអក្សរ
-	Regular	Regular
-	Italic	Italic
-	Search fonts	Search fonts
+	Regular	ធម្មតា (Regular)
+	Italic	ទ្រេត (Italic)
+	Search fonts	ស្វែងរកពុម្ពអក្សរ
 	Select a type layer to edit its character and paragraph settings.	Select a type layer to edit its character and paragraph settings
-	Anti-aliasing method	Anti-aliasing method
+	Anti-aliasing method	វិធីធ្វើឱ្យគែមអក្សររលោង
 	Type Options	ជម្រើស អក្សរ
-	Justify last left	Justify last left
-	Justify last centered	Justify last centered
-	Justify last right	Justify last right
-	Justify all	Justify all
-	Indent left margin	Indent left margin
-	Indent right margin	Indent right margin
-	Indent first line	Indent first line
-	Add space before paragraph	Add space before paragraph
-	Add space after paragraph	Add space after paragraph
-	Indent First	Indent First
-	Indent Left	Indent Left
-	Indent Right	Indent Right
-	Space Before	Space Before
-	Space After	Space After
+	Justify last left	តម្រឹមសងខាង (បន្ទាត់ចុងក្រោយឆ្វេង)
+	Justify last centered	តម្រឹមសងខាង (បន្ទាត់ចុងក្រោយកណ្តាល)
+	Justify last right	តម្រឹមសងខាង (បន្ទាត់ចុងក្រោយស្តាំ)
+	Justify all	តម្រឹមសងខាងទាំងអស់
+	Indent left margin	ចូលបន្ទាត់ខាងឆ្វេង
+	Indent right margin	ចូលបន្ទាត់ខាងស្តាំ
+	Indent first line	ចូលបន្ទាត់ដំបូង
+	Add space before paragraph	បន្ថែមចន្លោះមុនកថាខណ្ឌ
+	Add space after paragraph	បន្ថែមចន្លោះក្រោយកថាខណ្ឌ
+	Indent First	ចូលបន្ទាត់ដំបូង
+	Indent Left	ចូលបន្ទាត់ឆ្វេង
+	Indent Right	ចូលបន្ទាត់ស្តាំ
+	Space Before	ចន្លោះខាងលើ
+	Space After	ចន្លោះខាងក្រោម
 	Hyphenate	Hyphenate
-	Left	Left
-	Center	Center
-	Right	Right
+	Left	ឆ្វេង
+	Center	កណ្តាល
+	Right	ស្តាំ
 	Type Styles	អក្សរ រចនាប័ទ្ម
-	No character style	No character style
+	No character style	គ្មាន character រចនាប័ទ្ម
 	Click to apply, {key}-click to clear overrides, double-click for Style Options	ជម្រើស Click to apply, {key}-click to clear overrides, double-click for Style
 	Clear Override	សម្អាត Override
-	Redefine style by current selection	Redefine style by current selection
+	Redefine style by current selection	Redefine រចនាប័ទ្ម by បច្ចុប្បន្ន ការជ្រើសរើស
 	Delete style	លុប រចនាប័ទ្ម
 	Create new style (from the selected type)	បង្កើត new style (from the selected type)
 	Duplicate style	ស្ទួន រចនាប័ទ្ម
 	Style Options…	ជម្រើស រចនាប័ទ្ម…
 	Style Options	ជម្រើស រចនាប័ទ្ម
 	Close Style Options	ជម្រើស បិទ រចនាប័ទ្ម
-	Name	Name
+	Name	ឈ្មោះ
 	Select text to apply a character style	ជ្រើសរើស text to apply a character style
 	Show:	បង្ហាញ:
-	Entire Font	Entire Font
+	Entire Font	Entire ពុម្ពអក្សរ
 	Recently Used	បានប្រើថ្មីៗ
 	Select a type layer or click into text to insert glyphs	ជ្រើសរើស a type layer or click into text to insert glyphs
 	Basic Latin	Basic Latin
@@ -1083,92 +1083,92 @@
 	Math Symbols	Math Symbols
 	Arrows	Arrows
 # Phase 3.10 — Brushes + Brush Settings panel internals
-	Brush Tip Shape	Brush Tip Shape
-	Shape Dynamics	Shape Dynamics
+	Brush Tip Shape	ជក់ ចុងជក់ រូបរាង
+	Shape Dynamics	រូបរាង Dynamics
 	Scattering	Scattering
-	Dual Brush	Dual Brush
-	Color Dynamics	Color Dynamics
+	Dual Brush	Dual ជក់
+	Color Dynamics	ពណ៌ Dynamics
 	Transfer	Transfer
-	Brush Pose	Brush Pose
-	Wet Edges	Wet Edges
-	Build-up	Build-up
-	Protect Texture	Protect Texture
-	Flip X	Flip X
-	Flip Y	Flip Y
-	Flip	Flip
+	Brush Pose	ជក់ Pose
+	Wet Edges	Wet គែម
+	Build-up	Build-ឡើងលើ
+	Protect Texture	Protect វាយនភាព
+	Flip X	ត្រឡប់ X
+	Flip Y	ត្រឡប់ Y
+	Flip	ត្រឡប់
 	Angle:	មុំ:
 	Roundness:	ភាពមូល:
 	Spacing	គម្លាត
 	Off: the speed of the pointer sets the spacing	Off: the speed of the pointer sets the spacing
-	Drag the arrow to set the angle, the dots to set the roundness	Drag the arrow to set the angle, the dots to set the roundness
+	Drag the arrow to set the angle, the dots to set the roundness	អូស the arrow ទៅ កំណត់ the មុំ, the dots ទៅ កំណត់ the ភាពមូល
 	Restore original size	ស្តារ original size
 	Diameter:	Diameter:
 	Hardness:	ភាពរឹង:
-	Size Jitter	Size Jitter
-	Angle Jitter	Angle Jitter
-	Roundness Jitter	Roundness Jitter
-	Count Jitter	Count Jitter
-	Depth Jitter	Depth Jitter
-	Opacity Jitter	Opacity Jitter
-	Flow Jitter	Flow Jitter
-	Wetness Jitter	Wetness Jitter
-	Mix Jitter	Mix Jitter
-	Hue Jitter	Hue Jitter
-	Saturation Jitter	Saturation Jitter
-	Brightness Jitter	Brightness Jitter
-	Foreground/Background Jitter	Foreground/Background Jitter
-	Flip X Jitter	Flip X Jitter
-	Flip Y Jitter	Flip Y Jitter
-	Minimum Diameter	Minimum Diameter
-	Minimum Roundness	Minimum Roundness
-	Minimum Depth	Minimum Depth
-	Tilt Scale	Tilt Scale
-	Brush Projection	Brush Projection
+	Size Jitter	ទំហំ ញ័រចៃដន្យ
+	Angle Jitter	មុំ ញ័រចៃដន្យ
+	Roundness Jitter	ភាពមូល ញ័រចៃដន្យ
+	Count Jitter	ចំនួន ញ័រចៃដន្យ
+	Depth Jitter	ជម្រៅ ញ័រចៃដន្យ
+	Opacity Jitter	ភាពស្រអាប់ ញ័រចៃដន្យ
+	Flow Jitter	លំហូរ ញ័រចៃដន្យ
+	Wetness Jitter	Wetness ញ័រចៃដន្យ
+	Mix Jitter	Mix ញ័រចៃដន្យ
+	Hue Jitter	ពណ៌ ញ័រចៃដន្យ
+	Saturation Jitter	កម្រិតឆ្អែត ញ័រចៃដន្យ
+	Brightness Jitter	ពន្លឺ ញ័រចៃដន្យ
+	Foreground/Background Jitter	ពណ៌ខាងមុខ/ផ្ទៃខាងក្រោយ ញ័រចៃដន្យ
+	Flip X Jitter	ត្រឡប់ X ញ័រចៃដន្យ
+	Flip Y Jitter	ត្រឡប់ Y ញ័រចៃដន្យ
+	Minimum Diameter	អប្បបរមា Diameter
+	Minimum Roundness	អប្បបរមា ភាពមូល
+	Minimum Depth	អប្បបរមា ជម្រៅ
+	Tilt Scale	ទ្រេត មាត្រដ្ឋាន
+	Brush Projection	ជក់ Projection
 	Apply the pen's tilt and rotation to the tip shape	អនុវត្ត the pen's tilt and rotation to the tip shape
-	Control:	Control:
-	Off	Off
-	Fade	Fade
-	Fade steps	Fade steps
-	Pen Pressure	Pen Pressure
-	Pen Tilt	Pen Tilt
-	Stylus Wheel	Stylus Wheel
-	Rotation	Rotation
-	Initial Direction	Initial Direction
-	Direction	Direction
-	Scatter	Scatter
+	Control:	ការគ្រប់គ្រង:
+	Off	បិទ
+	Fade	បន្ថយ
+	Fade steps	បន្ថយ ជំហាន
+	Pen Pressure	ប៊ិច សម្ពាធ
+	Pen Tilt	ប៊ិច ទ្រេត
+	Stylus Wheel	ប៊ិចគូស កង់
+	Rotation	ការបង្វិល
+	Initial Direction	Initial ទិសដៅ
+	Direction	ទិសដៅ
+	Scatter	រាយប៉ាយ
 	Both Axes	Both Axes
 	Pattern Size	លំនាំក្បាច់ ទំហំ
-	Texture Each Tip	Texture Each Tip
-	Depth	Depth
+	Texture Each Tip	វាយនភាព Each ចុងជក់
+	Depth	ជម្រៅ
 	Paper	Paper
 	Dots	ចំណុចអុចៗ
 	Apply Per Tip	អនុវត្ត Per Tip
 	Purity	Purity
-	Tilt X	Tilt X
-	Tilt Y	Tilt Y
-	Override Tilt	Override Tilt
-	Override Rotation	Override Rotation
-	Override Pressure	Override Pressure
-	Pressure	Pressure
+	Tilt X	ទ្រេត X
+	Tilt Y	ទ្រេត Y
+	Override Tilt	Override ទ្រេត
+	Override Rotation	Override ការបង្វិល
+	Override Pressure	Override សម្ពាធ
+	Pressure	សម្ពាធ
 	Pulled String Mode	Mode Pulled String
 	Stroke Catch-up	តាមទាន់បន្ទាត់គូស
 	Catch-up on Stroke End	តាមទាន់នៅពេលបញ្ចប់ការគូស
 	Adjust for Zoom	Adjust for Zoom
 	Airbrush: keeps depositing paint while the pointer rests.	Airbrush: keeps depositing paint while the pointer rests
 	Rate	Rate
-	Enable {name}	Enable {name}
+	Enable {name}	បើក {name}
 	Create new brush from these settings	បង្កើត new brush from these settings
 	Reset the brush to the defaults	កំណត់ឡើងវិញ the brush to the defaults
 	Lock: keep these settings when picking another preset	ចាក់សោ៖ រក្សាការកំណត់ទាំងនេះនៅពេលរើស Preset ផ្សេង
 	Unlock: picking a preset replaces these settings	ដោះសោ៖ ការរើស Preset នឹងជំនួសការកំណត់ទាំងនេះ
-	Search Brushes	Search Brushes
-	No brush presets	No brush presets
-	Rename Brush…	Rename Brush…
+	Search Brushes	ស្វែងរក ជក់
+	No brush presets	No ជក់ ការកំណត់ស្រាប់
+	Rename Brush…	ប្តូរឈ្មោះ ជក់…
 	Delete Brush	លុប ជក់
-	Rename Group…	Rename Group…
+	Rename Group…	ប្តូរឈ្មោះ ក្រុម…
 	Delete Group	លុបក្រុម
-	Brush name	Brush name
-	Group name	Group name
+	Brush name	ជក់ ឈ្មោះ
+	Group name	ក្រុម ឈ្មោះ
 	Multiply	គុណពណ៌ (Multiply)
 	Subtract	ដកពណ៌
 	Darken	ងងឹត
@@ -1177,39 +1177,39 @@
 	Color Burn	ដុតពណ៌
 	Linear Burn	ដុតពណ៌លីនេអ៊ែរ
 	Hard Mix	ល្បាយពណ៌ខ្លាំង
-	Linear Height	Linear Height
+	Linear Height	ត្រង់ កម្ពស់
 # Phase 3.11 — Gradients + Patterns + Swatches asset panels
 	Gradient	ពណ៌ជម្រាល
 	Gradient Options	ជម្រើស ពណ៌ជម្រាល
-	Linear	Linear
-	Radial	Radial
+	Linear	ត្រង់
+	Radial	រង្វង់
 	Angle	មុំ
 	Reflected	Reflected
 	Diamond	Diamond
-	Align with layer	Align with layer
+	Align with layer	តម្រឹម with ស្រទាប់
 	Reset Alignment	កំណត់ឡើងវិញ Alignment
-	Centre the gradient (offset 0, 0)	Centre the gradient (offset 0, 0)
-	The current gradient (pick one in Window › Gradients)	The current gradient (pick one in Window › Gradients)
-	Click to edit the gradient	Click to edit the gradient
+	Centre the gradient (offset 0, 0)	Centre the ជម្រាលពណ៌ (គម្លាត 0, 0)
+	The current gradient (pick one in Window › Gradients)	The បច្ចុប្បន្ន ជម្រាលពណ៌ (pick one ក្នុង បង្អួច › Gradients)
+	Click to edit the gradient	ចុច ទៅ កែសម្រួល the ជម្រាលពណ៌
 	Create new gradient	បង្កើត ថ្មី ពណ៌ជម្រាល
 	Create new pattern from the selection	បង្កើត new pattern from the selection
 	Create new group	បង្កើត ថ្មី ក្រុម
-	Move to	Move to
-	Name:	Name:
+	Move to	ផ្លាស់ទី ទៅ
+	Name:	ឈ្មោះ:
 	Rename…	ប្តូរឈ្មោះ…
-	Thumbnail size (smallest: list)	Thumbnail size (smallest: list)
-	Color & Swatches	Color & Swatches
-	Click sets foreground · right-click sets background	Click sets foreground · right-click sets background
+	Thumbnail size (smallest: list)	Thumbnail ទំហំ (smallest: បញ្ជី)
+	Color & Swatches	ពណ៌ & បន្ទះពណ៌
+	Click sets foreground · right-click sets background	ចុច sets ពណ៌ខាងមុខ · ស្តាំ-ចុច sets ផ្ទៃខាងក្រោយ
 # Phase 3.12 — Channels + Paths + Navigator + Info + Histogram
 	Show the layer mask as an overlay	បង្ហាញ the layer mask as an overlay
 	Toggle visibility	បិទ/បើក visibility
-	Load channel as selection	Load channel as selection
+	Load channel as selection	ផ្ទុក ឆានែល as ការជ្រើសរើស
 	Save selection as channel	រក្សាទុក selection as channel
 	Delete current channel	លុប បច្ចុប្បន្ន ឆានែល
 	Create new channel	បង្កើត ថ្មី ឆានែល
 	Overlay Color	ពណ៌ Overlay
-	Overlay Opacity	Overlay Opacity
-	Cyan	Cyan
+	Overlay Opacity	ជាន់លើ ភាពស្រអាប់
+	Cyan	ខៀវស្រាល
 	Black	ខ្មៅ
 	RGB	RGB
 	Quick Mask	របាំង Quick
@@ -1221,14 +1221,14 @@
 	Exit Quick Mask	របាំង Exit Quick
 	New Channel…	ឆានែល ថ្មី…
 	New Spot Channel…	ឆានែល Spot ថ្មី…
-	Split Channels	Split Channels
+	Split Channels	បំបែក ឆានែល
 	Merge Channels…	បញ្ចូល ឆានែល…
 	Color Indicates Masked Areas	Color Indicates Masked Areas
-	Color Indicates Selected Areas	Color Indicates Selected Areas
+	Color Indicates Selected Areas	ពណ៌ Indicates បានជ្រើសរើស Areas
 	✓ Color Indicates Masked Areas	✓ Color Indicates Masked Areas
-	✓ Color Indicates Selected Areas	✓ Color Indicates Selected Areas
-	Work Path	Work Path
-	Make Selection	Make Selection
+	✓ Color Indicates Selected Areas	✓ ពណ៌ Indicates បានជ្រើសរើស Areas
+	Work Path	Work ខ្សែបន្ទាត់
+	Make Selection	Make ការជ្រើសរើស
 	Fill Path	បំពេញ ខ្សែវណ្ឌ
 	Stroke Path	គូសពណ៌តាមខ្សែវណ្ឌ (Stroke Path)
 	Save Path	រក្សាទុក ខ្សែវណ្ឌ
@@ -1236,22 +1236,22 @@
 	Delete Path	លុប ខ្សែវណ្ឌ
 	Delete Vector Mask	លុប របាំងវ៉ិចទ័រ
 	Draw with the Pen tool (P) or make a work path from a selection.	Draw with the Pen tool (P) or make a work path from a selection
-	Fill path with foreground color	Fill path with foreground color
+	Fill path with foreground color	បំពេញ ខ្សែបន្ទាត់ with ពណ៌ខាងមុខ ពណ៌
 	Stroke path with brush	គូសពណ៌តាមខ្សែវណ្ឌដោយប្រើជក់
-	Load path as a selection	Load path as a selection
-	Make work path from selection	Make work path from selection
-	Add vector mask	Add vector mask
+	Load path as a selection	ផ្ទុក ខ្សែបន្ទាត់ as a ការជ្រើសរើស
+	Make work path from selection	Make work ខ្សែបន្ទាត់ ពី ការជ្រើសរើស
+	Add vector mask	បន្ថែម វ៉ិចទ័រ របាំង
 	Create new path	បង្កើត ថ្មី ខ្សែវណ្ឌ
 	Delete path	លុប ខ្សែវណ្ឌ
 	Delete vector mask	លុប vector mask
 	No path to make a selection from: draw one with the Pen tool or select one in the Paths panel.	No path to make a selection from: draw one with the Pen tool or select one in the Paths panel
-	Fit	Fit
+	Fit	សមល្មម
 	Doc: {w} × {h} px	Doc: {w} × {h} px
 	Mean:	Mean:
 	Std Dev:	Std Dev:
 	Median:	Median:
 	Pixels:	ភីកសែល:
-	Cache Level:	Cache Level:
+	Cache Level:	Cache កម្រិត:
 # Mixer Brush (required for every registered non-English language)
 	Mixer Brush	ជក់លាយពណ៌ (Mixer Brush)
 	Mixer Brush Tool	ឧបករណ៍ Mixer Brush (Mixer Brush Tool)
@@ -1261,79 +1261,79 @@
 	Flow	លំហូរ
 	Sample All Layers	ស្រង់គំរូគ្រប់ស្រទាប់
 # Camera Raw labels (required for every registered non-English language)
-	Amount	Amount
+	Amount	កម្រិត
 	Aqua	Aqua
-	Balance	Balance
-	Before (Y)	Before (Y)
+	Balance	តុល្យភាព
+	Before (Y)	មុន (Y)
 	Save Settings…	ការកំណត់ រក្សាទុក…
 	Load Settings…	ការកំណត់ Load…
 	Save these settings as a Camera Raw .xmp file	រក្សាទុក these settings as a Camera Raw .xmp file
-	Load settings from a Camera Raw .xmp file	Load settings from a Camera Raw .xmp file
-	Loaded Camera Raw settings from {file}	Loaded Camera Raw settings from {file}
+	Load settings from a Camera Raw .xmp file	ផ្ទុក ការកំណត់ ពី a Camera RAW .xmp ឯកសារ
+	Loaded Camera Raw settings from {file}	Loaded Camera RAW ការកំណត់ ពី {file}
 	Loaded Camera Raw settings from {file} ({n} not supported)	Loaded Camera Raw settings from {file} ({n} not supported)
-	Blacks	Blacks
+	Blacks	ពណ៌ខ្មៅ (Blacks)
 	Blending	Blending
 	Blue	ខៀវ
-	Camera Raw Filter ({layer})	Camera Raw Filter ({layer})
+	Camera Raw Filter ({layer})	Camera RAW តម្រង ({layer})
 	Camera Raw isn't open	Camera Raw isn't open
 	Cancel	បោះបង់
-	Clarity	Clarity
+	Clarity	ភាពច្បាស់លម្អិត (Clarity)
 	Color	ពណ៌
-	Color Detail	Color Detail
-	Color Grading	Color Grading
-	Color Mixer	Color Mixer
-	Color Priority	Color Priority
-	Contrast	Contrast
+	Color Detail	ពណ៌ ព័ត៌មានលម្អិត
+	Color Grading	ពណ៌ Grading
+	Color Mixer	ពណ៌ Mixer
+	Color Priority	ពណ៌ Priority
+	Contrast	កម្រិតពណ៌
 	Curve	ខ្សែកោង
 	Darks	Darks
-	Dehaze	Dehaze
-	Detail	Detail
+	Dehaze	បំបាត់អ័ព្ទ (Dehaze)
+	Detail	ព័ត៌មានលម្អិត
 	Effects	Effect ស្រទាប់ (Effects)
-	Exposure	Exposure
+	Exposure	ពន្លឺចាំង
 	Feather	ភាពព្រាលគែម (Feather)
-	Full-resolution preview unavailable	Full-resolution preview unavailable
-	Global	Global
-	Grain	Grain
+	Full-resolution preview unavailable	ពេញ-គុណភាពបង្ហាញ មើលជាមុន unavailable
+	Global	សកល
+	Grain	គ្រាប់ហ្វីល
 	Green	បៃតង
-	Highlight Clipping Warning (O)	Highlight Clipping Warning (O)
-	Highlight Priority	Highlight Priority
-	Highlights	Highlights
+	Highlight Clipping Warning (O)	ព្រមានផ្នែកភ្លឺបាត់លម្អិត (O)
+	Highlight Priority	ពន្លឺខ្លាំង Priority
+	Highlights	ពន្លឺខ្លាំង
 	Hue	លាំពណ៌
 	Light	ភ្លឺ
 	Lights	Lights
 	Luminance	Luminance
-	Luminance Detail	Luminance Detail
-	Magenta	Magenta
-	Masking	Masking
-	Midpoint	Midpoint
-	Midtones	Midtones
-	Noise Reduction	Noise Reduction
+	Luminance Detail	Luminance ព័ត៌មានលម្អិត
+	Magenta	ស្វាយក្រហម
+	Masking	របាំងការពារ (Masking)
+	Midpoint	ចំណុចកណ្តាល
+	Midtones	ពណ៌កណ្តាល
+	Noise Reduction	កាត់បន្ថយគ្រាប់រំខាន (Noise Reduction)
 	OK	យល់ព្រម
-	Orange	Orange
-	Paint Overlay	Paint Overlay
-	Purple	Purple
-	Radius	Radius
+	Orange	ទឹកក្រូច
+	Paint Overlay	គូសពណ៌ ជាន់លើ
+	Purple	ស្វាយ
+	Radius	កាំ
 	Red	ក្រហម
-	Roughness	Roughness
+	Roughness	ភាពគ្រើម
 	Roundness	កម្រិតមូល
 	Saturation	ភាពឆ្អែតពណ៌
-	Shadow Clipping Warning (U)	Shadow Clipping Warning (U)
+	Shadow Clipping Warning (U)	ព្រមានផ្នែកងងឹតបាត់លម្អិត (U)
 	Shadows	ស្រមោល
-	Sharpening	Sharpening
+	Sharpening	បង្កើនភាពច្បាស់ (Sharpening)
 	Show Lab Color Readouts	បង្ហាញ Lab Color Readouts
 	Show Red at 3 o'clock	បង្ហាញ Red at 3 o'clock
 	Show Selected Region	បង្ហាញ Selected Region
 	Show Skin Tone Indicator	បង្ហាញ Skin Tone Indicator
 	Show Vectorscope	បង្ហាញ Vectorscope
 	Size	ទំហំ
-	Temperature	Temperature
-	Texture	Texture
-	Tint	Tint
-	Tone Histogram	Tone Histogram
-	Vibrance	Vibrance
-	Vignetting	Vignetting
-	White Balance: As Shot	White Balance: As Shot
-	Whites	Whites
+	Temperature	សីតុណ្ហភាពពណ៌ (Temperature)
+	Texture	វាយនភាព
+	Tint	ពណ៌បន្ថែម (Tint)
+	Tone Histogram	ក្រាហ្វពន្លឺ (Tone Histogram)
+	Vibrance	ភាពរស់រវើក
+	Vignetting	ស្រមោលជ្រុង (Vignetting)
+	White Balance: As Shot	តុល្យភាពពណ៌ស៖ តាមការថត
+	Whites	ពណ៌ស (Whites)
 	Yellow	លឿង
 cameraRaw	Light	ពន្លឺ
 cameraRaw	Lights	ពន្លឺមធ្យម
@@ -1352,92 +1352,92 @@ cameraRaw	Shadows	ស្រមោល (Shadows)
 	250%	250%
 	300%	300%
 	75%	75%
-	Add disk	Add disk
-	Additional plugins folder	Additional plugins folder
-	Advanced	Advanced
-	Always	Always
+	Add disk	បន្ថែមថាស
+	Additional plugins folder	ថតឯកសារ Plug-in បន្ថែម
+	Advanced	កម្រិតខ្ពស់
+	Always	ជានិច្ច
 	Applies at next launch.	នឹងអនុវត្តពេលបើកកម្មវិធីលើកក្រោយ។
-	Ask	Ask
-	Ask before saving layered tiff	Ask before saving layered tiff
-	Auto show home screen	Auto show home screen
+	Ask	សួរមុន
+	Ask before saving layered tiff	សួរមុនពេលរក្សាទុក TIFF មានស្រទាប់
+	Auto show home screen	ស្វ័យប្រវត្តិ បង្ហាញ home អេក្រង់
 	Automatic (recommended)	ស្វ័យប្រវត្តិ (ណែនាំ)
 	Automatic uses GPU acceleration when available and falls back to CPU rendering on errors.	ស្វ័យប្រវត្តិនឹងប្រើ GPU ដើម្បីបង្កើនល្បឿននៅពេលមាន ហើយប្តូរទៅ CPU វិញប្រសិនបើមានបញ្ហា។
-	Autosave	Autosave
-	Autosave minutes	Autosave minutes
-	Bicubic	Bicubic
-	Bicubic automatic	Bicubic automatic
-	Bicubic sharper	Bicubic sharper
-	Bicubic smoother	Bicubic smoother
+	Autosave	រក្សាទុកស្វ័យប្រវត្តិ
+	Autosave minutes	នាទីរក្សាទុកស្វ័យប្រវត្តិ
+	Bicubic	Bicubic (រលោងល្អ)
+	Bicubic automatic	Bicubic ស្វ័យប្រវត្តិ
+	Bicubic sharper	Bicubic ច្បាស់
+	Bicubic smoother	Bicubic រលោង
 	Bilinear	Bilinear
-	Both	Both
-	Brush picker	Brush picker
-	Cache tile size	Cache tile size
+	Both	ទាំងពីរ
+	Brush picker	ជក់ ឧបករណ៍ជ្រើសពណ៌
+	Cache tile size	Cache ក្រឡា ទំហំ
 	Camera Raw Defaults	លំនាំដើម Camera Raw
 	Canvas border	ស៊ុមជុំវិញផ្ទៃក្រណាត់
 	Canvas color	ពណ៌ផ្ទៃក្រណាត់
 	Canvas custom color	ពណ៌ផ្ទៃក្រណាត់ផ្ទាល់ខ្លួន
 	Centimeters	សង់ទីម៉ែត្រ
-	Classic	Classic
-	Concise	Concise
+	Classic	បុរាណ (Classic)
+	Concise	សង្ខេប
 	Convert to srgb	បំប្លែងទៅជា srgb
-	Copyright	Copyright
-	CPU (no GPU acceleration)	CPU (no GPU acceleration)
+	Copyright	កម្មសិទ្ធិបញ្ញា
+	CPU (no GPU acceleration)	CPU (មិនប្រើ GPU)
 	CPU / Compatibility	CPU / ភាពត្រូវគ្នា
 	Cursors	ទស្សន៍ទ្រនិច
-	Custom dark	Custom dark
-	Custom light	Custom light
+	Custom dark	ផ្ទាល់ខ្លួន ងងឹត
+	Custom light	ផ្ទាល់ខ្លួន ពន្លឺ
 	Dark	ងងឹត
-	Dark gray	Dark gray
-	Dashed lines	Dashed lines
-	Detailed	Detailed
+	Dark gray	ងងឹត ប្រផេះ
+	Dashed lines	បន្ទាត់ដាច់ៗ
+	Detailed	លម្អិត
 	DirectX 12	DirectX 12
 	Drop shadow	ស្រមោលធ្លាក់
-	Enabled	Enabled
+	Enabled	បានបើក
 	Enhanced Controls	ការបញ្ជាកម្រិតខ្ពស់
-	Erase	Erase
+	Erase	លុប
 	File Handling	ការគ្រប់គ្រងឯកសារ
 	File path	ឯកសារ ខ្សែវណ្ឌ
-	Full size tip	Full size tip
-	Gamut warning color	Gamut warning color
-	Gamut warning opacity	Gamut warning opacity
+	Full size tip	ពេញ ទំហំ ចុងជក់
+	Gamut warning color	Gamut ការព្រមាន ពណ៌
+	Gamut warning opacity	Gamut ការព្រមាន ភាពស្រអាប់
 	General	ទូទៅ
 	Gif	Gif
 	GPU	GPU
 	GPU Backend	ផ្នែកខាងក្រោយ GPU
-	Graphics	Graphics
+	Graphics	ក្រាហ្វិក
 	Grid color	ក្រឡាចត្រង្គ ពណ៌
 	Grid colors	ក្រឡាចត្រង្គ ពណ៌
 	Grid size	ក្រឡាចត្រង្គ ទំហំ
 	Grid style	ក្រឡាចត្រង្គ រចនាប័ទ្ម
-	Grid unit	Grid unit
-	Gridline every	Gridline every
+	Grid unit	ក្រឡាចត្រង្គ ឯកតា
+	Gridline every	បន្ទាត់ក្រឡាចត្រង្គរៀងរាល់
 	Guide color	បន្ទាត់ណែនាំ ពណ៌
 	Guide style	បន្ទាត់ណែនាំ រចនាប័ទ្ម
 	Guides, Grid & Slices	បន្ទាត់ណែនាំ ក្រឡាចត្រង្គ និងបន្ទះកាត់
 	History Log	កំណត់ហេតុប្រវត្តិ
-	History states	History states
-	Image interpolation	Image interpolation
+	History states	ចំនួនជំហានប្រវត្តិ (History)
+	Image interpolation	វិធីគណនាប្តូរទំហំរូបភាព
 	Inches	អុីញ
 	Integrations	ការតភ្ជាប់ប្រព័ន្ធ
 	Interface	ផ្ទៃផ្ទាំងបញ្ជា (Interface)
-	Jpeg quality	Jpeg quality
+	Jpeg quality	គុណភាព JPEG
 	Jpg	Jpg
 	Language	ភាសា
-	Light gray	Light gray
-	Line	Line
+	Light gray	ពន្លឺ ប្រផេះ
+	Line	បន្ទាត់
 	Lines	បន្ទាត់
 	Lossless	គ្មានការបាត់បង់គុណភាព (Lossless)
-	Medium gray	Medium gray
-	Memory usage mb	Memory usage mb
-	Metadata	Metadata
+	Medium gray	មធ្យម ប្រផេះ
+	Memory usage mb	ការប្រើប្រាស់អង្គចងចាំ (MB)
+	Metadata	ទិន្នន័យមេតា (Metadata)
 	Metal	Metal
 	Millimeters	មីលីម៉ែត្រ
-	Nearest neighbor	Nearest neighbor
-	Never	Never
-	Normal tip	Normal tip
+	Nearest neighbor	Nearest Neighbor (រក្សាគែមភីកសែល)
+	Never	មិនដែល
+	Normal tip	ធម្មតា ចុងជក់
 	OpenGL	OpenGL
 	Other	ផ្សេងៗ
-	Overscroll	Overscroll
+	Overscroll	អូសហួសគែមផ្ទាំង
 	Percent	ភាគរយ
 	Performance	ប្រសិទ្ធភាពដំណើរការ
 	Picas	Picas
@@ -1446,187 +1446,187 @@ cameraRaw	Shadows	ស្រមោល (Shadows)
 	Png	Png
 	Point size	ចំណុច ទំហំ
 	Points	ពិន្ទុ (Points)
-	PostScript (72 points/inch)	PostScript (72 points/inch)
-	Precise	Precise
-	Preserve details	Preserve details
+	PostScript (72 points/inch)	PostScript (72 ពិន្ទុ/អ៊ីញ)
+	Precise	ច្បាស់លាស់
+	Preserve details	រក្សាព័ត៌មានលម្អិត
 	Pro	Pro
-	Pro medium	Pro medium
+	Pro medium	Pro មធ្យម
 	Quality	គុណភាព
-	Quick export format	Quick export format
-	Quick export location	Quick export location
+	Quick export format	រហ័ស នាំចេញ ទម្រង់
+	Quick export location	រហ័ស នាំចេញ location
 	Recent file count	ចំនួនឯកសារថ្មីៗ
 	Recent files	ឯកសារថ្មីៗ
-	Recover on launch	Recover on launch
-	Remember workspace changes	Remember workspace changes
+	Recover on launch	ស្តារឯកសារឡើងវិញពេលបើកកម្មវិធី
+	Remember workspace changes	ចងចាំការកែប្រែកន្លែងធ្វើការ
 	Rendering Mode	របៀបបង្ហាញរូបភាព (Rendering Mode)
 	Reset Section	កំណត់ផ្នែកនេះឡើងវិញ
-	Right click with painting tools	Right click with painting tools
-	Same folder	Same folder
+	Right click with painting tools	ចុចស្តាំជាមួយឧបករណ៍គូស
+	Same folder	ថតឯកសារដូចគ្នា
 	Scratch Disks	ថាសបណ្ដោះអាសន្ន
-	Scratch disks	Scratch disks
-	Sessions only	Sessions only
+	Scratch disks	ថាស Scratch Disk
+	Sessions only	តែក្នុងវគ្គនេះប៉ុណ្ណោះ
 	Show bounding box when dragging layer	បង្ហាញ bounding box when dragging layer
 	Show crosshair in brush tip	បង្ហាញ crosshair in brush tip
 	Show menu colors	បង្ហាញពណ៌ម៉ឺនុយ
 	Show only crosshair while painting	បង្ហាញ only crosshair while painting
 	Show slice numbers	បង្ហាញ slice numbers
 	Show tooltips	បង្ហាញព័ត៌មានជំនួយ
-	Slice color	Slice color
-	Smart guide color	Smart guide color
-	Snap vector tools and transforms to pixel grid	Snap vector tools and transforms to pixel grid
-	Standard	Standard
+	Slice color	បន្ទះកាត់ ពណ៌
+	Smart guide color	ឆ្លាតវៃ បន្ទាត់ណែនាំ ពណ៌
+	Snap vector tools and transforms to pixel grid	ភ្ជាប់ស្វ័យប្រវត្តិ វ៉ិចទ័រ ឧបករណ៍ and transforms to ភីកសែល ក្រឡាចត្រង្គ
+	Standard	ស្តង់ដារ
 	Studio	Studio
-	Studio light	Studio light
-	Subdivisions	Subdivisions
-	System title bar	System title bar
+	Studio light	ស្ទូឌីយោភ្លឺ
+	Subdivisions	ការបែងចែកតូចៗ
+	System title bar	ប្រព័ន្ធ ចំណងជើង bar
 	Text file	អត្ថបទ ឯកសារ
 	These settings aren't available in PhotoCraft yet.	ការកំណត់ទាំងនេះមិនទាន់មាននៅក្នុង AngkorPix នៅឡើយទេ។
 	Tiny	តូចខ្លាំង
-	Traditional (72.27 points/inch)	Traditional (72.27 points/inch)
+	Traditional (72.27 points/inch)	ប្រពៃណី (72.27 ពិន្ទុ/អ៊ីញ)
 	Transparency & Gamut	ភាពថ្លា និងកម្រិតពណ៌
 	UI font size	ទំហំអក្សរ UI
 	UI scale	មាត្រដ្ឋាន UI
 	Units & Rulers	ឯកតារង្វាស់ និងបន្ទាត់
-	Use additional plugins folder	Use additional plugins folder
-	Use legacy free transform	Use legacy free transform
-	Use shift key for tool switch	Use shift key for tool switch
-	Use tablet pressure	Use tablet pressure
+	Use additional plugins folder	ប្រើថតឯកសារ Plug-in បន្ថែម
+	Use legacy free transform	ប្រើ legacy សេរី បំលែងទំហំ
+	Use shift key for tool switch	ប្រើ រំកិល គ្រាប់ចុច for ឧបករណ៍ ប្តូរ
+	Use tablet pressure	ប្រើ tablet សម្ពាធ
 	Vulkan	Vulkan
 	Webp	Webp
-	Zoom with scroll wheel	Zoom with scroll wheel
+	Zoom with scroll wheel	ពង្រីក-បង្រួមដោយកង់ Mouse
 # Phase 4.2 — general dialogs, status/progress, warnings/errors
 	Yes	បាទ/ចាស
 	No	ទេ
-	Don't Save	Don't Save
+	Don't Save	មិនរក្សាទុក
 	Create	បង្កើត
-	Dismiss	Dismiss
+	Dismiss	បិទចោល
 	Done	រួចរាល់
-	Error	Error
-	Format	Format
-	Details	Details
-	About	About
-	Contributors	Contributors
-	Models	Models
+	Error	កំហុស
+	Format	ទម្រង់
+	Details	ព័ត៌មានលម្អិត
+	About	អំពីកម្មវិធី
+	Contributors	អ្នករួមចំណែក
+	Models	ម៉ូដែល AI
 	PhotoCraft — an open-source, native image editor written in Rust.	PhotoCraft — an open-source, native image editor written in Rust
-	Version {version}	Version {version}
-	Unsaved changes	Unsaved changes
-	Answer the unsaved-changes prompt first	Answer the unsaved-changes prompt first
-	Do you want to save the changes you made to “{name}” before closing?	Do you want to save the changes you made to “{name}” before closing?
-	Do you want to save the changes you made to “{name}” before quitting?	Do you want to save the changes you made to “{name}” before quitting?
+	Version {version}	ជំនាន់ {version}
+	Unsaved changes	ការកែប្រែមិនទាន់បានរក្សាទុក
+	Answer the unsaved-changes prompt first	សូមឆ្លើយសំណួររក្សាទុកជាមុនសិន
+	Do you want to save the changes you made to “{name}” before closing?	តើអ្នកចង់រក្សាទុកការកែប្រែលើ “{name}” មុនពេលបិទឬទេ?
+	Do you want to save the changes you made to “{name}” before quitting?	តើអ្នកចង់រក្សាទុកការកែប្រែលើ “{name}” មុនពេលចាកចេញឬទេ?
 	Revert “{name}” to the last saved version? Your changes will be lost.	Revert “{name}” to the last saved version? Your changes will be lost
-	Opening…	Opening…
-	Opening {name}	Opening {name}
-	Opening {name}…	Opening {name}…
-	Working…	Working…
-	Reading…	Reading…
-	Cancel (Esc)	Cancel (Esc)
-	Manage submitted jobs in the system print queue	Manage submitted jobs in the system print queue
-	Esc to cancel	Esc to cancel
-	Cancel opening	Cancel opening
-	Cancelled opening {name}	Cancelled opening {name}
+	Opening…	កំពុងបើក…
+	Opening {name}	កំពុងបើក {name}
+	Opening {name}…	កំពុងបើក {name}…
+	Working…	កំពុងធ្វើការ…
+	Reading…	កំពុងអាន…
+	Cancel (Esc)	បោះបង់ (Esc)
+	Manage submitted jobs in the system print queue	គ្រប់គ្រងការងារបោះពុម្ពក្នុងជួរបោះពុម្ពរបស់ប្រព័ន្ធ
+	Esc to cancel	ចុច Esc ដើម្បីបោះបង់
+	Cancel opening	បោះបង់ការបើក
+	Cancelled opening {name}	បានបោះបង់ការបើក {name}
 	The document “{name}” does not have an embedded {mode} profile.	The document “{name}” does not have an embedded {mode} profile
 	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	The document “{name}” has an embedded color profile that does not match the current {mode} working space
-	Working: {working}	Working: {working}
-	Cancelled {label}	Cancelled {label}
-	Cancel transform (Esc)	Cancel transform (Esc)
-	Cancel warp (Esc)	Cancel warp (Esc)
+	Working: {working}	កំពុងធ្វើការ: {working}
+	Cancelled {label}	បានបោះបង់ {label}
+	Cancel transform (Esc)	បោះបង់ការបំលែងទំហំ (Esc)
+	Cancel warp (Esc)	បោះបង់ការពត់កោង (Esc)
 	Save cancelled	រក្សាទុក cancelled
 	Spell check complete.	Spell check complete
 	Save failed: {error}	រក្សាទុក failed: {error}
-	Couldn't place {name}: {error}	Couldn't place {name}: {error}
-	Invalid {mode} profile	Invalid {mode} profile
-	Embedded Profile Mismatch	Embedded Profile Mismatch
-	Assign working space	Assign working space
-	Leave as is (don't color manage)	Leave as is (don't color manage)
-	Discard the embedded profile (don't color manage)	Discard the embedded profile (don't color manage)
-	Native file drag-and-drop is unavailable	Native file drag-and-drop is unavailable
+	Couldn't place {name}: {error}	មិនអាចដាក់ {name} ចូលបានទេ៖ {error}
+	Invalid {mode} profile	ប្រវត្តិរូបពណ៌ {mode} មិនត្រឹមត្រូវ
+	Embedded Profile Mismatch	ប្រវត្តិរូបពណ៌មិនត្រូវគ្នា
+	Assign working space	Assign កំពុងធ្វើការ ចន្លោះ
+	Leave as is (don't color manage)	ទុកដដែល (មិនគ្រប់គ្រងពណ៌)
+	Discard the embedded profile (don't color manage)	បោះបង់ប្រវត្តិរូបពណ៌ដែលភ្ជាប់មកជាមួយ
+	Native file drag-and-drop is unavailable	មិនអាចអូសទម្លាក់ឯកសារផ្ទាល់បានទេ
 	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoCraft under XWayland with `WAYLAND_DISPLAY= photocraft`.	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoCraft under XWayland with `WAYLAND_DISPLAY= photocraft`
-	Switched to CPU rendering	Switched to CPU rendering
+	Switched to CPU rendering	បានប្តូរទៅប្រើ CPU ដើម្បីបង្ហាញរូប
 	GPU acceleration could not continue. Your documents are unchanged.	GPU acceleration could not continue. Your documents are unchanged
 	PhotoCraft is using the CPU image compositor. The window may still use your graphics adapter.	PhotoCraft is using the CPU image compositor. The window may still use your graphics adapter
-	Retry GPU	Retry GPU
+	Retry GPU	សាកល្បង GPU ម្តងទៀត
 	Retry GPU requires a restart. Save your work first.	Retry GPU requires a restart. Save your work first
-	Keep Using CPU	Keep Using CPU
+	Keep Using CPU	បន្តប្រើ CPU
 # Phase 4.3 — Keyboard Shortcuts and Menus editor
-	Keyboard Shortcuts and Menus	Keyboard Shortcuts and Menus
-	Keyboard Shortcuts	Keyboard Shortcuts
-	Menus	Menus
-	Toolbar	Toolbar
-	Search	Search
-	command or shortcut	command or shortcut
-	Press keys…	Press keys…
-	modified	modified
+	Keyboard Shortcuts and Menus	ផ្លូវកាត់ក្តារចុច និងម៉ឺនុយ
+	Keyboard Shortcuts	ផ្លូវកាត់ក្តារចុច
+	Menus	ម៉ឺនុយ
+	Toolbar	របារឧបករណ៍
+	Search	ស្វែងរក
+	command or shortcut	ពាក្យបញ្ជា ឬផ្លូវកាត់
+	Press keys…	ចុចគ្រាប់ចុច…
+	modified	បានកែប្រែ
 	Shortcut removed.	Shortcut removed
-	Use Default	Use Default
+	Use Default	ប្រើ លំនាំដើម
 	Default restored.	Default restored
 	Delete Shortcut	លុប ផ្លូវកាត់
 	Reset All to Defaults	កំណត់ឡើងវិញ All to Defaults
 	All shortcuts reset to Photoshop defaults.	All shortcuts reset to Photoshop defaults
 	Show All Menu Items	បង្ហាញ All Menu Items
 	Restore Defaults	ស្តារ Defaults
-	Visible	Visible
+	Visible	មើលឃើញ
 	Cmd	Cmd
 	Ctrl	Ctrl
 	Alt	Alt
-	Shift	Shift
-	Temporary	Temporary
+	Shift	រំកិល
+	Temporary	បណ្តោះអាសន្ន
 	none	គ្មាន
 	red	ក្រហម
-	orange	orange
+	orange	ទឹកក្រូច
 	yellow	លឿង
 	green	បៃតង
 	blue	ខៀវ
-	violet	violet
+	violet	ស្វាយ
 	gray	ប្រផេះ
 # Phase 4.4 — Color Settings dialog
 	Color Settings	ការកំណត់ ពណ៌
-	Black Point Compensation	Black Point Compensation
-	Working Rgb	Working Rgb
-	Working Cmyk	Working Cmyk
-	Working Gray	Working Gray
-	Policy Rgb	Policy Rgb
-	Policy Cmyk	Policy Cmyk
-	Policy Gray	Policy Gray
-	Preserve	Preserve
+	Black Point Compensation	ខ្មៅ ចំណុច Compensation
+	Working Rgb	ប្រព័ន្ធពណ៌ RGB កំពុងប្រើ
+	Working Cmyk	ប្រព័ន្ធពណ៌ CMYK កំពុងប្រើ
+	Working Gray	កំពុងធ្វើការ ប្រផេះ
+	Policy Rgb	គោលការណ៍ពណ៌ RGB
+	Policy Cmyk	គោលការណ៍ពណ៌ CMYK
+	Policy Gray	គោលការណ៍ពណ៌ប្រផេះ
+	Preserve	រក្សាទុក
 	Convert	បំប្លែង
-	Ask On Mismatch	Ask On Mismatch
-	Ask On Paste	Ask On Paste
-	Ask On Missing	Ask On Missing
-	Intent	Intent
-	Perceptual	Perceptual
+	Ask On Mismatch	សួរពេលពណ៌មិនត្រូវគ្នា
+	Ask On Paste	សួរពេលបិទភ្ជាប់
+	Ask On Missing	សួរពេលខ្វះប្រវត្តិរូបពណ៌
+	Intent	គោលបំណងបំប្លែងពណ៌ (Intent)
+	Perceptual	តាមការមើលឃើញ (Perceptual)
 	Relative	Relative
 	Absolute	Absolute
 	Bpc	Bpc
-	Blend Text Gamma	Blend Text Gamma
-	Monitor Profile	Monitor Profile
+	Blend Text Gamma	លាយពណ៌ អក្សរ ហ្គាម៉ា
+	Monitor Profile	Monitor ប្រវត្តិរូបពណ៌
 	Srgb	Srgb
-	Display-p3	Display-p3
+	Display-p3	ការបង្ហាញ-p3
 	Adobe-rgb-compat	Adobe-rgb-compat
 	Prophoto-compat	Prophoto-compat
-	Linear-srgb	Linear-srgb
+	Linear-srgb	ត្រង់-srgb
 	Rec2020	Rec2020
 	Coated-cmyk	Coated-cmyk
 	Sgray	Sgray
-	Gray-gamma-2.2	Gray-gamma-2.2
-	Working Spaces	Working Spaces
+	Gray-gamma-2.2	ប្រផេះ-ហ្គាម៉ា-2.2
+	Working Spaces	កំពុងធ្វើការ Spaces
 	Color Management Policies	Color Management Policies
-	Relative Colorimetric	Relative Colorimetric
-	Absolute Colorimetric	Absolute Colorimetric
+	Relative Colorimetric	Colorimetric ប្រៀបធៀប
+	Absolute Colorimetric	Colorimetric ដាច់ខាត
 # Phase 4.5 — Preset Manager + Export/Import Presets
-	Preset Manager	Preset Manager
-	Export/Import Presets	Export/Import Presets
+	Preset Manager	ការកំណត់ស្រាប់ Manager
+	Export/Import Presets	នាំចេញ/នាំចូល ការកំណត់ស្រាប់
 	Preset Type	Preset អក្សរ
 	No presets of this type.	No presets of this type
 	Custom Shapes	ផ្ទាល់ខ្លួន រាង
 	Rename	ប្តូរឈ្មោះ
-	Load…	Load…
+	Load…	ផ្ទុក…
 	Import Photoshop brushes (.abr)	នាំចូល Photoshop brushes (.abr)
 	Action	Action
 	Export Presets	នាំចេញ Presets (ការកំណត់ទុកជាមុន)
 	Import Presets	នាំចូល Presets (ការកំណត់ទុកជាមុន)
 # Phase 4.6 — Camera Raw chrome + Light/Color basics (tone, WB, presence)
-	Fit in View	Fit in View
-	Camera Raw	Camera Raw
+	Fit in View	សមល្មម in ទិដ្ឋភាព
+	Camera Raw	Camera RAW
 cameraRaw	Color	ពណ៌
 cameraRaw	Effects	Effect ស្រទាប់ (Effects)
 cameraRaw	Whites	ពណ៌ស
@@ -1670,11 +1670,11 @@ cameraRaw	Size	ទំហំ
 	Home	ទំព័រដើម (Home)
 	Recent	ថ្មីៗ (Recent)
 	Photo	Photo
-	Print	Print
+	Print	បោះពុម្ព
 	Art & Illustration	Art & Illustration
 	Web	Web
 	Mobile	Mobile
-	Film & Video	Film & Video
+	Film & Video	Film & វីដេអូ
 	New Document	ឯកសារថ្មី (New Document)
 	Create a new document or open an existing file.	បង្កើតឯកសារថ្មី ឬបើកឯកសារដែលមានស្រាប់។
 	Drop an image or PSD anywhere to open it.	ទម្លាក់រូបភាព ឬឯកសារ PSD ទីនេះដើម្បីបើក។
@@ -1684,21 +1684,21 @@ cameraRaw	Size	ទំហំ
 	 from your computer to get started.	 ពីកុំព្យូទ័ររបស់អ្នកដើម្បីចាប់ផ្ដើម។
 	Back to document	ត្រឡប់ទៅឯកសារវិញ
 	Use File › Open to open an image.	Use File › Open to open an image
-	BLANK DOCUMENT PRESETS ({n})	BLANK DOCUMENT PRESETS ({n})
-	PRESET DETAILS	PRESET DETAILS
+	BLANK DOCUMENT PRESETS ({n})	BLANK ឯកសារ ការកំណត់ស្រាប់ ({n})
+	PRESET DETAILS	ការកំណត់ស្រាប់ ព័ត៌មានលម្អិត
 	Untitled-1	Untitled-1
 	Untitled	Untitled
 	Resolution	កម្រិតភាពច្បាស់
 	Resolution:	កម្រិតភាពច្បាស់:
 	Color Mode	ទម្រង់ ពណ៌
-	Background Contents	Background Contents
-	Custom background color	Custom background color
-	Pixels/Inch	Pixels/Inch
-	Pixels/Centimeter	Pixels/Centimeter
+	Background Contents	ផ្ទៃខាងក្រោយ Contents
+	Custom background color	ផ្ទាល់ខ្លួន ផ្ទៃខាងក្រោយ ពណ៌
+	Pixels/Inch	ភីកសែល/Inch
+	Pixels/Centimeter	ភីកសែល/Centimeter
 	White	ស
-	Transparent	Transparent
-	Portrait	Portrait
-	Default Photoshop Size	Default Photoshop Size
+	Transparent	ថ្លា
+	Portrait	បញ្ឈរ
+	Default Photoshop Size	លំនាំដើម Photoshop ទំហំ
 document	Orientation	ទិសដៅក្រដាស
 	Image Size	រូបភាព ទំហំ
 	Image Size:	រូបភាព ទំហំ
@@ -1706,10 +1706,10 @@ document	Orientation	ទិសដៅក្រដាស
 	Constrain proportions	Constrain proportions
 	Maintain aspect ratio	Maintain aspect ratio
 	Resample	Resample
-	Preserve Details	Preserve Details
+	Preserve Details	រក្សាទុក ព័ត៌មានលម្អិត
 	Bicubic (smooth gradients)	Bicubic (smooth gradients)
-	Lanczos (sharp)	Lanczos (sharp)
-	Nearest Neighbor (hard edges)	Nearest Neighbor (hard edges)
+	Lanczos (sharp)	Lanczos (ច្បាស់)
+	Nearest Neighbor (hard edges)	Nearest Neighbor (រឹង គែម)
 	Nearest Neighbor	Nearest Neighbor
 	Current Size	បច្ចុប្បន្ន ទំហំ
 	New Size	ទំហំ ថ្មី
@@ -1723,44 +1723,44 @@ document	Orientation	ទិសដៅក្រដាស
 	Floating point	ចំនួនទសភាគ (Floating point)
 # Phase 4.14 — Export / Save for Web / TIFF options
 	File Settings	ការកំណត់ ឯកសារ
-	Transparency	Transparency
+	Transparency	ភាពថ្លា
 	TIFF Options	ជម្រើស TIFF
 	Including layers will increase file size.	Including layers will increase file size
-	Discard Layers and Save a Copy	Discard Layers and Save a Copy
+	Discard Layers and Save a Copy	Discard ស្រទាប់ and រក្សាទុក a ចម្លង
 	Don't show again	កុំបង្ហាញម្ដងតៀត
 	Save…	រក្សាទុក…
 	Export As	នាំចេញ As
-	Original	Original
+	Original	ដើម
 	Optimized	Optimized
-	Preset	Preset
+	Preset	ការកំណត់ស្រាប់
 	Selective	Selective
 	Adaptive	Adaptive
 	Restrictive (Web)	Restrictive (Web)
 	Exact	Exact
 	Colors	ពណ៌
-	No Dither	No Dither
+	No Dither	គ្មាន Dither
 	Diffusion	Diffusion
 	Interlaced	Interlaced
-	Web Snap	Web Snap
+	Web Snap	Web ភ្ជាប់
 	Progressive	Progressive
-	Embed Color Profile	Embed Color Profile
+	Embed Color Profile	Embed ពណ៌ ប្រវត្តិរូបពណ៌
 	Convert to sRGB	បំប្លែងទៅជា sRGB
 	Copyright and Contact Info	Copyright and Contact Info
 	Save HTML and Images	រក្សាទុក HTML and Images
-	All Slices	All Slices
-	All User Slices	All User Slices
+	All Slices	ទាំងអស់ បន្ទះកាត់
+	All User Slices	ទាំងអស់ User បន្ទះកាត់
 	Matte	Matte
 # Phase 4.15 — Warp / Liquify / Perspective / Puppet
-	Warp:	Warp:
+	Warp:	ពត់កោង:
 	Bend:	Bend:
-	Split:	Split:
+	Split:	បំបែក:
 	Grid:	ក្រឡាចត្រង្គ (Grid):
 	3 x 3	3 x 3
 	4 x 4	4 x 4
 	5 x 5	5 x 5
-	Commit warp ({key})	Commit warp ({key})
-	Commit transform ({key})	Commit transform ({key})
-	Switch between free transform and warp modes	Switch between free transform and warp modes
+	Commit warp ({key})	បញ្ជាក់ ពត់កោង ({key})
+	Commit transform ({key})	បញ្ជាក់ បំលែងទំហំ ({key})
+	Switch between free transform and warp modes	ប្តូរ between សេរី បំលែងទំហំ and ពត់កោង modes
 	Interpolation:	Interpolation:
 	Arc	Arc
 	Arc Lower	Arc Lower
@@ -1788,48 +1788,48 @@ document	Orientation	ទិសដៅក្រដាស
 	Invert All	បញ្ច្រាស ទាំងអស់
 	View Options	ជម្រើស ទិដ្ឋភាព
 	Show Mesh	បង្ហាញ សំណាញ់ Mesh
-	Mesh Size	Mesh Size
+	Mesh Size	Mesh ទំហំ
 	Show Mask	របាំង បង្ហាញ
 	Show Backdrop	បង្ហាញ Backdrop
-	Forward Warp	Forward Warp
+	Forward Warp	Forward ពត់កោង
 	Twirl Clockwise	Twirl Clockwise
 	Twirl Counterclockwise	Twirl Counterclockwise
 	Pucker	Pucker
 	Bloat	Bloat
-	Push Left	Push Left
+	Push Left	Push ឆ្វេង
 	Freeze Mask	របាំង Freeze
 	Thaw Mask	របាំង Thaw
 	Freeze Lasso	Freeze Lasso
-	Reconstruct All	Reconstruct All
+	Reconstruct All	Reconstruct ទាំងអស់
 	Mask None	របាំង គ្មាន
 	Invert Mask	របាំង ត្រឡប់ពណ៌
 	Perspective Warp is not active	Perspective Warp is not active
-	Perspective Warp: draw planes along the image's perspective, then switch to Warp	Perspective Warp: draw planes along the image's perspective, then switch to Warp
+	Perspective Warp: draw planes along the image's perspective, then switch to Warp	ទស្សនវិស័យ ពត់កោង: គូស planes along the រូបភាព's ទស្សនវិស័យ, then ប្តូរ ទៅ ពត់កោង
 	Straighten	Straighten
 	Level	កម្រិត
 	Automatically straighten near-vertical line segments	Automatically straighten near-vertical line segments
-	Automatically level near-horizontal line segments	Automatically level near-horizontal line segments
+	Automatically level near-horizontal line segments	Automatically កម្រិត near-ផ្ដេក បន្ទាត់ segments
 	Automatically straighten and level	Automatically straighten and level
 	Remove Planes	ដក Planes
-	Commit Perspective Warp ({key})	Commit Perspective Warp ({key})
+	Commit Perspective Warp ({key})	Commit ទស្សនវិស័យ ពត់កោង ({key})
 	Puppet Warp is not active	Puppet Warp is not active
 	Rigid	Rigid
-	Density:	Density:
-	Fewer Points	Fewer Points
-	More Points	More Points
+	Density:	ដង់ស៊ីតេ៖
+	Fewer Points	Fewer ចំណុច
+	More Points	More ចំណុច
 	Expansion:	Expansion:
-	Pin Depth:	Pin Depth:
+	Pin Depth:	ម្ជុល ជម្រៅ:
 	Bring the selected pin forward	Bring the selected pin forward
 	Send the selected pin backward	Send the selected pin backward
-	Rotate:	Rotate:
+	Rotate:	បង្វិល:
 	Fixed	Fixed
 	Remove All Pins	ដក All Pins
-	Commit Puppet Warp ({key})	Commit Puppet Warp ({key})
-	Last Document State	Last Document State
+	Commit Puppet Warp ({key})	បញ្ជាក់ Puppet ពត់កោង ({key})
+	Last Document State	ចុងក្រោយ ឯកសារ ស្ថានភាព
 	Capture the visibility, position and style of every layer with + below, then switch between versions.	Capture the visibility, position and style of every layer with + below, then switch between versions
 	Visibility	Visibility
-	Position	Position
-	Appearance (Layer Style)	Appearance (Layer Style)
+	Position	ទីតាំង
+	Appearance (Layer Style)	Appearance (ស្រទាប់ រចនាប័ទ្ម)
 	Apply previous selected layer comp	អនុវត្ត previous selected layer comp
 	Apply next selected layer comp	អនុវត្ត next selected layer comp
 	Delete layer comp	លុប layer comp
@@ -1872,34 +1872,34 @@ document	Orientation	ទិសដៅក្រដាស
 	Link with Layer	ស្រទាប់ Link with
 	Soften	Soften
 	Altitude	Altitude
-	Outside	Outside
-	Inside	Inside
-	Up	Up
-	Down	Down
-	Edge	Edge
-	From	From
-	To	To
-	Inner Bevel	Inner Bevel
-	Outer Bevel	Outer Bevel
+	Outside	ខាងក្រៅ
+	Inside	ខាងក្នុង
+	Up	ឡើងលើ
+	Down	ក្រោម
+	Edge	គែម
+	From	ពី
+	To	ទៅ
+	Inner Bevel	ខាងក្នុង គែមលៀន
+	Outer Bevel	ខាងក្រៅ គែមលៀន
 	Pillow Emboss	Pillow Emboss
 	Emboss	Emboss
 	Select:	ជម្រើស:
 	Localized Color Clusters	Localized Color Clusters
 	Fuzziness:	Fuzziness:
-	Midtones from:	Midtones from:
-	Midtones to:	Midtones to:
-	Shadows up to:	Shadows up to:
-	Highlights from:	Highlights from:
-	Color Range preview	Color Range preview
+	Midtones from:	ពណ៌កណ្តាល ពី:
+	Midtones to:	ពណ៌កណ្តាល ទៅ:
+	Shadows up to:	ស្រមោល ឡើងលើ to:
+	Highlights from:	ពន្លឺខ្លាំង ពី:
+	Color Range preview	ពណ៌ ជួរ មើលជាមុន
 	Eyedropper	Eyedropper
-	Add to Sample	Add to Sample
-	Subtract from Sample	Subtract from Sample
-	Sample: foreground colour	Sample: foreground colour
+	Add to Sample	បន្ថែម to គំរូ
+	Subtract from Sample	Subtract ពី គំរូ
+	Sample: foreground colour	គំរូ: ពណ៌ខាងមុខ colour
 	{added}, {removed} subtracted	{added}, {removed} subtracted
 	Clear Samples	សម្អាត Samples
 	Selection	ការជ្រើសរើស
 	Open a document to select a colour range.	Open a document to select a colour range
-	Sampled Colors	Sampled Colors
+	Sampled Colors	Sampled ពណ៌
 	Reds	Reds
 	Yellows	Yellows
 	Greens	Greens
@@ -1913,8 +1913,8 @@ colorRange	Invert	ត្រឡប់ពណ៌
 @plural	Group · {n} layer|Group · {n} layers	ក្រុម · {n} ស្រទាប់
 @plural	{n} item|{n} items	{n} ធាតុ
 @plural	{n} sample|{n} samples	{n} គំរូ
-	Search commands	Search commands
-	Search commands, tools and panels…	Search commands, tools and panels…
+	Search commands	ស្វែងរក commands
+	Search commands, tools and panels…	ស្វែងរក commands, ឧបករណ៍ and ផ្ទាំង…
 	No matching commands	No matching commands
 	↑↓ navigate   {key} run   esc close	↑↓ navigate   {key} run   esc close
 	Tool	ឧបករណ៍
@@ -1922,7 +1922,7 @@ colorRange	Invert	ត្រឡប់ពណ៌
 	Join us on Discord	ចូលរួម Discord របស់យើង
 	PhotoCraft website	PhotoCraft website
 	Anchor:	យុថ្កា (Anchor)
-	Canvas extension color:	Canvas extension color:
+	Canvas extension color:	ផ្ទាំងគំនូរ extension ពណ៌:
 layers	Fill	កម្រិតចាក់ពណ៌
 layers	Fill:	កម្រិតចាក់ពណ៌:
 	Pattern Stamp Tool	ឧបករណ៍ត្រាលំនាំក្បាច់ (Pattern Stamp)
@@ -1931,7 +1931,7 @@ layers	Fill:	កម្រិតចាក់ពណ៌:
 	Scope	វិសាលភាព (Scope)
 	Selected	បានជ្រើសរើស
 	Open	បើក
-	Camera Raw ({name})	Camera Raw ({name})
+	Camera Raw ({name})	Camera RAW ({name})
 	Developing {name}	Developing {name}
 # Phase 5.1 — tools / paths / assets / filters / layers
 	101 by 101 Average	101 by 101 Average
@@ -1940,78 +1940,78 @@ layers	Fill:	កម្រិតចាក់ពណ៌:
 	31 by 31 Average	31 by 31 Average
 	5 by 5 Average	5 by 5 Average
 	51 by 51 Average	51 by 51 Average
-	Add pair	Add pair
-	Add to Swatches	Add to Swatches
+	Add pair	បន្ថែម pair
+	Add to Swatches	បន្ថែម to បន្ទះពណ៌
 	Add Vector Mask	របាំង Add Vector
-	Adds the current gradient to the Gradients panel	Adds the current gradient to the Gradients panel
+	Adds the current gradient to the Gradients panel	Adds the បច្ចុប្បន្ន ជម្រាលពណ៌ ទៅ the Gradients ផ្ទាំង
 	Adjustment Preview	ការកែតម្រូវ មើលជាមុន
-	All Layers No Adjustments	All Layers No Adjustments
-	Alt-click to define a source point to clone from	Alt-click to define a source point to clone from
+	All Layers No Adjustments	ទាំងអស់ ស្រទាប់ គ្មាន Adjustments
+	Alt-click to define a source point to clone from	Alt-ចុច ទៅ define a ប្រភព ចំណុច ទៅ clone ពី
 	Artboard Background Color	ពណ៌ Artboard Background
-	Auto Adjust Opacity	Auto Adjust Opacity
+	Auto Adjust Opacity	ស្វ័យប្រវត្តិ Adjust ភាពស្រអាប់
 	Bitmap…	ប៊ីតម៉េប (Bitmap)…
-	Blend If	Blend If
-	Bottom Left	Bottom Left
-	Bottom Right	Bottom Right
-	Brush Name	Brush Name
+	Blend If	លាយពណ៌ If
+	Bottom Left	ក្រោម ឆ្វេង
+	Bottom Right	ក្រោម ស្តាំ
+	Brush Name	ជក់ ឈ្មោះ
 	Brush Preset Options	ជម្រើស Preset ជក់
 	Brush Stroke	បន្ទាត់គូសជក់
-	Brush Tip	Brush Tip
+	Brush Tip	ជក់ ចុងជក់
 	Channels:	ឆានែល:
 	Click a red pupil to neutralize it	Click a red pupil to neutralize it
-	Click to pick · Esc to cancel	Click to pick · Esc to cancel
-	Click to restore the current colour	Click to restore the current colour
-	Clone source {n} ({key}-click with Clone Stamp to set)	Clone source {n} ({key}-click with Clone Stamp to set)
+	Click to pick · Esc to cancel	ចុច ទៅ pick · Esc ទៅ បោះបង់
+	Click to restore the current colour	ចុច ទៅ ស្តារឡើងវិញ the បច្ចុប្បន្ន colour
+	Clone source {n} ({key}-click with Clone Stamp to set)	Clone ប្រភព {n} ({key}-ចុច ជាមួយ Clone បោះត្រា ទៅ កំណត់)
 	Color Picker (Layer Style Color)	ផ្ទាំងរើសពណ៌ (Layer Style)
 	Color Picker (Text Color)	ផ្ទាំងរើសពណ៌ (Text)
-	Color to Alpha…	Color to Alpha…
-	Corner radius	Corner radius
+	Color to Alpha…	ពណ៌ to អាល់ហ្វា…
+	Corner radius	ជ្រុង កាំ
 	Create new shape from the current path	បង្កើត new shape from the current path
 	Create new style from the selected layer	បង្កើត new style from the selected layer
 	Create new swatch	បង្កើត ថ្មី គំរូពណ៌
 	Create new tool preset	បង្កើត ថ្មី ឧបករណ៍ Preset
-	Crop Shield color	Crop Shield color
-	Current & Below No Adjustments	Current & Below No Adjustments
-	Current Tool Only	Current Tool Only
-	Cycle Overlay	Cycle Overlay
-	Darken Amount	Darken Amount
+	Crop Shield color	កាត់តម្រឹម Shield ពណ៌
+	Current & Below No Adjustments	បច្ចុប្បន្ន & Below គ្មាន Adjustments
+	Current Tool Only	បច្ចុប្បន្ន ឧបករណ៍ Only
+	Cycle Overlay	Cycle ជាន់លើ
+	Darken Amount	ងងឹត កម្រិត
 	Dash / gap lengths × stroke width	Dash / gap lengths × stroke width
-	Dashed line	Dashed line
+	Dashed line	ដាច់ៗ បន្ទាត់
 	Delete effect layer	លុប Effect ស្រទាប់
 	Delete Tool Preset	លុប Preset ឧបករណ៍
 	Delete tool preset	លុប ឧបករណ៍ Preset
 	Diagonal	Diagonal
 	Dual Axis	Dual Axis
 	Edit Type	កែសម្រួល អក្សរ
-	Enable Crop Shield	Enable Crop Shield
+	Enable Crop Shield	បើក កាត់តម្រឹម Shield
 	Export Swatches for Exchange…	នាំចេញ Swatches for Exchange…
 	Export Swatches…	នាំចេញ បន្ទះពណ៌…
 	Eyedroppers:	Eyedroppers:
-	From Center	From Center
+	From Center	ពី កណ្តាល
 	Glow Color	ពណ៌ ពន្លឺចាំង
-	Gradient Editor	Gradient Editor
-	Gradient picker	Gradient picker
-	Gradient stops	Gradient stops
+	Gradient Editor	ជម្រាលពណ៌ Editor
+	Gradient picker	ជម្រាលពណ៌ ឧបករណ៍ជ្រើសពណ៌
+	Gradient stops	ជម្រាលពណ៌ stops
 	Heart	Heart
 	Import brushes (.abr)	នាំចូល brushes (.abr)
 	Import Brushes…	នាំចូល ជក់…
 	Import Swatches…	នាំចូល បន្ទះពណ៌…
 	Knockout	Knockout
-	Link radii	Link radii
-	Match Canvas	Match Canvas
-	Move effect layer down	Move effect layer down
-	Move effect layer up	Move effect layer up
+	Link radii	ភ្ជាប់កាំជ្រុងទាំងអស់
+	Match Canvas	សម្របតាមផ្ទាំងគំនូរ
+	Move effect layer down	រំកិល Effect ចុះក្រោម
+	Move effect layer up	រំកិល Effect ឡើងលើ
 	New Brush Preset…	Preset ជក់ ថ្មី…
 	Capture Brush Size in Preset	Preset Capture Brush Size in
 	Include Tool Settings	ការកំណត់ ឧបករណ៍ Include (Include Tool)
 	Include Color	ពណ៌ Include
-	Enter a name for the brush preset	Enter a name for the brush preset
-	A brush preset with this name already exists	A brush preset with this name already exists
+	Enter a name for the brush preset	បញ្ចូលឈ្មោះសម្រាប់ការកំណត់ជក់
+	A brush preset with this name already exists	ការកំណត់ជក់ដែលមានឈ្មោះនេះមានរួចហើយ
 	New effect layer	Effect ស្រទាប់ ថ្មី
 	New Swatch Group…	គំរូពណ៌ ក្រុម ថ្មី…
 	New Swatch…	គំរូពណ៌ ថ្មី…
 	No Color	គ្មានពណ៌
-	No patterns	No patterns
+	No patterns	គ្មាន patterns
 	No presets for the current tool.	No presets for the current tool
 	No subject found — try a rectangle around the object	No subject found — try a rectangle around the object
 	No subject found — try Object Selection or the Lasso	No subject found — try Object Selection or the Lasso
@@ -2019,67 +2019,67 @@ layers	Fill:	កម្រិតចាក់ពណ៌:
 	Not a web colour: click for the nearest web colour	Not a web colour: click for the nearest web colour
 	Now drag the selection onto another area	Now drag the selection onto another area
 	Object Selection found nothing there — try a tighter rectangle	Object Selection found nothing there — try a tighter rectangle
-	Only Web Colors	Only Web Colors
+	Only Web Colors	តែប៉ុណ្ណោះ Web ពណ៌
 	Open paths use centered strokes	ខ្សែវណ្ឌចំហប្រើបន្ទាត់គែមចំកណ្តាល
-	Option-click to define a source point to clone from	Option-click to define a source point to clone from
+	Option-click to define a source point to clone from	ជម្រើស-ចុច ទៅ define a ប្រភព ចំណុច ទៅ clone ពី
 	Out of gamut for printing: click for the nearest printable colour	Out of gamut for printing: click for the nearest printable colour
-	Pick screen color	Pick screen color
-	Pick Color From Image	Pick Color From Image
-	Point Sample	Point Sample
-	Pupil Size	Pupil Size
+	Pick screen color	Pick អេក្រង់ ពណ៌
+	Pick Color From Image	Pick ពណ៌ ពី រូបភាព
+	Point Sample	ចំណុច គំរូ
+	Pupil Size	Pupil ទំហំ
 	Quick Selection found nothing there	Quick Selection found nothing there
 	Rasterize Type	បម្លែងអក្សរជាភីកសែល
 	Remove pair	ដក pair
 	Rename Tool Preset…	Preset ឧបករណ៍ Rename (Rename Tool)…
-	Replace Swatches…	Replace Swatches…
+	Replace Swatches…	ជំនួស បន្ទះពណ៌…
 	Reset Swatches	កំណត់ បន្ទះពណ៌ ឡើងវិញ
 	Reset Transform	កំណត់ឡើងវិញ Transform
-	Sample a pixel anywhere on the screen	Sample a pixel anywhere on the screen
-	Sample Size:	Sample Size:
+	Sample a pixel anywhere on the screen	គំរូ a ភីកសែល anywhere បើក the អេក្រង់
+	Sample Size:	គំរូ ទំហំ:
 	Save As Preset	រក្សាទុក Preset As
-	Scroll to zoom	Scroll to zoom
-	Drag to pan · Scroll to zoom · Double-click to fit	Drag to pan · Scroll to zoom · Double-click to fit
+	Scroll to zoom	រមូរ ទៅ ពង្រីក-បង្រួម
+	Drag to pan · Scroll to zoom · Double-click to fit	អូស ទៅ អូស · រមូរ ទៅ ពង្រីក-បង្រួម · ទ្វេដង-ចុច ទៅ សមល្មម
 	Selection Preview:	ការជ្រើសរើស មើលជាមុន
-	Set additional Crop options	Set additional Crop options
-	Set Black Point	Set Black Point
-	Set Neutral Gray Point	Set Neutral Gray Point
-	Set painting symmetry options	Set painting symmetry options
-	Set shape fill type	Set shape fill type
+	Set additional Crop options	កំណត់ additional កាត់តម្រឹម ជម្រើស
+	Set Black Point	កំណត់ ខ្មៅ ចំណុច
+	Set Neutral Gray Point	កំណត់ Neutral ប្រផេះ ចំណុច
+	Set painting symmetry options	កំណត់ painting ស៊ីមេទ្រី ជម្រើស
+	Set shape fill type	កំណត់ រូបរាង បំពេញ អក្សរ
 	Set shape stroke type	កំណត់ប្រភេទខ្សែបន្ទាត់គែមនៃរាង
-	Set the overlay options for the Crop tool	Set the overlay options for the Crop tool
-	Set White Point	Set White Point
+	Set the overlay options for the Crop tool	កំណត់ the ជាន់លើ ជម្រើស for the កាត់តម្រឹម ឧបករណ៍
+	Set White Point	កំណត់ ស ចំណុច
 	Show Cropped Area	បង្ហាញ Cropped Area
 	Show Overlay	បង្ហាញ ត្រួតលើគ្នា (Overlay)
 	Show Sampling Ring	បង្ហាញ Sampling Ring
 	Sides	Sides
-	Source: not set ({key}-click with Clone Stamp)	Source: not set ({key}-click with Clone Stamp)
-	Star ratio	Star ratio
-	Star Ratio:	Star Ratio:
+	Source: not set ({key}-click with Clone Stamp)	ប្រភព: not កំណត់ ({key}-ចុច ជាមួយ Clone បោះត្រា)
+	Star ratio	Star សមាមាត្រ
+	Star Ratio:	Star សមាមាត្រ:
 	Straighten the image by drawing a line on it	Straighten the image by drawing a line on it
 	Stroke color	ពណ៌ខ្សែបន្ទាត់គែម
 	Stroke Options	ជម្រើសខ្សែបន្ទាត់គែម
-	Symmetry Off	Symmetry Off
-	The gradient the Gradient tool paints with	The gradient the Gradient tool paints with
-	Top Left	Top Left
-	Top Right	Top Right
-	Unavailable in this color mode	Unavailable in this color mode
-	Update the current brush with these settings	Update the current brush with these settings
+	Symmetry Off	ស៊ីមេទ្រី បិទ
+	The gradient the Gradient tool paints with	The ជម្រាលពណ៌ the ជម្រាលពណ៌ ឧបករណ៍ paints ជាមួយ
+	Top Left	លើ ឆ្វេង
+	Top Right	លើ ស្តាំ
+	Unavailable in this color mode	Unavailable ក្នុង this ពណ៌ របៀប
+	Update the current brush with these settings	ធ្វើបច្ចុប្បន្នភាព the បច្ចុប្បន្ន ជក់ ជាមួយ these ការកំណត់
 	Use finite lengths and a positive pattern total	Use finite lengths and a positive pattern total
 	Uses the foreground and background colours.	Uses the foreground and background colours
 	Weight	Weight
-	Zoom in	Zoom in
-	Zoom out	Zoom out
+	Zoom in	ពង្រីក-បង្រួម ក្នុង
+	Zoom out	ពង្រីក-បង្រួម out
 # Phase 5.2 — dialogs / chrome / preferences / file UI / engine labels
 	A save to {name} is still running; try again when it finishes	A save to {name} is still running; try again when it finishes
-	Adwaita Dark Theme	Adwaita Dark Theme
-	Adwaita Light Theme	Adwaita Light Theme
+	Adwaita Dark Theme	Adwaita ងងឹត រចនាប័ទ្មពណ៌
+	Adwaita Light Theme	Adwaita ពន្លឺ រចនាប័ទ្មពណ៌
 	All shortcuts reset to PhotoCraft defaults.	All shortcuts reset to PhotoCraft defaults
 	Appearance Mode	ទម្រង់រូបរាង
 	Auto Hide	ស្វ័យប្រវត្តិ លាក់
-	Click to add a point, right-click to remove	Click to add a point, right-click to remove
-	Close Tab Group	Close Tab Group
-	Collapse Panel Group	Collapse Panel Group
-	Color Picker (Fill Color)	Color Picker (Fill Color)
+	Click to add a point, right-click to remove	ចុច ទៅ បន្ថែម a ចំណុច, ស្តាំ-ចុច ទៅ ដកចេញ
+	Close Tab Group	បិទ Tab ក្រុម
+	Collapse Panel Group	Collapse ផ្ទាំង ក្រុម
+	Color Picker (Fill Color)	ពណ៌ ឧបករណ៍ជ្រើសពណ៌ (បំពេញ ពណ៌)
 	Color Picker (Stroke Color)	ផ្ទាំងជ្រើសរើសពណ៌ (ពណ៌ខ្សែបន្ទាត់គែម)
 	Contents:	Contents:
 	Custom Pattern:	ផ្ទាល់ខ្លួន លំនាំក្បាច់
@@ -2094,14 +2094,14 @@ layers	Fill:	កម្រិតចាក់ពណ៌:
 	Edit › Paste	កែសម្រួល › Paste
 	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it
 	Efficiency: 100%	Efficiency: 100%
-	Expand Panel Group	Expand Panel Group
-	Exposure and Gamma	Exposure and Gamma
-	Factor:	Factor:
+	Expand Panel Group	ពង្រីក ផ្ទាំង ក្រុម
+	Exposure and Gamma	ពន្លឺចាំង and ហ្គាម៉ា
+	Factor:	មេគុណ:
 	Fill color	បំពេញ ពណ៌
-	Free	Free
-	Free Transform a Copy	Free Transform a Copy
-	Gamma:	Gamma:
-	Highlight Compression	Highlight Compression
+	Free	សេរី
+	Free Transform a Copy	សេរី បំលែងទំហំ a ចម្លង
+	Gamma:	ហ្គាម៉ា:
+	Highlight Compression	ពន្លឺខ្លាំង ការបង្ហាប់
 	Import Shortcuts…	នាំចូល ផ្លូវកាត់…
 	Imported	Imported
 	Imported {n} shortcuts from {file}. Click OK to keep them.	Imported {n} shortcuts from {file}. Click OK to keep them
@@ -2109,27 +2109,27 @@ layers	Fill:	កម្រិតចាក់ពណ៌:
 	Install Plug-in…	Install Plug-in…
 	Its layers don't fit the GPU memory budget. Raising Memory usage in Preferences › Performance raises the budget, up to a quarter of this computer's memory.	Its layers don't fit the GPU memory budget. Raising Memory usage in Preferences › Performance raises the budget, up to a quarter of this computer's memory
 	Labels	Labels
-	Large document: redrawing on the CPU	Large document: redrawing on the CPU
+	Large document: redrawing on the CPU	ធំ ឯកសារ: redrawing បើក the CPU
 	Redrawing	Redrawing
 	Layer deleted, but confirmation preference could not be saved: {error}	ស្រទាប់ត្រូវបានលុប ប៉ុន្តែចំណូលចិត្តបញ្ជាក់មិនអាចរក្សាទុកបានទេ៘ {error}
-	Layer From Background…	Layer From Background…
+	Layer From Background…	ស្រទាប់ From ផ្ទៃខាងក្រោយ…
 	Load a keyboard shortcut set saved as .kys	Load a keyboard shortcut set saved as .kys
 	Location	Location
 	Location:	Location:
-	More documents	More documents
-	More panels	More panels
-	Move Group Down	Move Group Down
-	Move Group Up	Move Group Up
+	More documents	More ឯកសារ
+	More panels	More ផ្ទាំង
+	Move Group Down	ផ្លាស់ទី ក្រុម ក្រោម
+	Move Group Up	ផ្លាស់ទី ក្រុម ឡើងលើ
 	New Shape Layer	ស្រទាប់ រាង ថ្មី
 	New Type Layer	ស្រទាប់ អក្សរ ថ្មី
 	Next Appearance Mode	Mode Next Appearance
 	No saved presets yet.	No saved presets yet
 	open source	ប្រភពបើកចំហ (Open Source)
 	Panel locations are saved in the workspace. Keyboard shortcuts, menus and toolbar are optional.	Panel locations are saved in the workspace. Keyboard shortcuts, menus and toolbar are optional
-	Pick a screen pixel or press Esc to cancel	Pick a screen pixel or press Esc to cancel
-	Position and Size	Position and Size
-	Preserve Transparency	Preserve Transparency
-	Preset Name	Preset Name
+	Pick a screen pixel or press Esc to cancel	Pick a អេក្រង់ ភីកសែល ឬ ចុច Esc ទៅ បោះបង់
+	Position and Size	ទីតាំង and ទំហំ
+	Preserve Transparency	រក្សាទុក ភាពថ្លា
+	Preset Name	ការកំណត់ស្រាប់ ឈ្មោះ
 	Rasterize Shape	បំប្លែងជា Raster រាង
 	Relight…	Relight…
 	Reset View	កំណត់ទិដ្ឋភាពដើម
@@ -2137,39 +2137,39 @@ layers	Fill:	កម្រិតចាក់ពណ៌:
 	Save as PDF	រក្សាទុក as PDF
 	Save Preset…	រក្សាទុក គំរូ…
 	Saved	Saved
-	Saving {name}	Saving {name}
-	Scale to Fit Media	Scale to Fit Media
+	Saving {name}	កំពុងរក្សាទុក {name}
+	Scale to Fit Media	មាត្រដ្ឋាន ទៅ សមល្មម Media
 	Scratch: {size}	Scratch: {size}
-	Show/Hide All Panels	Show/Hide All Panels
-	Show/Hide Panels	Show/Hide Panels
-	Solarized Dark Theme	Solarized Dark Theme
-	Sync with system	Sync with system
+	Show/Hide All Panels	បង្ហាញ/លាក់ ទាំងអស់ ផ្ទាំង
+	Show/Hide Panels	បង្ហាញ/លាក់ ផ្ទាំង
+	Solarized Dark Theme	Solarized ងងឹត រចនាប័ទ្មពណ៌
+	Sync with system	Sync ជាមួយ ប្រព័ន្ធ
 	The document is closed	ឯកសារត្រូវបានបិត
 	The document or selected layers changed. Please request deletion again.	ឯកសារ ហើយស្រទាប់ដែលបានជ្រើសរើសបានផ្លាស់ប្តូរ។ សូមស្នើសុំលុបម្ដងតៀត។
 	The GPU compositor wasn't used: {reason}	The GPU compositor wasn't used: {reason}
 	This redraw took {seconds} s on the CPU.	This redraw took {seconds} s on the CPU
-	Transform Symmetry	Transform Symmetry
+	Transform Symmetry	បំលែងទំហំ ស៊ីមេទ្រី
 	Unlink Layer Mask	របាំង ស្រទាប់ ផ្តាច់តំណ
-	Unnamed {mode} profile	Unnamed {mode} profile
+	Unnamed {mode} profile	Unnamed {mode} ប្រវត្តិរូបពណ៌
 	Untagged {mode}	Untagged {mode}
 	Use File › Open, or paste a copied image with {paste}.	Use File › Open, or paste a copied image with {paste}
-	Vector Mask from Current Path	Vector Mask from Current Path
+	Vector Mask from Current Path	វ៉ិចទ័រ របាំង from បច្ចុប្បន្ន ខ្សែបន្ទាត់
 	{label} is writing the file and can no longer be cancelled	{label} is writing the file and can no longer be cancelled
-	{name} options	{name} options
+	{name} options	{name} ជម្រើស
 	{n} commands are not in PhotoCraft.	{n} commands are not in PhotoCraft
 	{size} (was {old})	{size} (was {old})
 	{w} px x {h} px ({ppi} ppi)	{w} px x {h} px ({ppi} ppi)
 	…and {n} more	…and {n} more
 # Phase 5.3A — print / proof
-	(print to the printer)	(print to the printer)
+	(print to the printer)	(បោះពុម្ព ទៅ the printer)
 	Adobe RGB (1998) compatible	Adobe RGB (1998) compatible
-	Center Crop Marks	Center Crop Marks
+	Center Crop Marks	កណ្តាល កាត់តម្រឹម Marks
 	Coated CMYK	Coated CMYK
-	Color Management	Color Management
+	Color Management	ពណ៌ Management
 	Copies	Copies
-	Corner Crop Marks	Corner Crop Marks
-	Default printer	Default printer
-	No Color Management	No Color Management
+	Corner Crop Marks	ជ្រុង កាត់តម្រឹម Marks
+	Default printer	លំនាំដើម printer
+	No Color Management	គ្មាន ពណ៌ Management
 	PhotoCraft Manages Colors	PhotoCraft Manages Colors
 	Printer	Printer
 	Printer Manages Colors	Printer Manages Colors
@@ -2177,56 +2177,56 @@ layers	Fill:	កម្រិតចាក់ពណ៌:
 	Printing Marks	Printing Marks
 	Registration Marks	Registration Marks
 # Phase 5.3B — specialist workflows
-	+ Add variable	+ Add variable
-	30 frames @ 30 fps	30 frames @ 30 fps
+	+ Add variable	+ បន្ថែម variable
+	30 frames @ 30 fps	30 ស៊ុម @ 30 fps
 	3D LUT File	3D LUT File
 	Adaptive Wide Angle isn't open	Adaptive Wide Angle isn't open
 	Begin recording	Begin recording
-	Change All	Change All
-	Change To:	Change To:
-	Check All Layers	Check All Layers
-	Check Spelling	Check Spelling
+	Change All	Change ទាំងអស់
+	Change To:	Change ទៅ:
+	Check All Layers	Check ទាំងអស់ ស្រទាប់
+	Check Spelling	ពិនិត្យ Spelling
 	Click with the Note tool to add a note.	Click with the Note tool to add a note
 	Constraints ({n})	Constraints ({n})
 	Contact Sheet II	Contact Sheet II
 	Create Droplet	បង្កើត Droplet
 	Create new action	បង្កើត new action
 	Create Video Timeline	បង្កើត Video Timeline
-	Crop Factor	Crop Factor
+	Crop Factor	កាត់តម្រឹម មេគុណ
 	Data Sets	Data Sets
 	Define at least one variable first.	Define at least one variable first
 	Delete note	លុប note
 	Delete selected measurements	លុប selected measurements
 	Delete Timeline	លុប បន្ទាត់ពេលវេលា
 	Deselect All	ដោះការជ្រើសរើស ទាំងអស់
-	Display Text	Display Text
+	Display Text	ការបង្ហាញ អក្សរ
 	Drag on the image to add a constraint; Shift for horizontal/vertical; right-click to delete.	Drag on the image to add a constraint; Shift for horizontal/vertical; right-click to delete
 	Export selected measurements (CSV)	នាំចេញ selected measurements (CSV)
-	Focal Length	Focal Length
+	Focal Length	Focal ប្រវែង
 	Font Size:	ពុម្ពអក្សរ ទំហំ
-	Full Spherical	Full Spherical
+	Full Spherical	ពេញ Spherical
 	Ignore	Ignore
-	Ignore All	Ignore All
+	Ignore All	Ignore ទាំងអស់
 	image file path	រូបភាព ឯកសារ ខ្សែវណ្ឌ
-	Length:	Length:
+	Length:	ប្រវែង:
 	Load 3D LUT…	Load 3D LUT…
-	Logical Length:	Logical Length:
-	Logical Units:	Logical Units:
-	name	name
+	Logical Length:	Logical ប្រវែង:
+	Logical Units:	Logical ឯកតា:
+	name	ឈ្មោះ
 	new	ថ្មី
-	Next frame	Next frame
-	Next note	Next note
-	No author	No author
+	Next frame	បន្ទាប់ ស៊ុម
+	Next note	បន្ទាប់ note
+	No author	គ្មាន author
 	Not in Dictionary:	Not in Dictionary:
 	Open a document to define variables.	Open a document to define variables
 	Open a document to use the timeline.	Open a document to use the timeline
 	Pause	Pause
-	Pixel Length:	Pixel Length:
-	Play	Play
-	Play selection	Play selection
+	Pixel Length:	ភីកសែល ប្រវែង:
+	Play	ចាក់
+	Play selection	ចាក់ ការជ្រើសរើស
 	Presets:	Preset
-	Previous frame	Previous frame
-	Previous note	Previous note
+	Previous frame	មុន ស៊ុម
+	Previous note	មុន note
 	Record ● a sequence of edits, then play ▶ it on any document.	Record ● a sequence of edits, then play ▶ it on any document
 	Remove variable	ដក variable
 	Select All	ជ្រើសរើស ទាំងអស់
@@ -2234,7 +2234,7 @@ layers	Fill:	កម្រិតចាក់ពណ៌:
 	Shape:	រាង
 	Stop playing/recording	Stop playing/recording
 	Suggestions:	Suggestions:
-	Text Position:	Text Position:
+	Text Position:	អក្សរ ទីតាំង:
 	Variables bind a layer's visibility, text or pixels to a named data slot.	Variables bind a layer's visibility, text or pixels to a named data slot
 # Phase 5.4 — Help / About / credits
 	% of all commits	% of all commits
@@ -2246,40 +2246,40 @@ layers	Fill:	កម្រិតចាក់ពណ៌:
 	Commits	Commits
 	Company	Company
 	Contributors: {contributors} · Commits: {commits}	Contributors: {contributors} · Commits: {commits}
-	Display name	Display name
-	First	First
-	First commit	First commit
+	Display name	ការបង្ហាញ ឈ្មោះ
+	First	ដំបូង
+	First commit	Commit ដំបូង
 	Grab bag	Grab bag
-	Last	Last
-	Last commit	Last commit
-	Line delta	Line delta
-	Lines +/−	Lines +/−
-	Lines added	Lines added
-	Lines deleted	Lines deleted
-	Merged PRs	Merged PRs
-	Model	Model
-	Name (A–Z)	Name (A–Z)
+	Last	ចុងក្រោយ
+	Last commit	Commit ចុងក្រោយ
+	Line delta	ភាពខុសគ្នានៃបន្ទាត់
+	Lines +/−	បន្ទាត់ +/−
+	Lines added	បន្ទាត់បានបន្ថែម
+	Lines deleted	បន្ទាត់បានលុប
+	Merged PRs	PR ដែលបានបញ្ចូល
+	Model	ម៉ូដែល
+	Name (A–Z)	ឈ្មោះ (A–Z)
 	No contributor data was built into this copy.	No contributor data was built into this copy
 	No model credits were built into this copy.	No model credits were built into this copy
-	Real name	Real name
-	Reverse the order	Reverse the order
-	Sort	Sort
-	Table	Table
-	Username	Username
-	Version	Version
+	Real name	ឈ្មោះពិត
+	Reverse the order	ត្រឡប់លំដាប់បញ្ច្រាស
+	Sort	តម្រៀប
+	Table	តារាង
+	Username	ឈ្មោះអ្នកប្រើ
+	Version	ជំនាន់
 # Phase 5.5 — final stable-key completion
 	Active	កំពុងប្រើ
 	Add	បន្ថែម
 	Appearance	រូបរាង
 shape	Appearance	រូបរាង
 	ArtCraft	ArtCraft
-	Bottom	Bottom
-	Capture	Capture
-	Change	Change
-	Clipped	Clipped
-	Correction	Correction
+	Bottom	ក្រោម
+	Capture	ចាប់យក
+	Change	ផ្លាស់ប្តូរ
+	Clipped	បានភ្ជាប់គែម (Clipped)
+	Correction	ការកែតម្រូវ
 	current	បច្ចុប្បន្ន
-	Cycle Orientation	Cycle Orientation
+	Cycle Orientation	បង្វិលទិសប្លង់
 	Difference	ពណ៌ផ្ទុយ (Difference)
 	Discord	Discord
 	Display P3	Display P3
@@ -2291,141 +2291,141 @@ shape	Appearance	រូបរាង
 	Missing delete command	ខ្វះពាក្យបញ្ជាលុប
 	PhotoCraft	PhotoCraft
 	Reset	កំណត់ឡើងវិញ
-	Tetrahedral	Tetrahedral
-	Top	Top
+	Tetrahedral	Tetrahedral (3D)
+	Top	លើ
 	Trilinear	Trilinear
 # Phase 5.6 — upstream kys first-launch import prompt
 	Show channels in color	បង្ហាញឆានែលជាពណ៌
 	Import keyboard shortcuts?	នាំចូល keyboard shortcuts?
 	PhotoCraft found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoCraft's. Import it?	PhotoCraft found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoCraft's. Import it?
 	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import
-	Don't Import	Don't Import
+	Don't Import	មិននាំចូល
 	The keyboard shortcut set was not imported: {error}	The keyboard shortcut set was not imported: {error}
-	Auto Center Preview	Auto Center Preview
+	Auto Center Preview	តម្រឹមមើលជាមុននៅកណ្តាលស្វ័យប្រវត្តិ
 	Brush	ជក់
-	Color Picker ({name})	Color Picker ({name})
-	Front Image	Front Image
-	Next Document	Next Document
+	Color Picker ({name})	ជ្រើសរើសពណ៌ ({name})
+	Front Image	រូបភាពខាងមុខ
+	Next Document	ឯកសារបន្ទាប់
 	Open EXR Parts…	បើកផ្នែក EXR…
 	Pencil	ខ្មៅដៃ
-	PhotoCraft — Screen Color Picker	PhotoCraft — Screen Color Picker
-	Previous Document	Previous Document
-	Refine	Refine
+	PhotoCraft — Screen Color Picker	AngkorPix — ឧបករណ៍បឺតពណ៌លើអេក្រង់
+	Previous Document	ឯកសារមុន
+	Refine	កែសម្រួល
 	Remove from Recent	ដកចេញពីបញ្ជីថ្មីៗ
 	Remove {name} from Recent	ដក {name} ចេញពីបញ្ជីថ្មីៗ
 	Use Classic Mode	Mode Use Classic
-	W x H x Resolution	W x H x Resolution
-	Block	Block
-	(No neutral color exists for {mode} mode.)	(No neutral color exists for {mode} mode.)
-	24 bits/pixel	24 bits/pixel
+	W x H x Resolution	ទទឹង x កម្ពស់ x គុណភាព
+	Block	ប្លុក
+	(No neutral color exists for {mode} mode.)	(គ្មានពណ៌អព្យាក្រឹតសម្រាប់របៀប {mode} ទេ។)
+	24 bits/pixel	24 ប៊ីត/ភីកសែល
 	32 bits/pixel	32 ប៊ីត/ភីកសែល
 	Activate Panel	ផ្ទាំង Activate
-	Add New Artboard	Add New Artboard
-	Add to favorites	Add to favorites
-	Alignment	Alignment
-	Amount:	Amount:
-	Anti-aliased	Anti-aliased
+	Add New Artboard	បន្ថែមផ្ទាំង Artboard ថ្មី
+	Add to favorites	បន្ថែមទៅចំណូលចិត្ត
+	Alignment	ការតម្រឹម
+	Amount:	កម្រិត៖
+	Anti-aliased	គែមរលោង (Anti-aliased)
 	Appearance Settings…	ការកំណត់ រូបរាង…
 	Apply Vanishing Point ({key})	អនុវត្ត Vanishing Point ({key})
 	Automatic	ស្វ័យប្រវត្តិ
 	Background From Layer	ស្រទាប់ Background From
 	Background from Layer	ស្រទាប់ Background from
-	Bicubic Sharper (reduction)	Bicubic Sharper (reduction)
-	Bicubic Smoother (enlargement)	Bicubic Smoother (enlargement)
-	Bottom:	Bottom:
-	Breeze Dark Theme	Breeze Dark Theme
-	Breeze Light Theme	Breeze Light Theme
-	Soft dark	Soft dark
-	Soft light	Soft light
-	Soft Dark Theme	Soft Dark Theme
-	Soft Light Theme	Soft Light Theme
-	Caps	Caps
-	Center Columns	Center Columns
-	Change Panel Group	Change Panel Group
-	Change Panel Layout	Change Panel Layout
+	Bicubic Sharper (reduction)	Bicubic ច្បាស់ (សម្រាប់បង្រួម)
+	Bicubic Smoother (enlargement)	Bicubic រលោង (សម្រាប់ពង្រីក)
+	Bottom:	ក្រោម៖
+	Breeze Dark Theme	រចនាប័ទ្ម Breeze ងងឹត
+	Breeze Light Theme	រចនាប័ទ្ម Breeze ភ្លឺ
+	Soft dark	ងងឹតស្រទន់
+	Soft light	ភ្លឺស្រទន់
+	Soft Dark Theme	រចនាប័ទ្មងងឹតស្រទន់
+	Soft Light Theme	រចនាប័ទ្មភ្លឺស្រទន់
+	Caps	ក្បាលបន្ទាត់
+	Center Columns	តម្រឹមជួរឈរនៅកណ្តាល
+	Change Panel Group	ប្តូរក្រុមផ្ទាំង
+	Change Panel Layout	ប្តូរប្លង់ផ្ទាំង
 	Clear Brush Strokes	សម្អាតបន្ទាត់គូសជក់
 	Clear Existing Guides	សម្អាត Existing Guides
-	Click a segment to add an anchor point · {alt}-click an anchor to delete it	Click a segment to add an anchor point · {alt}-click an anchor to delete it
-	Click an anchor point to delete it · {alt}-click a segment to add one	Click an anchor point to delete it · {alt}-click a segment to add one
-	Click to place · Alt-click or drag off-canvas to remove	Click to place · Alt-click or drag off-canvas to remove
-	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel
-	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	ចុចលើបន្ទាត់ដើម្បីបន្ថែមចំណុចយុថ្កា · ចុច {alt}+ចុចលើចំណុចដើម្បីលុប
+	Click an anchor point to delete it · {alt}-click a segment to add one	ចុចលើចំណុចយុថ្កាដើម្បីលុប · ចុច {alt}+ចុចលើបន្ទាត់ដើម្បីបន្ថែម
+	Click to place · Alt-click or drag off-canvas to remove	ចុចដើម្បីដាក់ · ចុច Alt+ចុច ឬអូសចេញក្រៅផ្ទាំងដើម្បីលុប
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	ចុច: ជ្រុង · អូស: រលោង · {alt}-អូស: break handle · ចុច ឬ អូស ដំបូង ចំណុច: បិទ · {key} finish · Esc បោះបង់
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	Click: រលោង ចំណុច · Double-click: ជ្រុង · អូស a ចំណុច: ផ្លាស់ទី · Click ដំបូង ចំណុច: បិទ · {key} finish
 	Close Panel	ផ្ទាំង បិទ
-	Columns	Columns
-	Contour Editor	Contour Editor
-	Corner	Corner
-	Corners	Corners
+	Columns	ជួរឈរ
+	Contour Editor	ឧបករណ៍កែខ្សែកោង Contour
+	Corner	ជ្រុង
+	Corners	ជ្រុង
 	Create Plane	បង្កើត Plane
 	Create a new elliptical frame	បង្កើត a new elliptical frame
 	Create a new rectangular frame	បង្កើត a new rectangular frame
-	Curve Fit:	Curve Fit:
-	Dash offset	Dash offset
+	Curve Fit:	ភាពសមខ្សែកោង៖
+	Dash offset	គម្លាតបន្ទាត់ដាច់ៗ
 	Delete Crop Preset…	លុប Preset Crop…
 	Dock Panel	ផ្ទាំង Dock
-	Drag to draw the curve · {key}-click draws a straight line	Drag to draw the curve · {key}-click draws a straight line
-	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close
-	Draw to modify the curve	Draw to modify the curve
+	Drag to draw the curve · {key}-click draws a straight line	អូសដើម្បីគូសខ្សែកោង · ចុច {key}+ចុចដើម្បីគូសបន្ទាត់ត្រង់
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	អូស: គូស freehand · {alt}-ចុច: straight កំណាត់ · Release បើក the ចាប់ផ្តើម ចំណុច: បិទ
+	Draw to modify the curve	គូសដើម្បីកែប្រែខ្សែកោង
 	Edit Plane	កែសម្រួល Plane
 	Edit points to modify the curve	កែសម្រួល points to modify the curve
-	Emulsion Down	Emulsion Down
-	Enter a name for the crop preset	Enter a name for the crop preset
-	Expand Detection Area	Expand Detection Area
-	F cycles the views; hold X to see the image	F cycles the views; hold X to see the image
-	Fill with {mode}-neutral color (50% gray)	Fill with {mode}-neutral color (50% gray)
-	Fill with {mode}-neutral color (black)	Fill with {mode}-neutral color (black)
-	Fill with {mode}-neutral color (white)	Fill with {mode}-neutral color (white)
-	Fix the red plane first: its corners must form a convex quad	Fix the red plane first: its corners must form a convex quad
+	Emulsion Down	ផ្កាប់មុខហ្វីល (Emulsion Down)
+	Enter a name for the crop preset	បញ្ចូលឈ្មោះសម្រាប់ការកំណត់កាត់តម្រឹម
+	Expand Detection Area	ពង្រីកតំបន់ស្វែងរក
+	F cycles the views; hold X to see the image	ចុច F ដើម្បីប្តូរទិដ្ឋភាព; សង្កត់ X ដើម្បីមើលរូបភាពដើម
+	Fill with {mode}-neutral color (50% gray)	បំពេញដោយពណ៌អព្យាក្រឹត {mode} (ប្រផេះ 50%)
+	Fill with {mode}-neutral color (black)	បំពេញដោយពណ៌អព្យាក្រឹត {mode} (ខ្មៅ)
+	Fill with {mode}-neutral color (white)	បំពេញដោយពណ៌អព្យាក្រឹត {mode} (ស)
+	Fix the red plane first: its corners must form a convex quad	សូមកែផ្ទៃពណ៌ក្រហមជាមុនសិន៖ ជ្រុងទាំង ៤ ត្រូវតែបង្កើតជាចតុកោណប៉ោង
 	Float Panel	ផ្ទាំង Float
-	Functions	Functions
+	Functions	អនុគមន៍
 	Grid Size:	ក្រឡាចត្រង្គ ទំហំ
-	Group with	Group with
+	Group with	ដាក់ជាក្រុមជាមួយ
 	H	H
-	Include in playback	Include in playback
-	Invalid guide layout	Invalid guide layout
-	Leave empty for automatic size	Leave empty for automatic size
-	Left:	Left:
-	Light Blue	Light Blue
-	Light Gray	Light Gray
-	Light Red	Light Red
-	Loading fonts…	Loading fonts…
+	Include in playback	រួមបញ្ចូលក្នុងការចាក់ឡើងវិញ
+	Invalid guide layout	ប្លង់បន្ទាត់ណែនាំមិនត្រឹមត្រូវ
+	Leave empty for automatic size	ទុកទំនេរសម្រាប់ទំហំស្វ័យប្រវត្តិ
+	Left:	ឆ្វេង៖
+	Light Blue	ខៀវខ្ចី
+	Light Gray	ប្រផេះខ្ចី
+	Light Red	ក្រហមខ្ចី
+	Loading fonts…	កំពុងផ្ទុកពុម្ពអក្សរ…
 	Luminosity	កម្រិតពន្លឺ
-	Make Landscape	Make Landscape
-	Make Portrait	Make Portrait
-	Marching Ants	Marching Ants
-	Margin	Margin
-	Medium Blue	Medium Blue
-	Miter limit	Miter limit
+	Make Landscape	ប្តូរជាបណ្តោយ (Landscape)
+	Make Portrait	ប្តូរជាបញ្ឈរ (Portrait)
+	Marching Ants	បន្ទាត់ដាច់ៗ
+	Margin	គែមសងខាង
+	Medium Blue	ខៀវមធ្យម
+	Miter limit	ដែនកំណត់ជ្រុងស្រួច
 	Move Panel	ផ្ទាំង Move
 	New Crop Preset…	Preset Crop ថ្មី…
 	New Layer	បង្កើតស្រទាប់ថ្មី (New Layer)
-	No document open	No document open
-	No matching settings	No matching settings
-	Number	Number
-	On Black	On Black
-	On Layers	On Layers
-	On White	On White
-	Onion Skin	Onion Skin
+	No document open	គ្មានឯកសារកំពុងបើក
+	No matching settings	គ្មានការកំណត់ដែលត្រូវគ្នា
+	Number	លេខ
+	On Black	លើផ្ទៃខ្មៅ
+	On Layers	លើស្រទាប់
+	On White	លើផ្ទៃស
+	Onion Skin	ស្រទាប់ថ្លា (Onion Skin)
 	Opened {name}	បានបើក {name}
-	Paint over hair or fur on the image; Alt paints the other mode	Paint over hair or fur on the image; Alt paints the other mode
+	Paint over hair or fur on the image; Alt paints the other mode	គូសលើសក់ ឬរោមលើរូបភាព; ចុច Alt ដើម្បីគូសរបៀបផ្ទុយ
 	Panel menu	ផ្ទាំង ម៉ឺនុយ
-	Print Resolution:	Print Resolution:
-	Pro Light Gray Theme	Pro Light Gray Theme
-	Pro Light Theme	Pro Light Theme
-	Protect skin tones	Protect skin tones
-	Protect:	Protect:
-	Refine Edge Brush (R)	Refine Edge Brush (R)
+	Print Resolution:	គុណភាពបោះពុម្ព៖
+	Pro Light Gray Theme	រចនាប័ទ្ម Pro ប្រផេះភ្លឺ
+	Pro Light Theme	រចនាប័ទ្ម Pro ភ្លឺ
+	Protect skin tones	ការពារពណ៌ស្បែក
+	Protect:	ការពារ៖
+	Refine Edge Brush (R)	កែសម្រួល គែម ជក់ (R)
 	Remove from favorites	ដក from favorites
 	Reset All Tools	កំណត់ឡើងវិញ ទាំងអស់ ឧបករណ៍
 	Reset Tool	ឧបករណ៍ កំណត់ឡើងវិញ
 	Reset all tools to their default settings?	កំណត់ឡើងវិញ all tools to their default settings?
-	Resize panel window	Resize panel window
-	Resize panels	Resize panels
+	Resize panel window	ប្តូរទំហំបង្អួចផ្ទាំង
+	Resize panels	ប្តូរទំហំផ្ទាំង
 	Restore Original Edge	ស្តារ Original Edge
-	Right:	Right:
-	Rows	Rows
-	Saved {name}	Saved {name}
-	Saving {percent}	Saving {percent}
-	Scale or rotate the moved area, then press {key}	Scale or rotate the moved area, then press {key}
+	Right:	ស្តាំ៖
+	Rows	ជួរដេក
+	Saved {name}	បានរក្សាទុក {name}
+	Saving {percent}	កំពុងរក្សាទុក {percent}
+	Scale or rotate the moved area, then press {key}	ពង្រីក-បង្រួម ឬបង្វិលតំបន់ដែលបានផ្លាស់ទី រួចចុច {key}
 	Scale:	មាត្រដ្ឋាន
 	Search settings…	ស្វែងរកការកំណត់…
 	Select the crop presets to delete	ជ្រើសរើស the crop presets to delete
@@ -2433,21 +2433,21 @@ shape	Appearance	រូបរាង
 	Show Edge	បង្ហាញ Edge
 	Show Grid	បង្ហាញ ក្រឡាចត្រង្គ (Grid)
 	Show Original	បង្ហាញ Original
-	Slant	Slant
-	Smooth the curve values	Smooth the curve values
-	Snap to Origin	Snap to Origin
-	Solid	Solid
+	Slant	ភាពទ្រេត
+	Smooth the curve values	ធ្វើឱ្យតម្លៃខ្សែកោងរលោង
+	Snap to Origin	ភ្ជាប់ទៅចំណុចដើម
+	Solid	ពេញ
 	Targa Options	ជម្រើស Targa
-	Target:	Target:
+	Target:	គោលដៅ៖
 	The layer or its mask changed. Drag the mask onto the Trash again.	The layer or its mask changed. Drag the mask onto the Trash again
-	There is no crop size or ratio to save	There is no crop size or ratio to save
-	Top:	Top:
-	Transform On Drop	Transform On Drop
+	There is no crop size or ratio to save	គ្មានទំហំ ឬសមាមាត្រកាត់តម្រឹមដើម្បីរក្សាទុកទេ
+	Top:	លើ៖
+	Transform On Drop	បំលែងទំហំពេលទម្លាក់ចូល
 	Use Previous Layer to Create Clipping Mask	របាំង Use Previous Layer to Create Clipping
-	Vanishing Point is not active	Vanishing Point is not active
-	Vanishing Point: click four corners to create a plane	Vanishing Point: click four corners to create a plane
+	Vanishing Point is not active	Vanishing Point មិនទាន់បានបើកទេ
+	Vanishing Point: click four corners to create a plane	Vanishing Point៖ ចុចជ្រុងទាំង ៤ ដើម្បីបង្កើតផ្ទៃប្លង់
 	W	W
-	{n} of {max} sample points	{n} of {max} sample points
+	{n} of {max} sample points	{n} ក្នុងចំណោម {max} ចំណុចគំរូ
 	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} x {h} {unit} ({ppi} ppi)
 @plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	បាននាំចេញ {n} បន្ទះពណ៌ទៅកាន់ {file}
 @plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	បាននាំចូល {n} ជក់ពី {group}
@@ -2463,24 +2463,24 @@ shape	Appearance	រូបរាង
 @plural	{n} step|{n} steps	{n} ជំហាន
 @plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} ការព្រមានការកំណត់ជក់បន្ថែមទៀត)
 @plural	{what} with {n} warning|{what} with {n} warnings	{what} ដែលមានការព្រមាន {n}
-	(coming soon)	(coming soon)
-	Add beauty precomp from the AOVs	Add beauty precomp from the AOVs
+	(coming soon)	(នឹងមកដល់ឆាប់ៗ)
+	Add beauty precomp from the AOVs	បន្ថែម beauty precomp ពី AOVs
 	Show in Explorer	បង្ហាញ in Explorer
 	Show in Folder	បង្ហាញ in Folder
 	Delete and Fill Selection	លុប and Fill Selection
-	Transform Again on a Copy	Transform Again on a Copy
+	Transform Again on a Copy	បំលែងម្តងទៀតលើច្បាប់ចម្លង
 	General…	ទូទៅ…
-	Camera Raw…	Camera Raw…
+	Camera Raw…	Camera RAW…
 	Integrations…	ការតភ្ជាប់ប្រព័ន្ធ…
-	Stamp Visible	Stamp Visible
+	Stamp Visible	បូកបញ្ចូលស្រទាប់ដែលមើលឃើញ
 	Select Layer Above	ជ្រើសរើស Layer Above
 	Select Layer Below	ជ្រើសរើស Layer Below
 	Select Top Layer	ជ្រើសរើស ស្រទាប់ Top
 	Select Bottom Layer	ជ្រើសរើស ស្រទាប់ Bottom
-	Add Layer Above to Selection	Add Layer Above to Selection
-	Add Layer Below to Selection	Add Layer Below to Selection
-	Stamp Down	Stamp Down
-	Output	Output
+	Add Layer Above to Selection	បន្ថែមស្រទាប់ខាងលើទៅការជ្រើសរើស
+	Add Layer Below to Selection	បន្ថែមស្រទាប់ខាងក្រោមទៅការជ្រើសរើស
+	Stamp Down	បូកចុះក្រោម
+	Output	លទ្ធផល
 	80%	80%
 	85%	85%
 	90%	90%
@@ -2489,185 +2489,185 @@ shape	Appearance	រូបរាង
 	Breeze dark	Breeze dark
 	Breeze light	Breeze light
 @id	select.all	ជ្រើសរើសទាំងអស់
-	Basic	Basic
-	Brush Preset picker	Brush Preset picker
+	Basic	មូលដ្ឋាន
+	Brush Preset picker	កម្មវិធីជ្រើសរើសការកំណត់ជក់
 	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}
-	To drop files, start PhotoCraft under XWayland: `{command}`	To drop files, start PhotoCraft under XWayland: `{command}`
+	To drop files, start PhotoCraft under XWayland: `{command}`	ទៅ ទម្លាក់ ឯកសារ, ចាប់ផ្តើម PhotoCraft under XWayland: `{command}`
 	Or set Preferences › Performance › Linux display server to X11: PhotoCraft then always starts under XWayland.	Or set Preferences › Performance › Linux display server to X11: PhotoCraft then always starts under XWayland
-	Kerning	Kerning
-	Layout	Layout
-	Metrics	Metrics
-	Optical	Optical
+	Kerning	គម្លាតចន្លោះអក្សរ (Kerning)
+	Layout	ប្លង់
+	Metrics	មាត្រដ្ឋានពុម្ពអក្សរ (Metrics)
+	Optical	តម្រឹមតាមភ្នែក (Optical)
 	PSD	PSD
-	Quick Actions	Quick Actions
+	Quick Actions	សកម្មភាពរហ័ស
 	Remove	ដកចេញ
 	Remove Background	លុបផ្ទៃខាងក្រោយ
 	Remove Tool	ឧបករណ៍លុប (Remove Tool)
-	Keyboard shortcuts imported	Keyboard shortcuts imported
+	Keyboard shortcuts imported	បាននាំចូលផ្លូវកាត់ក្តារចុចរួចរាល់
 	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this
-	Set additional smoothing options	Set additional smoothing options
+	Set additional smoothing options	កំណត់ជម្រើសភាពរលោងបន្ថែម
 	Show Guides	បង្ហាញ បន្ទាត់ណែនាំ (Guides)
-	Switch theme	Switch theme
-	Command	Command
-	Adjustment layers have nothing to transform	Adjustment layers have nothing to transform
+	Switch theme	ប្តូររចនាប័ទ្មពណ៌ (Theme)
+	Command	ពាក្យបញ្ជា
+	Adjustment layers have nothing to transform	ស្រទាប់កែពណ៌គ្មានអ្វីសម្រាប់បំលែងទំហំទេ
 	Android 1080p	Android 1080p
 	Apple Watch 45mm	Apple Watch 45mm
-	Bold	Bold
-	Comic Book	Comic Book
-	Conform	Conform
-	Content-Aware Fill needs a selection on a pixel layer	Content-Aware Fill needs a selection on a pixel layer
-	Could not transform: the layer is empty	Could not transform: the layer is empty
-	Could not use Perspective Warp: the layer is empty	Could not use Perspective Warp: the layer is empty
-	Could not use Puppet Warp: no opaque pixels	Could not use Puppet Warp: no opaque pixels
-	Could not use Puppet Warp: the layer is empty	Could not use Puppet Warp: the layer is empty
-	Crosswise	Crosswise
+	Bold	ដិត (Bold)
+	Comic Book	សៀវភៅកំប្លែង
+	Conform	សម្របតាម
+	Content-Aware Fill needs a selection on a pixel layer	Content-Aware Fill ត្រូវការការជ្រើសរើសលើស្រទាប់រូបភាព
+	Could not transform: the layer is empty	មិនអាចបំលែងទំហំបានទេ៖ ស្រទាប់នេះទទេ
+	Could not use Perspective Warp: the layer is empty	មិនអាចប្រើ Perspective Warp បានទេ៖ ស្រទាប់នេះទទេ
+	Could not use Puppet Warp: no opaque pixels	មិនអាចប្រើ Puppet Warp បានទេ៖ គ្មានភីកសែលដែលមើលឃើញ
+	Could not use Puppet Warp: the layer is empty	មិនអាចប្រើ Puppet Warp បានទេ៖ ស្រទាប់នេះទទេ
+	Crosswise	កាត់ទទឹង
 	Current Tool	ឧបករណ៍ បច្ចុប្បន្ន (Current Tool)
-	Default PhotoCraft Size	Default PhotoCraft Size
+	Default PhotoCraft Size	ទំហំលំនាំដើម AngkorPix
 	Delete Workspace	លុប កន្លែងធ្វើការ
-	Document Dimensions	Document Dimensions
+	Document Dimensions	ទំហំឯកសារ
 	Document Profile	ឯកសារ Profile ពណ៌
-	Document Sizes	Document Sizes
-	Efficiency	Efficiency
+	Document Sizes	ទំហំឯកសារ (Memory)
+	Efficiency	ប្រសិទ្ធភាព
 	Single Row Marquee Tool	ឧបករណ៍ Single Row Marquee (Single Row Marquee Tool)
 	Single Column Marquee Tool	ឧបករណ៍ Single Column Marquee (Single Column Marquee Tool)
 	Eraser	ជ័រលុប
-	ExtraBold	ExtraBold
-	ExtraLight	ExtraLight
+	ExtraBold	ដិតខ្លាំង (ExtraBold)
+	ExtraLight	ស្តើងខ្លាំង (ExtraLight)
 	Hard	រឹង
 	Horizontal Type Mask Tool	ឧបករណ៍របាំងអក្សរផ្ដេក
 	Vertical Type Mask Tool	ឧបករណ៍របាំងអក្សរបញ្ឈរ
-	Indexed	Indexed
+	Indexed	ពណ៌លិបិក្រម (Indexed)
 	Lab	Lab
-	Landscape, 10 x 8	Landscape, 10 x 8
-	Landscape, 6 x 4	Landscape, 6 x 4
-	Landscape, 7 x 5	Landscape, 7 x 5
-	Lasso	Lasso
-	Layer Count	Layer Count
-	Legal	Legal
-	Letter	Letter
+	Landscape, 10 x 8	បណ្តោយ, 10 x 8
+	Landscape, 6 x 4	បណ្តោយ, 6 x 4
+	Landscape, 7 x 5	បណ្តោយ, 7 x 5
+	Lasso	ខ្សែចង (Lasso)
+	Layer Count	ចំនួនស្រទាប់
+	Legal	ក្រដាស Legal
+	Letter	ក្រដាស Letter
 	Lorem Ipsum	Lorem Ipsum
-	Marquee	Marquee
-	Measurement Scale	Measurement Scale
-	Measurement Scale Marker	Measurement Scale Marker
+	Marquee	ប្រអប់ជ្រើសរើស (Marquee)
+	Measurement Scale	មាត្រដ្ឋានវាស់វែង
+	Measurement Scale Marker	សញ្ញាមាត្រដ្ឋានវាស់វែង
 	Could not use the move tool because the layer is locked.	Could not use the move tool because the layer is locked
 	Could not complete the Free Transform command because the layer is locked.	Could not complete the Free Transform command because the layer is locked
-	My Brushes	My Brushes
-	Neutrals	Neutrals
+	My Brushes	ជក់របស់ខ្ញុំ
+	Neutrals	ពណ៌អព្យាក្រឹត
 	New Workspace	បង្កើត កន្លែងធ្វើការ ថ្មី
-	Original Ratio	Original Ratio
-	Paints from the document's opening state	Paints from the document's opening state
+	Original Ratio	សមាមាត្រដើម
+	Paints from the document's opening state	គូសយករូបភាពពីស្ថានភាពដើមពេលបើកឯកសារ
 	Add Anchor Point Tool	ឧបករណ៍បន្ថែមចំណុចយុថ្កា (Add Anchor)
 	Delete Anchor Point Tool	ឧបករណ៍លុបចំណុចយុថ្កា (Delete Anchor)
-	Pixel Replacement	Pixel Replacement
-	Portrait, 4 x 6	Portrait, 4 x 6
-	Portrait, 5 x 7	Portrait, 5 x 7
-	Postcard	Postcard
-	Poster	Poster
+	Pixel Replacement	ការជំនួសភីកសែល
+	Portrait, 4 x 6	បញ្ឈរ, 4 x 6
+	Portrait, 5 x 7	បញ្ឈរ, 5 x 7
+	Postcard	កាតប៉ុស្តាល់
+	Poster	ផ្ទាំងផ្សព្វផ្សាយ (Poster)
 	Pro (Dark)	Pro (Dark)
 	Pro (Light)	Pro (Light)
 	Pro (Light Gray)	Pro (Light Gray)
 	Pro (Medium Gray)	Pro (Medium Gray)
 	Rasterize Layer	បម្លែងស្រទាប់ជាភីកសែល
 	Rasterize Layers	បម្លែង ស្រទាប់ ជាភីកសែល
-	Ratio	Ratio
+	Ratio	សមាមាត្រ
 	Save Pixel Aspect Ratio	រក្សាទុក Pixel Aspect Ratio
-	Scratch Sizes	Scratch Sizes
+	Scratch Sizes	ទំហំ Scratch Disk
 	Select Data Points	ជ្រើសរើស Data Points
-	SemiBold	SemiBold
+	SemiBold	ដិតល្មម (SemiBold)
 	Show Extras Options	បង្ហាញ ជម្រើស Extras
-	Smart Filters	Smart Filters
+	Smart Filters	តម្រងឆ្លាតវៃ (Smart Filters)
 	Soft	ស្រទន់
-	Source: set	Source: set
-	Square, 12 x 12	Square, 12 x 12
-	Square, 5 x 5	Square, 5 x 5
+	Source: set	ប្រភព៖ បានកំណត់
+	Square, 12 x 12	ការ៉េ, 12 x 12
+	Square, 5 x 5	ការ៉េ, 5 x 5
 	Studio (Dark)	Studio (Dark)
 	Studio (Light)	Studio (Light)
-	Tabloid	Tabloid
-	Text Replacement	Text Replacement
-	Thin	Thin
-	Web Large	Web Large
-	Web Minimum	Web Minimum
-	Web Most Common	Web Most Common
-	WebP (lossless)	WebP (lossless)
-	Frame {current} / {total}	Frame {current} / {total}
+	Tabloid	ក្រដាស Tabloid
+	Text Replacement	ការជំនួសអក្សរ
+	Thin	ស្តើងបំផុត (Thin)
+	Web Large	វិប ទំហំធំ
+	Web Minimum	វិប ទំហំតូចបំផុត
+	Web Most Common	វិប ទំហំពេញនិយម
+	WebP (lossless)	WebP (គុណភាពដើម)
+	Frame {current} / {total}	ស៊ុមទី {current} / {total}
 	Adobe	Adobe
 	Adobe rgb	Adobe rgb
-	Allow agent control	Allow agent control
-	Allow scripts to connect	Allow scripts to connect
-	Always create smart objects when placing	Always create smart objects when placing
-	Animated zoom	Animated zoom
+	Allow agent control	អនុញ្ញាតឱ្យភ្នាក់ងារ AI គ្រប់គ្រង
+	Allow scripts to connect	អនុញ្ញាតឱ្យស្គ្រីបតភ្ជាប់
+	Always create smart objects when placing	បង្កើត Smart Object ជានិច្ចពេលដាក់រូបចូល
+	Animated zoom	ពង្រីក-បង្រួមដោយរលូន
 	Apply auto tone	អនុវត្ត auto tone
-	Auto collapse icon panels	Auto collapse icon panels
-	Auto show hidden panels	Auto show hidden panels
+	Auto collapse icon panels	បត់ផ្ទាំងអាយខុនដោយស្វ័យប្រវត្តិ
+	Auto show hidden panels	ស្វ័យប្រវត្តិ បង្ហាញ hidden ផ្ទាំង
 	Beep when done	Beep when done
-	Bit depth	Bit depth
+	Bit depth	Bit ជម្រៅ
 	Brush preview color	ជក់ មើលជាមុន ពណ៌
-	Cache levels	Cache levels
+	Cache levels	Cache កម្រិត
 	Show canvas dots	បង្ហាញចំណុចអុចលើផ្ទៃក្រណាត់
 	Clip thumbnails to layer bounds	កាត់តម្រឹមរូបតូចៗតាមទំហំស្រទាប់
-	Clip Thumbnails to Layer Bounds	Clip Thumbnails to Layer Bounds
-	Color picker	Color picker
-	Color space	Color space
-	Column width	Column width
-	Control port	Control port
-	Disks	Disks
-	Display p3	Display p3
-	Double click layer mask launches select and mask	Double click layer mask launches select and mask
+	Clip Thumbnails to Layer Bounds	កាត់ភ្ជាប់ Thumbnails ទៅ ស្រទាប់ Bounds
+	Color picker	ពណ៌ ឧបករណ៍ជ្រើសពណ៌
+	Color space	ពណ៌ ចន្លោះ
+	Column width	ជួរឈរ ទទឹង
+	Control port	ការគ្រប់គ្រង port
+	Disks	ថាស
+	Display p3	ការបង្ហាញ p3
+	Double click layer mask launches select and mask	ទ្វេដង ចុច ស្រទាប់ របាំង launches ជ្រើសរើស and របាំង
 	Dynamic color sliders	របាររំកិលពណ៌ឌីណាមិក
 	East asian	East asian
 	Effect cache mb	Effect cache mb
 	Enable flick panning	Enable flick panning
-	Enable floating document window docking	Enable floating document window docking
-	Enable narrow options bar	Enable narrow options bar
+	Enable floating document window docking	បើក floating ឯកសារ បង្អួច docking
+	Enable narrow options bar	បើក narrow ជម្រើស bar
 	Export clipboard	នាំចេញ clipboard
-	Extra large	Extra large
-	Fill new type layers with placeholder	Fill new type layers with placeholder
+	Extra large	Extra ធំ
+	Fill new type layers with placeholder	បំពេញ ថ្មី អក្សរ ស្រទាប់ with placeholder
 	Font preview	ពុម្ពអក្សរ មើលជាមុន
-	Generator enabled	Generator enabled
+	Generator enabled	Generator បានបើក
 	Glossy	Glossy
 	Gutter	Gutter
 	Ignore exif profile tag	Ignore exif profile tag
-	Image previews	Image previews
-	Large tabs	Large tabs
+	Image previews	រូបភាព previews
+	Large tabs	ធំ tabs
 	Legacy compositing	Legacy compositing
 	Lowercase extension	Lowercase extension
 	Maximize psd compatibility	Maximize psd compatibility
-	Low resolution previews	Low resolution previews
+	Low resolution previews	ទាប គុណភាពបង្ហាញ previews
 	Missing glyph protection	Missing glyph protection
 	Modern	Modern
 	Open as smart object	បើក as smart object
 	Open in camera raw	បើក in camera raw
 	Open documents as tabs	បើក documents as tabs
-	Print resolution	Print resolution
-	Pro light	Pro light
-	Pro light gray	Pro light gray
+	Print resolution	បោះពុម្ព គុណភាពបង្ហាញ
+	Pro light	Pro ពន្លឺ
+	Pro light gray	Pro ពន្លឺ ប្រផេះ
 	Pro photo	Pro photo
 	Recent fonts	ពុម្ពអក្សរប្រើថ្មីៗ
-	Resize image during place	Resize image during place
-	Rotate view with trackpad	Rotate view with trackpad
+	Resize image during place	ប្តូរទំហំ រូបភាព during ដាក់ចូល
+	Rotate view with trackpad	បង្វិល ទិដ្ឋភាព ជាមួយ trackpad
 	Save in background	រក្សាទុក in background
 	Screen	បំភ្លឺ (Screen)
-	Screen resolution	Screen resolution
+	Screen resolution	អេក្រង់ គុណភាពបង្ហាញ
 	Scrubby slider acceleration	Scrubby slider acceleration
-	Sharpen for	Sharpen for
+	Sharpen for	បង្កើនភាពច្បាស់ for
 	Show extension panels	បង្ហាញ extension panels
 	Show font names in english	បង្ហាញ font names in english
 	Show highlight on rollover	បង្ហាញ highlight on rollover
 	Show transformation values	បង្ហាញ transformation values
-	Smart quotes	Smart quotes
+	Smart quotes	ឆ្លាតវៃ quotes
 	Adwaita	Adwaita
-	Adwaita dark	Adwaita dark
-	System	System
-	Text engine	Text engine
-	Touch gestures	Touch gestures
-	Type units	Type units
-	Use esc to commit	Use esc to commit
-	Use gpu	Use gpu
-	Vary round brush hardness on hud	Vary round brush hardness on hud
+	Adwaita dark	Adwaita ងងឹត
+	System	ប្រព័ន្ធ
+	Text engine	អក្សរ engine
+	Touch gestures	ប៉ះ gestures
+	Type units	អក្សរ ឯកតា
+	Use esc to commit	ប្រើ esc ទៅ បញ្ជាក់
+	Use gpu	ប្រើ GPU
+	Vary round brush hardness on hud	Vary មូល ជក់ ភាពរឹង បើក hud
 	World ready	World ready
-	Zoom clicked point to center	Zoom clicked point to center
+	Zoom clicked point to center	ពង្រីក-បង្រួម clicked ចំណុច to កណ្តាល
 	Zoom resizes windows	Zoom resizes windows
-	Zoom with trackpad pinch	Zoom with trackpad pinch
+	Zoom with trackpad pinch	ពង្រីក-បង្រួម ជាមួយ trackpad pinch
 	Pass Through	Pass Through
 	Dissolve	រលាយ
 	Darker Color	ពណ៌ងងឹតជាង (Darker Color)
@@ -2683,30 +2683,30 @@ shape	Appearance	រូបរាង
 	Create new brush from the current settings	បង្កើត new brush from the current settings
 	Delete brush	លុប ជក់
 	Import Brushes… (.abr)	នាំចូល Brushes… (.abr)
-	System Info	System Info
+	System Info	ប្រព័ន្ធ Info
 	Reset GPU Backend	កំណត់ ផ្នែកខាងក្រោយ GPU ឡើងវិញ
 	Create Warped Text	បង្កើត Warped Text
-	Rasterize Smart Object	Rasterize Smart Object
-	Rasterize Fill Content	Rasterize Fill Content
+	Rasterize Smart Object	បំប្លែងជាភីកសែល ឆ្លាតវៃ Object
+	Rasterize Fill Content	បំប្លែងជាភីកសែល បំពេញ Content
 	Rasterize Layer Style	បម្លែងរចនាប័ទ្មស្រទាប់ជាភីកសែល
 	Toggle the Brush Settings panel  (F5)	បិទ/បើក the Brush Settings panel  (F5)
 	Create new brush preset from the current settings	បង្កើត new brush preset from the current settings
-	Brush Settings…  (F5): every option of this brush	Brush Settings…  (F5): every option of this brush
+	Brush Settings…  (F5): every option of this brush	ជក់ ការកំណត់…  (F5): រៀងរាល់ ជម្រើស of this ជក់
 	Color Replacement Tool	ឧបករណ៍ Color Replacement (Color Replacement Tool)
-	Color Replacement	Color Replacement
+	Color Replacement	ពណ៌ Replacement
 	Horizontal type	ផ្ដេក អក្សរ
 	Vertical type	បញ្ឈរ អក្សរ
 	GPU backend	GPU backend
 	Linux display server	Linux display server
 	X11	X11
-	Rendering mode	Rendering mode
+	Rendering mode	Rendering របៀប
 	Apply At Canvas Bounds	អនុវត្ត At Canvas Bounds
 	Could not open	Could not open
 	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: the path is not valid Unicode; rename the file and open it again
 	Foreground Color	ពណ៌ Foreground
 	Color…	ពណ៌…
-	50% Gray	50% Gray
-	Color Adaptation	Color Adaptation
+	50% Gray	50% ប្រផេះ
+	Color Adaptation	ពណ៌ Adaptation
 	Cone	Cone
 	Cone (Inverted)	Cone (Inverted)
 	Domed	Domed
@@ -2715,13 +2715,13 @@ shape	Appearance	រូបរាង
 	Gaussian	Gaussian
 	Ring	Ring
 	Red Eye Tool	ឧបករណ៍លុបភ្នែកក្រហម (Red Eye Tool)
-	Red Eye	Red Eye
-	Black Matte	Black Matte
-	White Matte	White Matte
+	Red Eye	ក្រហម Eye
+	Black Matte	ខ្មៅ Matte
+	White Matte	ស Matte
 	Seafoam	Seafoam
 	Indigo	Indigo
 	Fuchsia	Fuchsia
-	Violet	Violet
+	Violet	ស្វាយ
 fontWeight	Thin	ស្តើង (Thin)
 fontWeight	ExtraLight	ស្តើងខ្លាំង (ExtraLight)
 fontWeight	Light	ស្រាល (Light)
@@ -2733,34 +2733,34 @@ fontWeight	ExtraBold	ដិតខ្លាំង (ExtraBold)
 fontWeight	Black	ខ្មៅដិត (Black)
 fontWeight	Italic	ទ្រេត (Italic)
 	Rotate View Tool	ឧបករណ៍បង្វិលទិដ្ឋភាព (Rotate View)
-	Drag around the centre to rotate the view  ·  Shift constrains to 15°	Drag around the centre to rotate the view  ·  Shift constrains to 15°
-	Transparency Threshold	Transparency Threshold
-	Opacity Threshold	Opacity Threshold
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	អូស around the centre ទៅ បង្វិល the ទិដ្ឋភាព  ·  រំកិល constrains ទៅ 15°
+	Transparency Threshold	ភាពថ្លា កម្រិតកំណត់
+	Opacity Threshold	ភាពស្រអាប់ កម្រិតកំណត់
 	Rasterize svg groups deeper than	Rasterize svg groups deeper than
 	Rule of Thirds	Rule of Thirds
 	Triangle	Triangle
-	Golden Ratio	Golden Ratio
+	Golden Ratio	Golden សមាមាត្រ
 	Golden Spiral	Golden Spiral
-	Auto Show Overlay	Auto Show Overlay
-	Always Show Overlay	Always Show Overlay
-	Never Show Overlay	Never Show Overlay
+	Auto Show Overlay	ស្វ័យប្រវត្តិ បង្ហាញ ជាន់លើ
+	Always Show Overlay	Always បង្ហាញ ជាន់លើ
+	Never Show Overlay	Never បង្ហាញ ជាន់លើ
 	Auto Hide Notifications	លាក់ការជូនដំណឹងស្វ័យប្រវត្តិ
 	Notification Duration (seconds)	ថិរវេលាជូនដំណឹង (វិនាទី)
 	Bundle Arrow-Key Nudges	បូកបញ្ចូលការរំកិលដោយព្រួញ
 	Nudge Bundle Pause (ms)	រយៈពេលផ្អាកការរំកិល (ms)
 	Dark Theme	ស្បែកងងឹត
 	Light Theme	ស្បែកភ្លឺ
-	Pro Medium	Pro Medium
-	Studio Light	Studio Light
-	Color Picker (Solid Color)	Color Picker (Solid Color)
-	Color Picker (Crop Shield Color)	Color Picker (Crop Shield Color)
+	Pro Medium	Pro មធ្យម
+	Studio Light	Studio ពន្លឺ
+	Color Picker (Solid Color)	ពណ៌ ឧបករណ៍ជ្រើសពណ៌ (ពេញ ពណ៌)
+	Color Picker (Crop Shield Color)	ពណ៌ ឧបករណ៍ជ្រើសពណ៌ (កាត់តម្រឹម Shield ពណ៌)
 	Create Rectangle	បង្កើត Rectangle
 	Create Ellipse	បង្កើត Ellipse
 	Create Triangle	បង្កើត Triangle
 	Create Polygon	បង្កើត Polygon
-	Pressure curve	Pressure curve
+	Pressure curve	សម្ពាធ ខ្សែកោង
 	Some brush presets could not be loaded	Some brush presets could not be loaded
-	Retry saving presets	Retry saving presets
+	Retry saving presets	សាកល្បងម្តងទៀត កំពុងរក្សាទុក ការកំណត់ស្រាប់
 	Brush preset changes are not saved: {error}	Brush preset changes are not saved: {error}
 	Keep this tab open to retain your brushes.	Keep this tab open to retain your brushes
 	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them
@@ -2769,17 +2769,17 @@ fontWeight	Italic	ទ្រេត (Italic)
 	Glow	ពន្លឺចាំង
 	Negation	Negation
 	XOR	XOR
-	Color Burn (Paint.NET)	Color Burn (Paint.NET)
-	Color Dodge (Paint.NET)	Color Dodge (Paint.NET)
-	Dashed	Dashed
+	Color Burn (Paint.NET)	ពណ៌ Burn (គូសពណ៌.NET)
+	Color Dodge (Paint.NET)	ពណ៌ Dodge (គូសពណ៌.NET)
+	Dashed	ដាច់ៗ
 	Dotted	Dotted
 	Butt / Flat	Butt / Flat
 	Miter	Miter
-	Round	Round
-	Bevel	Bevel
+	Round	មូល
+	Bevel	គែមលៀន
 	Dash	Dash
 	Gap	Gap
-	{mode} Color · {bits} bit	{mode} Color · {bits} bit
+	{mode} Color · {bits} bit	{mode} ពណ៌ · {bits} bit
 	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels
 	Camera Data	Camera Data
 cameraData	Make	ក្រុមហ៊ុនផលិត
@@ -2798,20 +2798,20 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Curvature Pen Tool	ឧបករណ៍ប៊ិចគូសខ្សែរាងកោង (Curvature Pen)
 	32-bit Preview Options	ជម្រើស 32-bit Preview
 	3D	3D
-	Accented Edges	Accented Edges
+	Accented Edges	Accented គែម
 	Accurate	Accurate
 	Adaptive Wide Angle	Adaptive Wide Angle
-	Add Noise	Add Noise
-	Add to	Add to
+	Add Noise	បន្ថែម គ្រាប់រំខាន
+	Add to	បន្ថែម ទៅ
 	Adjust Interval For Loops	Adjust Interval For Loops
 	Adjustment Properties	Adjustment Properties
 	Adobe RGB (1998)	Adobe RGB (1998)
-	Alpha	Alpha
+	Alpha	អាល់ហ្វា
 	Alternative	Alternative
 	Ambience	Ambience
 	Ambient	Ambient
-	Amplitude Max	Amplitude Max
-	Amplitude Min	Amplitude Min
+	Amplitude Max	Amplitude អតិបរមា
+	Amplitude Min	Amplitude អប្បបរមា
 	Angled Strokes	បន្ទាត់គូសទ្រេត
 	Anisotropic	Anisotropic
 	Aperture	Aperture
@@ -2819,47 +2819,47 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Apply Image	អនុវត្ត រូបភាព
 	Apply Layer Comp	អនុវត្ត Layer Comp
 	Arbitrary	Arbitrary
-	Area	Area
-	Around Center	Around Center
+	Area	តំបន់
+	Around Center	Around កណ្តាល
 	Arrangement	Arrangement
-	Artboard from Group	Artboard from Group
-	Artboard from Layers	Artboard from Layers
+	Artboard from Group	ផ្ទាំង Artboard from ក្រុម
+	Artboard from Layers	ផ្ទាំង Artboard from ស្រទាប់
 	Artist	Artist
 	Artistic	Artistic
-	Assign Profile	Assign Profile
+	Assign Profile	Assign ប្រវត្តិរូបពណ៌
 	At	At
 	Author	Author
 	Auto Scale	ស្វ័យប្រវត្តិ មាត្រដ្ឋាន
-	Auto-Align Layers	Auto-Align Layers
-	Auto-Blend Layers	Auto-Blend Layers
-	Background Level	Background Level
+	Auto-Align Layers	ស្វ័យប្រវត្តិ-តម្រឹម ស្រទាប់
+	Auto-Blend Layers	ស្វ័យប្រវត្តិ-លាយពណ៌ ស្រទាប់
+	Background Level	ផ្ទៃខាងក្រោយ កម្រិត
 	Bamboo	Bamboo
 	Bas Relief	Bas Relief
 	Base Tree Type	Base Tree Type
-	Baseline Shift	Baseline Shift
+	Baseline Shift	Baseline រំកិល
 	Batch	Batch
 	Berries	Berries
 	Best	Best
 	Black Clip	ខ្មៅ ឃ្លីប
-	Black Intensity	Black Intensity
+	Black Intensity	ខ្មៅ Intensity
 	Blade Curvature	Blade Curvature
 	Blast	Blast
 	Bleach Bypass	Bleach Bypass
-	Blend	Blend
+	Blend	លាយពណ៌
 	Blocks	Blocks
 	Blue Yellow	ខៀវ លឿង
-	Blur Angle	Blur Angle
-	Bold Italic	Bold Italic
-	Border	Border
-	Border Thickness	Border Thickness
-	Box Blur	Box Blur
+	Blur Angle	ព្រិល មុំ
+	Bold Italic	ដិត ទ្រេត
+	Border	ស៊ុម
+	Border Thickness	ស៊ុម Thickness
+	Box Blur	Box ព្រិល
 	Branches Color	ពណ៌ Branches
-	Branches Height	Branches Height
+	Branches Height	Branches កម្ពស់
 	Branches Thickness	Branches Thickness
 	Brick	Brick
-	Bristle Detail	Bristle Detail
+	Bristle Detail	Bristle ព័ត៌មានលម្អិត
 	Browse	Browse
-	Brush Detail	Brush Detail
+	Brush Detail	ជក់ ព័ត៌មានលម្អិត
 	Brush Size	ជក់ ទំហំ
 	Brush Strokes	បន្ទាត់គូសជក់ (Brush Strokes)
 	Brush Type	ជក់ អក្សរ
@@ -2868,41 +2868,41 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Calculations	Calculations
 	Camera Calibration	Camera Calibration
 	Camera Raw Filter	តម្រង Camera Raw
-	Candle Light	Candle Light
+	Candle Light	Candle ពន្លឺ
 	Canvas Size	Canvas ទំហំ
 	Caption	Caption
 	Category	Category
-	Cell Size	Cell Size
-	Center X	Center X
-	Center Y	Center Y
+	Cell Size	Cell ទំហំ
+	Center X	កណ្តាល X
+	Center Y	កណ្តាល Y
 	Chalk & Charcoal	Chalk & Charcoal
-	Chalk Area	Chalk Area
+	Chalk Area	Chalk តំបន់
 	Channel	ឆានែល
-	Channel1	Channel1
-	Channel2	Channel2
-	Channel3	Channel3
-	Channel4	Channel4
+	Channel1	ឆានែល1
+	Channel2	ឆានែល2
+	Channel3	ឆានែល3
+	Channel4	ឆានែល4
 	Charcoal	Charcoal
-	Charcoal Area	Charcoal Area
+	Charcoal Area	Charcoal តំបន់
 	Charcoal Thickness	Charcoal Thickness
 	Chrome	Chrome
 	Circle	Circle
 	Circularity	Circularity
 	Cleanliness	Cleanliness
 	Clear Amount	សម្អាត Amount
-	Clipping Path	Clipping Path
+	Clipping Path	Clipping ខ្សែបន្ទាត់
 	Clone	Clone
-	Clone Stamp	Clone Stamp
+	Clone Stamp	Clone បោះត្រា
 	Clumped	Clumped
 	Coarse Dots	Coarse Dots
-	Color Decontaminate	Color Decontaminate
-	Color Halftone	Color Halftone
+	Color Decontaminate	ពណ៌ Decontaminate
+	Color Halftone	ពណ៌ Halftone
 	Color Lookup Tables	Color Lookup Tables
 	Color Profile	ពណ៌ Profile ពណ៌
-	Color Range	Color Range
-	Color Table	Color Table
-	Color indicates	Color indicates
-	Colored Pencil	Colored Pencil
+	Color Range	ពណ៌ ជួរ
+	Color Table	ពណ៌ Table
+	Color indicates	ពណ៌ indicates
+	Colored Pencil	Colored ខ្មៅដៃ
 	Compatibility	Compatibility
 	Compose	Compose
 	Condensed	Condensed
@@ -2924,9 +2924,9 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Correct C A	Correct C A
 	Correct Distortion	Correct Distortion
 	Correct Vignette	Correct Vignette
-	Crack Brightness	Crack Brightness
-	Crack Depth	Crack Depth
-	Crack Spacing	Crack Spacing
+	Crack Brightness	Crack ពន្លឺ
+	Crack Depth	Crack ជម្រៅ
+	Crack Spacing	Crack គម្លាត
 	Craquelure	Craquelure
 	Create By	បង្កើត By
 	Cross	Cross
@@ -2934,48 +2934,48 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Crosshatch	Crosshatch
 	Crystallize	Crystallize
 	Current	បច្ចុប្បន្ន
-	Curve Darks	Curve Darks
-	Curve Highlights	Curve Highlights
-	Curve Lights	Curve Lights
+	Curve Darks	ខ្សែកោង Darks
+	Curve Highlights	ខ្សែកោង ពន្លឺខ្លាំង
+	Curve Lights	ខ្សែកោង Lights
 	Curve Shadows	ខ្សែកោង ស្រមោល
-	Curve Splits	Curve Splits
+	Curve Splits	ខ្សែកោង Splits
 	Custom Branch Color	ពណ៌ Custom Branch
 	Cutout	Cutout
 	Daisies	Daisies
-	Dark Intensity	Dark Intensity
-	Dark Rough	Dark Rough
+	Dark Intensity	ងងឹត Intensity
+	Dark Rough	ងងឹត Rough
 	Dark Strokes	បន្ទាត់គូសងងឹត
-	Darken Only	Darken Only
+	Darken Only	ងងឹត តែប៉ុណ្ណោះ
 	Darkness	Darkness
 	Data	Data
 	Date and Time	Date and Time
 	Day For Night	Day For Night
 	De-Interlace	De-Interlace
-	Deep Blue	Deep Blue
+	Deep Blue	Deep ខៀវ
 	Deep Emerald	Deep Emerald
-	Deep Red	Deep Red
-	Deep Yellow	Deep Yellow
-	Default Foreground and Background Colors	Default Foreground and Background Colors
-	Default Leaves	Default Leaves
+	Deep Red	Deep ក្រហម
+	Deep Yellow	Deep លឿង
+	Default Foreground and Background Colors	លំនាំដើម ពណ៌ខាងមុខ and ផ្ទៃខាងក្រោយ ពណ៌
+	Default Leaves	លំនាំដើម Leaves
 	Define Brush Preset	Preset Define Brush
-	Define Custom Shape	Define Custom Shape
-	Define Pattern	Define Pattern
+	Define Custom Shape	Define ផ្ទាល់ខ្លួន រូបរាង
+	Define Pattern	Define លំនាំ
 	Definition	Definition
 	Defringe	Defringe
-	Depth Map	Depth Map
+	Depth Map	ជម្រៅ ផែនទី
 	Depth Mode	Mode Depth
 	Diffuse	Diffuse
-	Diffuse Glow	Diffuse Glow
+	Diffuse Glow	Diffuse ពន្លឺភ្លឺ
 	Digits	Digits
-	Direction Balance	Direction Balance
+	Direction Balance	ទិសដៅ តុល្យភាព
 	Displace	Displace
 	Distortion	Distortion
 	Distribution	Distribution
 	Dodge	Dodge
 	Dot	Dot
-	Double Line	Double Line
+	Double Line	ទ្វេដង បន្ទាត់
 	Draft	Draft
-	Dry Brush	Dry Brush
+	Dry Brush	Dry ជក់
 	Duplicate	ចម្លងទ្វេដង
 	Duplicate Layer	ស្ទួនស្រទាប់ (Duplicate Layer)
 	Duplicate Layer Comp	ស្ទួន Layer Comp
@@ -2985,95 +2985,95 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Dust & Scratches	Dust & Scratches
 	Dynamics	Dynamics
 	EXIF	EXIF
-	Edge Brightness	Edge Brightness
-	Edge Extension	Edge Extension
-	Edge Fidelity	Edge Fidelity
-	Edge Intensity	Edge Intensity
-	Edge Only	Edge Only
-	Edge Simplicity	Edge Simplicity
-	Edge Thickness	Edge Thickness
-	Edge Width	Edge Width
+	Edge Brightness	គែម ពន្លឺ
+	Edge Extension	គែម Extension
+	Edge Fidelity	គែម Fidelity
+	Edge Intensity	គែម Intensity
+	Edge Only	គែម តែប៉ុណ្ណោះ
+	Edge Simplicity	គែម Simplicity
+	Edge Thickness	គែម Thickness
+	Edge Width	គែម ទទឹង
 	Elevation	Elevation
 	Eliminate	Eliminate
-	End X	End X
-	End Y	End Y
-	Enlarged	Enlarged
-	Errors	Errors
-	Even Fields	Even Fields
+	End X	ចុងបញ្ចប់ X
+	End Y	ចុងបញ្ចប់ Y
+	Enlarged	បានពង្រីក
+	Errors	កំហុស
+	Even Fields	ជួរគូ (Even Fields)
 	Export Contents	នាំចេញ Contents
 	Export Preferences	នាំចេញ ចំណូលចិត្ត
 	Extensions	ផ្នែកបន្ថែម
-	Extra Bold	Extra Bold
-	Extra Light	Extra Light
-	Extrude	Extrude
+	Extra Bold	ដិតខ្លាំង
+	Extra Light	ស្តើងខ្លាំង
+	Extrude	លៀនចេញ 3D (Extrude)
 	F	F
 	Faded Film	Faded Film
 	Fast	លឿន
-	Fiber Length	Fiber Length
+	Fiber Length	Fiber ប្រវែង
 	Fibers	Fibers
-	Field Blur	Field Blur
-	File Info	File Info
-	Film Grain	Film Grain
-	Filter Gallery	Filter Gallery
-	Fine	Fine
-	Fine Dots	Fine Dots
-	First Line Indent	First Line Indent
-	Fit Image	Fit Image
+	Field Blur	Field ព្រិល
+	File Info	ឯកសារ Info
+	Film Grain	Film គ្រាប់ហ្វីល
+	Filter Gallery	តម្រង Gallery
+	Fine	ម៉ដ្ឋ
+	Fine Dots	ម៉ដ្ឋ Dots
+	First Line Indent	ដំបូង បន្ទាត់ Indent
+	Fit Image	សមល្មម រូបភាព
 	Flame	Flame
 	Flame Bottom Alignment	Flame Bottom Alignment
-	Flame Lines	Flame Lines
-	Flame Shape	Flame Shape
-	Flame Style	Flame Style
-	Flame Type	Flame Type
+	Flame Lines	Flame បន្ទាត់
+	Flame Shape	Flame រូបរាង
+	Flame Style	Flame រចនាប័ទ្ម
+	Flame Type	Flame អក្សរ
 	Flash	Flash
 	Flat	Flat
 	Flat Shading	Flat Shading
 	Flower Color	ពណ៌ Flower
-	Focal Distance	Focal Distance
+	Focal Distance	Focal ចម្ងាយ
 	Focal Length35mm	Focal Length35mm
 	Focus	Focus
-	Focus Area	Focus Area
-	Foreground Level	Foreground Level
+	Focus Area	Focus តំបន់
+	Foreground Level	ពណ៌ខាងមុខ កម្រិត
 	Frame	គំនូសតាង (Frame)
 	Fresco	Fresco
-	From Left	From Left
-	From Right	From Right
+	From Left	ពី ឆ្វេង
+	From Right	ពី ស្តាំ
 	Frosted	Frosted
 	Fuzziness	Fuzziness
-	Gamma	Gamma
-	Gaussian Blur	Gaussian Blur
+	Gamma	ហ្គាម៉ា
+	Gaussian Blur	Gaussian ព្រិល
 	Generators	Generators
 	Generic	Generic
 	Glass	Glass
-	Global Light	Global Light
+	Global Light	សកល ពន្លឺ
 	Gloss	Gloss
-	Glow Amount	Glow Amount
-	Glow Brightness	Glow Brightness
+	Glow Amount	ពន្លឺភ្លឺ កម្រិត
+	Glow Brightness	ពន្លឺភ្លឺ ពន្លឺ
 	Glow Size	ពន្លឺចាំង ទំហំ
-	Glowing Edges	Glowing Edges
+	Glowing Edges	Glowing គែម
 	Glyph	Glyph
 	Good	Good
-	Grade Balance	Grade Balance
+	Grade Balance	Grade តុល្យភាព
 	Grade Blending	Grade Blending
-	Grade Global	Grade Global
-	Grade Highlights	Grade Highlights
-	Grade Midtones	Grade Midtones
-	Grade Shadows	Grade Shadows
-	Grain Amount	Grain Amount
-	Grain Roughness	Grain Roughness
-	Grain Size	Grain Size
-	Grain Type	Grain Type
+	Grade Global	Grade សកល
+	Grade Highlights	Grade ពន្លឺខ្លាំង
+	Grade Midtones	Grade ពណ៌កណ្តាល
+	Grade Shadows	Grade ស្រមោល
+	Grain Amount	គ្រាប់ហ្វីល កម្រិត
+	Grain Roughness	គ្រាប់ហ្វីល Roughness
+	Grain Size	គ្រាប់ហ្វីល ទំហំ
+	Grain Type	គ្រាប់ហ្វីល អក្សរ
 	Graininess	Graininess
 	Grainy Dots	Grainy Dots
-	Graphic Pen	Graphic Pen
+	Graphic Pen	Graphic ប៊ិច
 	Graphic and web	Graphic and web
-	Gray Value (Maximum)	Gray Value (Maximum)
-	Gray Value (Mean)	Gray Value (Mean)
-	Gray Value (Median)	Gray Value (Median)
-	Gray Value (Minimum)	Gray Value (Minimum)
-	Grout Width	Grout Width
+	Gray Value (Maximum)	ប្រផេះ តម្លៃ (អតិបរមា)
+	Gray Value (Mean)	ប្រផេះ តម្លៃ (Mean)
+	Gray Value (Median)	ប្រផេះ តម្លៃ (Median)
+	Gray Value (Minimum)	ប្រផេះ តម្លៃ (អប្បបរមា)
+	Grout Width	Grout ទទឹង
 	HDR Toning	HDR Toning
-	Halftone Pattern	Halftone Pattern
+	Halftone Pattern	Halftone លំនាំ
 	Hand	Hand
 	Heal	Heal
 	Healing	Healing
@@ -3081,39 +3081,39 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Heptagon	Heptagon
 	Hexagon	Hexagon
 	Hide	លាក់
-	High	High
-	High Pass	High Pass
+	High	ខ្ពស់
+	High Pass	ខ្ពស់ Pass
 	Highlight	ពន្លឺចាំង
-	Highlight Amount	Highlight Amount
-	Highlight Area	Highlight Area
-	Highlight Radius	Highlight Radius
-	Highlight Strength	Highlight Strength
-	Highlight Tone	Highlight Tone
+	Highlight Amount	ពន្លឺខ្លាំង កម្រិត
+	Highlight Area	ពន្លឺខ្លាំង តំបន់
+	Highlight Radius	ពន្លឺខ្លាំង កាំ
+	Highlight Strength	ពន្លឺខ្លាំង កម្លាំង
+	Highlight Tone	ពន្លឺខ្លាំង សម្លេងពណ៌
 	History Brush	ប្រវត្តិ ជក់
-	Horizontal Only	Horizontal Only
+	Horizontal Only	ផ្ដេក តែប៉ុណ្ណោះ
 	Hotspot	Hotspot
 	Hsb	Hsb
 	Hsl	Hsl
-	Hsl Hue	Hsl Hue
+	Hsl Hue	Hsl ពណ៌
 	Hsl Lum	Hsl Lum
 	Hsl Sat	Hsl Sat
 	ISO	ISO
-	ISO Speed	ISO Speed
-	Image Balance	Image Balance
-	Image Processor	Image Processor
+	ISO Speed	ISO ល្បឿន
+	Image Balance	រូបភាព តុល្យភាព
+	Image Processor	រូបភាព Processor
 	Import Brushes	នាំចូល ជក់
-	In	In
-	In Black	In Black
-	In White	In White
+	In	ក្នុង
+	In Black	ក្នុង ខ្មៅ
+	In White	ក្នុង ស
 	Infinite	Infinite
 	Ink Outlines	Ink Outlines
 	Input Mode	Mode Input
-	Integrated Density	Integrated Density
+	Integrated Density	Integrated ដង់ស៊ីតេ
 	Intensity	Intensity
 	Interpolation	Interpolation
 	Interpret Footage	Interpret Footage
 	Interval	Interval
-	Iris Blur	Iris Blur
+	Iris Blur	Iris ព្រិល
 	Ivy	Ivy
 	Jag	Jag
 	Justification	Justification
@@ -3121,81 +3121,81 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Kernel	Kernel
 	Keywords	Keywords
 	Label	Label
-	Layer Comp	Layer Comp
+	Layer Comp	ស្រទាប់ Comp
 	Layer Content Options	ជម្រើស Layer Content
-	Layer From Background	Layer From Background
-	Layer Properties	Layer Properties
+	Layer From Background	ស្រទាប់ From ផ្ទៃខាងក្រោយ
+	Layer Properties	ស្រទាប់ Properties
 	Leaf Color	ពណ៌ Leaf
-	Leaves Amount	Leaves Amount
+	Leaves Amount	Leaves កម្រិត
 	Leaves Color	ពណ៌ Leaves
-	Leaves Size	Leaves Size
-	Left Diagonal	Left Diagonal
+	Leaves Size	Leaves ទំហំ
+	Left Diagonal	ឆ្វេង Diagonal
 	Legacy	Legacy
-	Length	Length
+	Length	ប្រវែង
 	Lens	Lens
-	Lens Blur	Lens Blur
+	Lens Blur	Lens ព្រិល
 	Lens Correction	Lens Correction
 	Lens Flare	Lens Flare
-	Letter Spacing	Letter Spacing
-	Level Based	Level Based
+	Letter Spacing	Letter គម្លាត
+	Level Based	កម្រិត Based
 	Libraries	បណ្ណាល័យ
 	Ligature	Ligature
-	Light Dark Balance	Light Dark Balance
-	Light Direction	Light Direction
-	Light Intensity	Light Intensity
-	Light Rough	Light Rough
-	Light Source	Light Source
-	Light Type	Light Type
-	Light X	Light X
-	Light Y	Light Y
-	Light Z	Light Z
-	Lighten Grout	Lighten Grout
-	Lighten Only	Lighten Only
+	Light Dark Balance	ពន្លឺ ងងឹត តុល្យភាព
+	Light Direction	ពន្លឺ ទិសដៅ
+	Light Intensity	ពន្លឺ Intensity
+	Light Rough	ពន្លឺ Rough
+	Light Source	ពន្លឺ ប្រភព
+	Light Type	ពន្លឺ អក្សរ
+	Light X	ពន្លឺ X
+	Light Y	ពន្លឺ Y
+	Light Z	ពន្លឺ Z
+	Lighten Grout	ភ្លឺ Grout
+	Lighten Only	ភ្លឺ តែប៉ុណ្ណោះ
 	Lighting	Lighting
 	Lighting Effects	Effect ពន្លឺ (Lighting Effects)
 	Liquify	Liquify
-	List	List
-	Load Selection	Load Selection
+	List	បញ្ជី
+	Load Selection	ផ្ទុក ការជ្រើសរើស
 	Lock Layers	ចាក់សោ ស្រទាប់
-	Long Lines	Long Lines
+	Long Lines	វែង បន្ទាត់
 	Long Strokes	បន្ទាត់គូសវែង
 	Loop	Loop
-	Low	Low
+	Low	ទាប
 	Lower	Lower
 	Lum	Lum
 	Lut	Lut
 	Magnetic Lasso	Magnetic Lasso
 	Make	Make
 	Make Work Path	Make Work Path
-	Map Document	Map Document
+	Map Document	ផែនទី ឯកសារ
 	Map Layer	ស្រទាប់ Map
-	Map Path	Map Path
+	Map Path	ផែនទី ខ្សែបន្ទាត់
 	Mask	របាំង
 	Mask Incomplete Blocks	Mask Incomplete Blocks
 	Masked Areas	តំបន់របាំង
 	Match Color	ពណ៌ Match
-	Max Offset	Max Offset
-	Max Radius	Max Radius
+	Max Offset	អតិបរមា គម្លាត
+	Max Radius	អតិបរមា កាំ
 	Measure	Measure
-	Medium Dots	Medium Dots
-	Medium Lines	Medium Lines
+	Medium Dots	មធ្យម Dots
+	Medium Lines	មធ្យម បន្ទាត់
 	Medium Strokes	បន្ទាត់គូសប្រវែងមធ្យម
 	Metallic	Metallic
-	Method	Method
+	Method	វិធីសាស្ត្រ
 	Mezzotint	Mezzotint
 	Midtone	Midtone
-	Mono Contrast	Mono Contrast
+	Mono Contrast	Mono កម្រិតពណ៌
 	Monochromatic	Monochromatic
 	Mosaic	Mosaic
 	Mosaic Tiles	Mosaic Tiles
-	Motion Blur	Motion Blur
+	Motion Blur	Motion ព្រិល
 	Move Layer	ស្រទាប់ Move
 	Movie Prime	Movie Prime
-	Multiple Flames Along Path	Multiple Flames Along Path
-	Multiple Flames One Direction	Multiple Flames One Direction
-	Multiple Flames Path Directions	Multiple Flames Path Directions
-	Multiple Flames Various Length	Multiple Flames Various Length
-	Neon Glow	Neon Glow
+	Multiple Flames Along Path	ច្រើន Flames Along ខ្សែបន្ទាត់
+	Multiple Flames One Direction	ច្រើន Flames One ទិសដៅ
+	Multiple Flames Path Directions	ច្រើន Flames ខ្សែបន្ទាត់ Directions
+	Multiple Flames Various Length	ច្រើន Flames Various ប្រវែង
+	Neon Glow	Neon ពន្លឺភ្លឺ
 	Neutralize	Neutralize
 	New Channel	ឆានែល ថ្មី
 	New Group	បង្កើត ក្រុម ថ្មី
@@ -3207,49 +3207,49 @@ cameraData	Lens	កញ្ចក់ឡេន
 	New document	ឯកសារថ្មី
 	New document…     ⌘N	document…     ⌘N ថ្មី
 	Noise Color	ពណ៌ Noise
-	Noise Color Detail	Noise Color Detail
-	Noise Luminance	Noise Luminance
-	Noise Luminance Detail	Noise Luminance Detail
+	Noise Color Detail	គ្រាប់រំខាន ពណ៌ ព័ត៌មានលម្អិត
+	Noise Luminance	គ្រាប់រំខាន Luminance
+	Noise Luminance Detail	គ្រាប់រំខាន Luminance ព័ត៌មានលម្អិត
 	Note Paper	Note Paper
-	Number Of Levels	Number Of Levels
+	Number Of Levels	លេខ Of កម្រិត
 	Ocean Ripple	Ocean Ripple
 	Octagon	Octagon
-	Odd Fields	Odd Fields
-	Oil Paint	Oil Paint
+	Odd Fields	ជួរសេស (Odd Fields)
+	Oil Paint	Oil គូសពណ៌
 	One Flame Along Path	One Flame Along Path
 	Open As	បើក As
-	Opening	Opening
+	Opening	កំពុងបើក
 	Operation	Operation
 	Out	Out
-	Out Black	Out Black
-	Out From Center	Out From Center
-	Out White	Out White
+	Out Black	Out ខ្មៅ
+	Out From Center	Out ពី កណ្តាល
+	Out White	Out ស
 	Oval	Oval
-	Overlay Edge	Overlay Edge
+	Overlay Edge	ជាន់លើ គែម
 	Package	Package
-	Paint Daubs	Paint Daubs
+	Paint Daubs	គូសពណ៌ Daubs
 	Palette Knife	Palette Knife
-	Paper Brightness	Paper Brightness
+	Paper Brightness	Paper ពន្លឺ
 	Parallel	Parallel
 	Patch	Patch
 	Patchwork	Patchwork
-	Path Blur	Path Blur
+	Path Blur	ខ្សែបន្ទាត់ ព្រិល
 	Pattern Type	លំនាំក្បាច់ អក្សរ
-	Pen	Pen
+	Pen	ប៊ិច
 	Pencil Width	ខ្មៅដៃ ទទឹង
 	Pentagon	Pentagon
 	Perimeter	Perimeter
-	Perspective Crop	Perspective Crop
+	Perspective Crop	ទស្សនវិស័យ កាត់តម្រឹម
 	Phone	Phone
 	Photocopy	Photocopy
 	Photomerge	Photomerge
-	Picture Frame	Picture Frame
+	Picture Frame	Picture ស៊ុម
 	Pinch	Pinch
-	Pins	Pins
-	Place Embedded	Place Embedded
-	Place Linked	Place Linked
-	Place Scale Marker	Place Scale Marker
-	Plane	Plane
+	Pins	ម្ជុល
+	Place Embedded	ដាក់ចូល Embedded
+	Place Linked	ដាក់ចូល Linked
+	Place Scale Marker	ដាក់ចូល មាត្រដ្ឋាន Marker
+	Plane	ប្លង់
 	Planes	Planes
 	Plaster	Plaster
 	Plastic Wrap	Plastic Wrap
@@ -3263,7 +3263,7 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Polar Coordinates	Polar Coordinates
 	Polar To Rectangular	Polar To Rectangular
 	Pond Ripples	Pond Ripples
-	Poster Edges	Poster Edges
+	Poster Edges	Poster គែម
 	Posterization	Posterization
 	Prime105	Prime105
 	Prime35	Prime35
@@ -3271,49 +3271,49 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Profile	Profile ពណ៌
 	Public Domain	Public Domain
 	Pyramids	Pyramids
-	Quick Selection	Quick Selection
-	Radial Blur	Radial Blur
-	Radius X	Radius X
-	Radius Y	Radius Y
-	Random	Random
-	Randomize Length	Randomize Length
-	Randomize Shapes	Randomize Shapes
-	Raw Data	Raw Data
-	Raw Defaults	Raw Defaults
-	Reading	Reading
-	Recovery	Recovery
+	Quick Selection	រហ័ស ការជ្រើសរើស
+	Radial Blur	រង្វង់ ព្រិល
+	Radius X	កាំ X
+	Radius Y	កាំ Y
+	Random	ចៃដន្យ
+	Randomize Length	Randomize ប្រវែង
+	Randomize Shapes	Randomize រូបរាង
+	Raw Data	RAW Data
+	Raw Defaults	RAW Defaults
+	Reading	កំពុងអាន
+	Recovery	ការសង្គ្រោះ
 	Rectangle	Rectangle
-	Rectangular Selection	Rectangular Selection
+	Rectangular Selection	Rectangular ការជ្រើសរើស
 	Rectangular To Polar	Rectangular To Polar
 	Red Cyan	ក្រហម Cyan
-	Reduce Color Noise	Reduce Color Noise
-	Reduce Noise	Reduce Noise
+	Reduce Color Noise	កាត់បន្ថយ ពណ៌ គ្រាប់រំខាន
+	Reduce Noise	កាត់បន្ថយ គ្រាប់រំខាន
 	Relief	Relief
-	Relink to File	Relink to File
+	Relink to File	Relink ទៅ ឯកសារ
 	Remove Jpeg Artifact	ដក Jpeg Artifact
-	Rename Brush	Rename Brush
-	Rename Group	Rename Group
-	Rename Layer Comp	Rename Layer Comp
-	Render Video	Render Video
+	Rename Brush	ប្តូរឈ្មោះ ជក់
+	Rename Group	ប្តូរឈ្មោះ ក្រុម
+	Rename Layer Comp	ប្តូរឈ្មោះ ស្រទាប់ Comp
+	Render Video	បង្ហាញរូប វីដេអូ
 	Reorder Layer	ស្រទាប់ Reorder
-	Repeat	Repeat
+	Repeat	ធ្វើម្តងទៀត
 	Replace Color	ពណ៌ Replace
-	Replace Contents	Replace Contents
-	Replace Footage	Replace Footage
-	Resolve Missing Fonts	Resolve Missing Fonts
+	Replace Contents	ជំនួស Contents
+	Replace Footage	ជំនួស Footage
+	Resolve Missing Fonts	Resolve បាត់ ពុម្ពអក្សរ
 	Result	Result
 	Reticulation	Reticulation
 	Rgb	Rgb
 	Ridges	Ridges
-	Right Diagonal	Right Diagonal
+	Right Diagonal	ស្តាំ Diagonal
 	Ripple	Ripple
 	Ripple Magnitude	Ripple Magnitude
-	Ripple Size	Ripple Size
+	Ripple Size	Ripple ទំហំ
 	Roman	Roman
 	Rope	Rope
 	Roses	Roses
 	Rough Pastels	Rough Pastels
-	Row Order	Row Order
+	Row Order	ជួរដេក លំដាប់
 	Ruler	បន្ទាត់រង្វាស់
 	Sampler	Sampler
 	Sandstone	Sandstone
@@ -3322,46 +3322,46 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Save Selection	រក្សាទុក ការជ្រើសរើស
 	Save for Web (Legacy)	រក្សាទុក for Web (Legacy)
 	Scale Effects	ប្តូរមាត្រដ្ឋាន Effect
-	Scale Factor	Scale Factor
-	Scale Units	Scale Units
+	Scale Factor	មាត្រដ្ឋាន មេគុណ
+	Scale Units	មាត្រដ្ឋាន ឯកតា
 	Scaling	Scaling
 	Scallops	Scallops
 	Script Events Manager	Script Events Manager
-	Search menus	Search menus
+	Search menus	ស្វែងរក menus
 	Seed	Seed
 	Select All Layers	ជ្រើសរើស គ្រប់ស្រទាប់
 	Select Layer	ជ្រើសរើស ស្រទាប់
 	Select and Mask	ជ្រើសរើស របាំង and
 	Selected Areas	តំបន់ជ្រើសរើស
-	Semi Bold	Semi Bold
+	Semi Bold	Semi ដិត
 	Sepia	Sepia
-	Set Colors	Set Colors
-	Set Measurement Scale	Set Measurement Scale
+	Set Colors	កំណត់ ពណ៌
+	Set Measurement Scale	កំណត់ Measurement មាត្រដ្ឋាន
 	Settings	ការកំណត់
 	Shadow	ស្រមោល
-	Shadow Amount	Shadow Amount
-	Shadow Intensity	Shadow Intensity
-	Shadow Radius	Shadow Radius
-	Shadow Tone	Shadow Tone
-	Shadows/Highlights	Shadows/Highlights
-	Shape Blur	Shape Blur
-	Sharpen Amount	Sharpen Amount
-	Sharpen Detail	Sharpen Detail
-	Sharpen Details	Sharpen Details
-	Sharpen Masking	Sharpen Masking
-	Sharpen Radius	Sharpen Radius
+	Shadow Amount	ស្រមោល កម្រិត
+	Shadow Intensity	ស្រមោល Intensity
+	Shadow Radius	ស្រមោល កាំ
+	Shadow Tone	ស្រមោល សម្លេងពណ៌
+	Shadows/Highlights	ស្រមោល/ពន្លឺខ្លាំង
+	Shape Blur	រូបរាង ព្រិល
+	Sharpen Amount	បង្កើនភាពច្បាស់ កម្រិត
+	Sharpen Detail	បង្កើនភាពច្បាស់ ព័ត៌មានលម្អិត
+	Sharpen Details	បង្កើនភាពច្បាស់ ព័ត៌មានលម្អិត
+	Sharpen Masking	បង្កើនភាពច្បាស់ Masking
+	Sharpen Radius	បង្កើនភាពច្បាស់ កាំ
 	Sharpness	Sharpness
 	Shear	Shear
 	Shine	Shine
-	Short Lines	Short Lines
-	Short Strokes	Short Strokes
+	Short Lines	ខ្លី បន្ទាត់
+	Short Strokes	ខ្លី Strokes
 	Simple	Simple
 	Sine	Sine
 	Sketch	Sketch
 	Slice Options	ជម្រើស Slice
-	Smart Blur	Smart Blur
-	Smart Sharpen	Smart Sharpen
-	Smoothness	Smoothness
+	Smart Blur	ឆ្លាតវៃ ព្រិល
+	Smart Sharpen	ឆ្លាតវៃ បង្កើនភាពច្បាស់
+	Smoothness	ភាពរលោង
 	Smudge Stick	Smudge Stick
 	Snapshots	Snapshots
 	Snowflakes	Snowflakes
@@ -3373,69 +3373,69 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Sparkle	Sparkle
 	Spatter	Spatter
 	Speckle	Speckle
-	Speed	Speed
+	Speed	ល្បឿន
 	Spherize	Spherize
 	Spin	Spin
-	Spin Blur	Spin Blur
+	Spin Blur	Spin ព្រិល
 	Sponge	Sponge
 	Spot	Spot
 	Spot Color	ពណ៌ Spot
 	Spot Healing	Spot Healing
-	Spray Radius	Spray Radius
+	Spray Radius	Spray កាំ
 	Sprayed Strokes	Sprayed Strokes
 	Sprinkles	Sprinkles
-	Square Size	Square Size
+	Square Size	ការ៉េ ទំហំ
 	Squareness	Squareness
 	Stagger	Stagger
 	Stained Glass	Stained Glass
-	Stamp	Stamp
+	Stamp	បោះត្រា
 	Star	Star
 	Stars	Stars
-	Start X	Start X
-	Start Y	Start Y
+	Start X	ចាប់ផ្តើម X
+	Start Y	ចាប់ផ្តើម Y
 	Statistics	Statistics
-	Step Backward	Step Backward
+	Step Backward	ជំហាន Backward
 	Stippled	Stippled
-	Stop	Stop
+	Stop	ឈប់
 	Stops	Stops
-	Strength	Strength
+	Strength	កម្លាំង
 	Stretch	Stretch
-	Stroke Detail	Stroke Detail
-	Stroke Direction	Stroke Direction
-	Stroke Length	Stroke Length
-	Stroke Pressure	Stroke Pressure
+	Stroke Detail	ស៊ុមជុំវិញ ព័ត៌មានលម្អិត
+	Stroke Direction	ស៊ុមជុំវិញ ទិសដៅ
+	Stroke Length	ស៊ុមជុំវិញ ប្រវែង
+	Stroke Pressure	ស៊ុមជុំវិញ សម្ពាធ
 	Stroke Size	បន្ទាត់គែម ទំហំ
 	Stroke Width	បន្ទាត់គែម ទទឹង
 	Strokes	បន្ទាត់គែម
 	Stylization	Stylization
 	Sumi-e	Sumi-e
-	Surface Blur	Surface Blur
-	Switch Foreground and Background Colors	Switch Foreground and Background Colors
+	Surface Blur	ផ្ទៃ ព្រិល
+	Switch Foreground and Background Colors	ប្តូរ ពណ៌ខាងមុខ and ផ្ទៃខាងក្រោយ ពណ៌
 	Taper	Taper
-	Target	Target
-	Target X	Target X
-	Target Y	Target Y
-	Teal Orange	Teal Orange
-	Texture Coverage	Texture Coverage
+	Target	គោលដៅ
+	Target X	គោលដៅ X
+	Target Y	គោលដៅ Y
+	Teal Orange	Teal ទឹកក្រូច
+	Texture Coverage	វាយនភាព Coverage
 	Texturizer	Texturizer
 	Thickness	Thickness
-	Tile Size	Tile Size
+	Tile Size	ក្រឡា ទំហំ
 	Tiles	Tiles
-	Tilt	Tilt
-	Tilt-Shift	Tilt-Shift
-	Time	Time
+	Tilt	ទ្រេត
+	Tilt-Shift	ទ្រេត-រំកិល
+	Time	ពេលវេលា
 	Timing	Timing
 	Tint Color	ពណ៌ Tint
 	Tiny Lens	Tiny Lens
-	To Center	To Center
-	Tone Curve	Tone Curve
+	To Center	ទៅ កណ្តាល
+	Tone Curve	សម្លេងពណ៌ ខ្សែកោង
 	Toolbars	Toolbars
-	Torn Edges	Torn Edges
+	Torn Edges	Torn គែម
 	Trace Contour	Trace Contour
 	Transition	Transition
 	Trap	Trap
 	Tree	Tree
-	Trim	Trim
+	Trim	កាត់គែម
 	Turbulent	Turbulent
 	Twirl	Twirl
 	Unaltered	Unaltered
@@ -3443,25 +3443,25 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Underpainting	Underpainting
 	Underwater	Underwater
 	Uniform	Uniform
-	Units	Units
+	Units	ឯកតា
 	Unix	Unix
 	Unknown	Unknown
 	Unsharp Mask	របាំង Unsharp
-	Update Layer Comp	Update Layer Comp
+	Update Layer Comp	ធ្វើបច្ចុប្បន្នភាព ស្រទាប់ Comp
 	Upper	Upper
 	Use Custom Color	ពណ៌ Use Custom
-	Use Selection In Source	Use Selection In Source
-	Use Selection In Target	Use Selection In Target
-	Vanishing Point	Vanishing Point
+	Use Selection In Source	ប្រើ ការជ្រើសរើស In ប្រភព
+	Use Selection In Target	ប្រើ ការជ្រើសរើស In គោលដៅ
+	Vanishing Point	Vanishing ចំណុច
 	Variable Data Sets	Variable Data Sets
-	Vertical Only	Vertical Only
-	Video Frames to Layers	Video Frames to Layers
-	Vignette Amount	Vignette Amount
-	Vignette Feather	Vignette Feather
-	Vignette Highlights	Vignette Highlights
+	Vertical Only	បញ្ឈរ តែប៉ុណ្ណោះ
+	Video Frames to Layers	វីដេអូ ស៊ុម to ស្រទាប់
+	Vignette Amount	Vignette កម្រិត
+	Vignette Feather	Vignette គែមស្រទន់
+	Vignette Highlights	Vignette ពន្លឺខ្លាំង
 	Vignette Midpoint	Vignette Midpoint
-	Vignette Roundness	Vignette Roundness
-	Vignette Style	Vignette Style
+	Vignette Roundness	Vignette ភាពមូល
+	Vignette Style	Vignette រចនាប័ទ្ម
 	Vine Color	ពណ៌ Vine
 	Vine With Flowers	Vine With Flowers
 	Vine With Leaves	Vine With Leaves
@@ -3472,20 +3472,20 @@ cameraData	Lens	កញ្ចក់ឡេន
 	Warming81	Warming81
 	Warming85	Warming85
 	Warmth	Warmth
-	Warp Text	Warp Text
+	Warp Text	ពត់កោង អក្សរ
 	Water Paper	Water Paper
 	Watercolor	Watercolor
-	Wavelength Max	Wavelength Max
-	Wavelength Min	Wavelength Min
+	Wavelength Max	Wavelength អតិបរមា
+	Wavelength Min	Wavelength អប្បបរមា
 	Waves	Waves
 	Wetness	Wetness
 	White Clip	ស ឃ្លីប
-	White Intensity	White Intensity
-	White Is High	White Is High
+	White Intensity	ស Intensity
+	White Is High	ស Is ខ្ពស់
 	Wide Blurry	Wide Blurry
-	Wide Sharp	Wide Sharp
+	Wide Sharp	Wide ច្បាស់
 	Wind	Wind
-	Working	Working
+	Working	កំពុងធ្វើការ
 	Wrap	Wrap
 	X	X
 	Y	Y
@@ -3494,33 +3494,33 @@ cameraData	Lens	កញ្ចក់ឡេន
 	sRGB	sRGB
 	sRGB IEC61966-2.1	sRGB IEC61966-2.1
 	shortcut	ផ្លូវកាត់
-	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract
-	Selected Artboards	Selected Artboards
-	5 Columns, 3 Rows	5 Columns, 3 Rows
-	8 Columns	8 Columns
-	12 Columns	12 Columns
-	Smart Radius	Smart Radius
-	Shift Edge	Shift Edge
-	Decontaminate	Decontaminate
-	Refine Edge	Refine Edge
-	Refine Strokes	Refine Strokes
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	អូស (lasso) ឬ ចុច ចំណុច (polygonal) · {add} បន្ថែម · {sub} subtract
+	Selected Artboards	បានជ្រើសរើស Artboards
+	5 Columns, 3 Rows	5 ជួរឈរ, 3 ជួរដេក
+	8 Columns	៨ ជួរឈរ
+	12 Columns	១២ ជួរឈរ
+	Smart Radius	កាំឆ្លាតវៃ (Smart Radius)
+	Shift Edge	រំកិលគែម
+	Decontaminate	សម្អាតពណ៌ជាប់គែម
+	Refine Edge	កែសម្រួលគែម
+	Refine Strokes	កែសម្រួល Strokes
 	New Document With Mask	របាំង Document With ថ្មី
 	New Layer With Mask	របាំង Layer With ថ្មី
 	Convert Point Tool	ឧបករណ៍បំប្លែងចំណុចកោង/កែង (Convert Point)
-	Enable animations	Enable animations
+	Enable animations	បើក animations
 	Gloss Contour	Gloss Contour
 	Cone - Inverted	Cone - Inverted
 	Cove - Deep	Cove - Deep
 	Cove - Shallow	Cove - Shallow
-	Half Round	Half Round
-	Ring - Double	Ring - Double
+	Half Round	Half មូល
+	Ring - Double	Ring - ទ្វេដង
 	Rolling Slope - Descending	Rolling Slope - Descending
-	Rounded Steps	Rounded Steps
+	Rounded Steps	Rounded ជំហាន
 	Sawtooth 1	Sawtooth 1
 	Frame Tool	ឧបករណ៍ គំនូសតាង (Frame) (Frame Tool)
-	Simulate Pressure	Simulate Pressure
-	Background Eraser	Background Eraser
-	Healing Brush	Healing Brush
+	Simulate Pressure	Simulate សម្ពាធ
+	Background Eraser	ផ្ទៃខាងក្រោយ ជ័រលុប
+	Healing Brush	Healing ជក់
 	Spot Healing Brush	Spot Healing Brush
 	Smudge	Smudge
 curves	Smooth	រលូន (Smooth)
@@ -3529,7 +3529,7 @@ curves	Smooth	រលូន (Smooth)
 	Apply mask to layer before removing?	អនុវត្ត mask to layer before removing?
 	Delete the vector mask?	លុប the vector mask?
 	Add Shortcut	បន្ថែម ផ្លូវកាត់
-	Response curve	Response curve
+	Response curve	Response ខ្សែកោង
 	Object Finder	Object Finder
 	No object found there — drag a rectangle around it	No object found there — drag a rectangle around it
 	Remove after each stroke	លុបបន្ទាប់ពីគូសនីមួយៗ
@@ -3538,8 +3538,8 @@ curves	Smooth	រលូន (Smooth)
 	Show home recent files	បង្ហាញឯកសារថ្មីៗលើទំព័រដើម
 	Clear Brush Controls	សម្អាត Brush Controls
 	Reset All Locked Settings	កំណត់ឡើងវិញ ការកំណត់ All Locked
-	Copy Texture to Other Tools	Copy Texture to Other Tools
-	Load Actions…	Load Actions…
+	Copy Texture to Other Tools	ចម្លង វាយនភាព to Other ឧបករណ៍
+	Load Actions…	ផ្ទុក Actions…
 	Save Actions…	រក្សាទុក Actions…
 	{name} (Photoshop)	{name} (Photoshop)
 	{message} ({note})	{message} ({note})
@@ -3547,41 +3547,41 @@ curves	Smooth	រលូន (Smooth)
 @plural	{n} step has no PhotoCraft equivalent yet|{n} steps have no PhotoCraft equivalent yet	{n} ជំហានមិនទាន់មានមុខងារស្មើគ្នាក្នុង AngkorPix នៅឡើយទេ
 @plural	Saved {n} action to {file}|Saved {n} actions to {file}	បានរក្សាទុក {n} សកម្មភាពទៅកាន់ {file}
 @plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	បានរំលង {n} ជំហានដែលគ្មានមុខងារស្មើគ្នាក្នុង Photoshop
-	File Naming	File Naming
+	File Naming	ឯកសារ Naming
 	Starting serial	Starting serial
-	Insert Stop…	Insert Stop…
+	Insert Stop…	បញ្ចូល ឈប់…
 	Save Set…	រក្សាទុក Set…
 	Message:	Message:
-	Allow Continue	Allow Continue
+	Allow Continue	Allow បន្ត
 	Show dialog during playback	បង្ហាញ dialog during playback
 	Select an action first	ជ្រើសរើស an action first
 	Action playback stopped	Action playback stopped
 	Step {step} is waiting for its dialog	Step {step} is waiting for its dialog
 @plural	{n} action|{n} actions	{n} សកម្មភាព
-	Background (Default)	Background (Default)
+	Background (Default)	ផ្ទៃខាងក្រោយ (លំនាំដើម)
 	Presentation	ការបង្ហាញ
-	Include All Subfolders	Include All Subfolders
+	Include All Subfolders	រួមបញ្ចូល ទាំងអស់ Subfolders
 	Gradient Preset Options	ជម្រើស Preset ពណ៌ជម្រាល
 	Import .GRD	នាំចូល .GRD
 	Choose a gradient file (.grd).	Choose a gradient file (.grd)
-	Auto Add/Delete	Auto Add/Delete
+	Auto Add/Delete	ស្វ័យប្រវត្តិ បន្ថែម/លុប
 	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	Don't also tick Mirror Image in Print Settings…: the two flips cancel out
 	Print Settings…	ការកំណត់ Print…
 	Remember to turn off the printer's own colour management in Print Settings…	ការកំណត់ Remember to turn off the printer's own colour management in Print…
-	Sent to {printer}	Sent to {printer}
+	Sent to {printer}	Sent ទៅ {printer}
 	set in Print Settings…	ការកំណត់ set in Print…
 	ICO is limited to 256 × 256 pixels	ICO is limited to 256 × 256 pixels
-	Use the embedded profile ({profile})	Use the embedded profile ({profile})
+	Use the embedded profile ({profile})	ប្រើ the embedded ប្រវត្តិរូបពណ៌ ({profile})
 	Convert to the working space ({profile})	បំប្លែងទៅជា the working space ({profile})
 	Remember this choice for future images	Remember this choice for future images
 	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings
 	Button Mode	Mode Button
-	Button Mode On	Button Mode On
-	Darken Interface	Darken Interface
-	Lighten Interface	Lighten Interface
+	Button Mode On	Button របៀប បើក
+	Darken Interface	ងងឹត Interface
+	Lighten Interface	ភ្លឺ Interface
 	Technique	Technique
-	Chisel Hard	Chisel Hard
-	Chisel Soft	Chisel Soft
+	Chisel Hard	Chisel រឹង
+	Chisel Soft	Chisel ស្រទន់
 	Open color-less EXR as ACEScg	បើក EXR គ្មានពណ៌ជា ACEScg
 	Edit Selected Guides	កែសម្រួល Selected Guides
 	Clear Selected Guides	សម្អាត Selected Guides
@@ -4195,7 +4195,7 @@ curves	Smooth	រលូន (Smooth)
 	This session: {reason}	Session នេះ៖ {reason}
 	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	ស្រទាប់ Shape នេះត្រូវតែបម្លែងជា Raster មុននឹងបន្ត។ វានឹងលែងអាចកែជារាង Shape បានទៀតហើយ។ តើអ្នកចង់ Rasterize ដែរឬទេ?
 	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	ស្រទាប់អក្សរនេះត្រូវតែបម្លែងជា Raster មុននឹងបន្ត។ អត្ថបទរបស់វានឹងលែងអាចវាយកែបានទៀតហើយ។ តើអ្នកចង់ Rasterize ដែរឬទេ?
-	Timecode	Timecode
+	Timecode	លេខកូដពេលវេលា (Timecode)
 	Title	ចំណងជើង
 	Toggle Layer Mask Overlay	បិទ/បើកស្រទាប់ Overlay នៃរបាំង
 	Toggle reference point	បង្ហាញ/លាក់ចំណុចយោង (Reference Point)
@@ -4227,7 +4227,7 @@ curves	Smooth	រលូន (Smooth)
 	View menu	ម៉ឺនុយ View
 	W:	W:
 	WIA Support	ការគាំទ្រ WIA
-	Warming Filter (85)	Warming Filter (85)
+	Warming Filter (85)	Warming តម្រង (85)
 	Warning	ការព្រមាន
 	Watercolour look: lighter interior, darker rims.	ទម្រង់គំនូរពណ៌ទឹក៖ ផ្ទៃក្នុងភ្លឺ គែមខាងក្រៅដិត។
 	Web Color	ពណ៌សម្រាប់ Web
@@ -4702,3 +4702,5 @@ navigator	Zoom	ការពង្រីក/បង្រួម (Zoom)
 @id	session.restoreRecovery	ស្តារឯកសារពីការសង្គ្រោះបន្ទាន់
 @id	session.clearRecovery	សម្អាតឯកសារសង្គ្រោះបន្ទាន់
 	Export Artboards	នាំចេញផ្ទាំងគំនូរ (Artboards)
+@id	photo.aiUpscale	ពង្រីករូបភាព HD 2x / 4x (AI Upscale)
+@id	photo.aiFaceRestore	ជួសជុលមុខរូបថតឱ្យច្បាស់ (AI Face Restore)

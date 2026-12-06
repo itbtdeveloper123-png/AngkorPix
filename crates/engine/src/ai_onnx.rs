@@ -446,6 +446,227 @@ pub fn inpaint_native(w: u32, h: u32, rgba: &[[f32; 4]], mask_cov: &[f32]) -> Re
     Ok(out_rgba)
 }
 
+/// Bilinear resize of an RGBA `[f32; 4]` buffer to RGBA `[f32; 4]` at `(dst_w, dst_h)`.
+fn resize_rgba_bilinear(src: &[[f32; 4]], src_w: usize, src_h: usize, dst_w: usize, dst_h: usize) -> Vec<[f32; 4]> {
+    let mut out = vec![[0.0f32; 4]; dst_w.saturating_mul(dst_h)];
+    if src_w == 0 || src_h == 0 || dst_w == 0 || dst_h == 0 || src.len() < src_w.saturating_mul(src_h) {
+        return out;
+    }
+    let sx = src_w as f32 / dst_w as f32;
+    let sy = src_h as f32 / dst_h as f32;
+    for dy in 0..dst_h {
+        let fy = ((dy as f32 + 0.5) * sy - 0.5).clamp(0.0, (src_h - 1) as f32);
+        let y0 = fy.floor() as usize;
+        let y1 = (y0 + 1).min(src_h - 1);
+        let wy = fy - y0 as f32;
+        for dx in 0..dst_w {
+            let fx = ((dx as f32 + 0.5) * sx - 0.5).clamp(0.0, (src_w - 1) as f32);
+            let x0 = fx.floor() as usize;
+            let x1 = (x0 + 1).min(src_w - 1);
+            let wx = fx - x0 as f32;
+
+            let p00 = src.get(y0 * src_w + x0).copied().unwrap_or([0.0; 4]);
+            let p10 = src.get(y0 * src_w + x1).copied().unwrap_or([0.0; 4]);
+            let p01 = src.get(y1 * src_w + x0).copied().unwrap_or([0.0; 4]);
+            let p11 = src.get(y1 * src_w + x1).copied().unwrap_or([0.0; 4]);
+
+            let mut px = [0.0f32; 4];
+            for c in 0..4 {
+                let top = p00[c] + (p10[c] - p00[c]) * wx;
+                let bot = p01[c] + (p11[c] - p01[c]) * wx;
+                px[c] = (top + (bot - top) * wy).clamp(0.0, 1.0);
+            }
+            if let Some(slot) = out.get_mut(dy * dst_w + dx) {
+                *slot = px;
+            }
+        }
+    }
+    out
+}
+
+/// Native Rust AI Super Resolution Upscale (`realesrgan*.onnx`) using tiled DirectML/CPU inference.
+/// Returns `(out_w, out_h, out_rgba)` where `out_w = w * scale` and `out_h = h * scale`.
+pub fn upscale_native(w: u32, h: u32, rgba: &[[f32; 4]], scale: u32) -> Result<(u32, u32, Vec<[f32; 4]>), String> {
+    if !matches!(scale, 2 | 4) {
+        return Err("scale must be 2 or 4".into());
+    }
+    let uw = w as usize;
+    let uh = h as usize;
+    let out_w = w.checked_mul(scale).ok_or_else(|| "upscale width overflow".to_string())?;
+    let out_h = h.checked_mul(scale).ok_or_else(|| "upscale height overflow".to_string())?;
+    if out_w == 0 || out_h == 0 || out_w > 16384 || out_h > 16384 || rgba.len() < uw.saturating_mul(uh) {
+        return Err("invalid image dimensions for AI upscale".into());
+    }
+
+    let candidates: &[&str] = if scale == 2 {
+        &["realesrgan_x2.onnx", "realesrgan-x2plus.onnx", "esrgan_x2.onnx", "realesrgan.onnx"]
+    } else {
+        &["realesrgan_x4.onnx", "realesrgan-x4plus.onnx", "esrgan_x4.onnx", "realesrgan.onnx"]
+    };
+    let model_path = find_model(candidates).ok_or_else(|| format!("local Real-ESRGAN {scale}x ONNX model not found"))?;
+    let mut session = build_session(&model_path)?;
+    let input_name = session.inputs().first().map(|i| i.name().to_string()).ok_or_else(|| "upscale model has no inputs".to_string())?;
+
+    const TILE: usize = 256;
+    const OVERLAP: usize = 16;
+    let stride = TILE - OVERLAP;
+    let uscale = scale as usize;
+    let uow = out_w as usize;
+    let uoh = out_h as usize;
+
+    let mut accum = vec![[0.0f32; 3]; uow.saturating_mul(uoh)];
+    let mut weights = vec![0.0f32; uow.saturating_mul(uoh)];
+
+    let mut y0 = 0usize;
+    while y0 < uh {
+        let th = (uh - y0).min(TILE);
+        let mut x0 = 0usize;
+        while x0 < uw {
+            let tw = (uw - x0).min(TILE);
+            let plane = tw.saturating_mul(th);
+            let mut nchw = vec![0.0f32; plane.saturating_mul(3)];
+            for py in 0..th {
+                for px in 0..tw {
+                    let p = rgba[(y0 + py) * uw + (x0 + px)];
+                    let idx = py * tw + px;
+                    nchw[idx] = p[0].clamp(0.0, 1.0);
+                    nchw[plane + idx] = p[1].clamp(0.0, 1.0);
+                    nchw[2 * plane + idx] = p[2].clamp(0.0, 1.0);
+                }
+            }
+
+            let tensor = Tensor::from_array(([1usize, 3, th, tw], nchw)).map_err(|e| format!("upscale tensor error: {e}"))?;
+            let outputs = session.run(ort::inputs![input_name.as_str() => tensor]).map_err(|e| format!("upscale inference error: {e}"))?;
+            let (_, first_val) = outputs.iter().next().ok_or_else(|| "upscale model returned no outputs".to_string())?;
+            let (shape, data) = first_val.try_extract_tensor::<f32>().map_err(|e| format!("upscale extract error: {e}"))?;
+
+            let (oh, ow) = if shape.len() >= 4 {
+                (shape[2].max(1) as usize, shape[3].max(1) as usize)
+            } else {
+                (th * uscale, tw * uscale)
+            };
+            let oplane = ow.saturating_mul(oh);
+            if data.len() < oplane.saturating_mul(3) {
+                return Err("upscale output tensor too small".into());
+            }
+
+            let mut tile_rgba = Vec::with_capacity(oplane);
+            for i in 0..oplane {
+                tile_rgba.push([
+                    data[i].clamp(0.0, 1.0),
+                    data[oplane + i].clamp(0.0, 1.0),
+                    data[2 * oplane + i].clamp(0.0, 1.0),
+                    1.0,
+                ]);
+            }
+            let target_tw = tw * uscale;
+            let target_th = th * uscale;
+            let resized_tile = if ow == target_tw && oh == target_th {
+                tile_rgba
+            } else {
+                resize_rgba_bilinear(&tile_rgba, ow, oh, target_tw, target_th)
+            };
+
+            let oy0 = y0 * uscale;
+            let ox0 = x0 * uscale;
+            for py in 0..target_th {
+                for px in 0..target_tw {
+                    let dst_i = (oy0 + py) * uow + (ox0 + px);
+                    if let Some(a_slot) = accum.get_mut(dst_i)
+                        && let Some(w_slot) = weights.get_mut(dst_i)
+                    {
+                        let tpx = resized_tile[py * target_tw + px];
+                        a_slot[0] += tpx[0];
+                        a_slot[1] += tpx[1];
+                        a_slot[2] += tpx[2];
+                        *w_slot += 1.0;
+                    }
+                }
+            }
+
+            if x0 + tw >= uw {
+                break;
+            }
+            x0 += stride;
+        }
+        if y0 + th >= uh {
+            break;
+        }
+        y0 += stride;
+    }
+
+    // Preserve alpha cleanly via bilinear upscale of original alpha channel.
+    let alpha_src: Vec<f32> = rgba[..uw * uh].iter().map(|p| p[3]).collect();
+    let alpha_up = resize_mask_bilinear(&alpha_src, uw, uh, uow, uoh);
+
+    let mut out_rgba = Vec::with_capacity(uow.saturating_mul(uoh));
+    for i in 0..uow.saturating_mul(uoh) {
+        let wv = weights[i].max(1.0);
+        out_rgba.push([
+            (accum[i][0] / wv).clamp(0.0, 1.0),
+            (accum[i][1] / wv).clamp(0.0, 1.0),
+            (accum[i][2] / wv).clamp(0.0, 1.0),
+            alpha_up.get(i).copied().unwrap_or(1.0),
+        ]);
+    }
+    Ok((out_w, out_h, out_rgba))
+}
+
+/// Native Rust AI Face Restore (`gfpgan.onnx` / `codeformer.onnx`) using DirectML/CPU inference.
+/// Normalizes to `[-1, 1]` at `512x512`, runs restoration, and blends back with `strength`.
+pub fn face_restore_native(w: u32, h: u32, rgba: &[[f32; 4]], strength: f32) -> Result<Vec<[f32; 4]>, String> {
+    let uw = w as usize;
+    let uh = h as usize;
+    let total = uw.saturating_mul(uh);
+    if total == 0 || rgba.len() < total {
+        return Err("invalid image dimensions for AI face restore".into());
+    }
+    let k = strength.clamp(0.0, 1.0);
+    if k <= 1e-4 {
+        return Ok(rgba[..total].to_vec());
+    }
+
+    let model_path = find_model(&["gfpgan.onnx", "GFPGANv1.4.onnx", "codeformer.onnx", "face_restore.onnx"])
+        .ok_or_else(|| "local GFPGAN/CodeFormer ONNX model not found".to_string())?;
+    let mut session = build_session(&model_path)?;
+    let input_name = session.inputs().first().map(|i| i.name().to_string()).ok_or_else(|| "face restore model has no inputs".to_string())?;
+
+    const S: usize = 512;
+    const PLANE: usize = S * S;
+    let nchw = resize_rgba_to_nchw(rgba, uw, uh, S, S, [0.5, 0.5, 0.5], [0.5, 0.5, 0.5]);
+    let tensor = Tensor::from_array(([1usize, 3, S, S], nchw)).map_err(|e| format!("face restore tensor error: {e}"))?;
+    let outputs = session.run(ort::inputs![input_name.as_str() => tensor]).map_err(|e| format!("face restore inference error: {e}"))?;
+    let (_, first_val) = outputs.iter().next().ok_or_else(|| "face restore model returned no outputs".to_string())?;
+    let (_, data) = first_val.try_extract_tensor::<f32>().map_err(|e| format!("face restore extract error: {e}"))?;
+    if data.len() < PLANE * 3 {
+        return Err("face restore output tensor too small".into());
+    }
+
+    let mut restored_512 = Vec::with_capacity(PLANE);
+    for i in 0..PLANE {
+        restored_512.push([
+            (data[i] * 0.5 + 0.5).clamp(0.0, 1.0),
+            (data[PLANE + i] * 0.5 + 0.5).clamp(0.0, 1.0),
+            (data[2 * PLANE + i] * 0.5 + 0.5).clamp(0.0, 1.0),
+            1.0,
+        ]);
+    }
+    let restored_full = resize_rgba_bilinear(&restored_512, S, S, uw, uh);
+
+    let mut out = Vec::with_capacity(total);
+    for i in 0..total {
+        let orig = rgba[i];
+        let res = restored_full[i];
+        out.push([
+            orig[0] + (res[0] - orig[0]) * k,
+            orig[1] + (res[1] - orig[1]) * k,
+            orig[2] + (res[2] - orig[2]) * k,
+            orig[3],
+        ]);
+    }
+    Ok(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

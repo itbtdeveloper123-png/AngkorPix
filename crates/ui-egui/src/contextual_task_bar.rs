@@ -1114,11 +1114,13 @@ fn render_one_click_tools_popup_content(app: &mut PhotocraftApp, ui: &mut Ui, _t
     ui.label(egui::RichText::new(tl!("ឧបករណ៍ជំនាញ ចុចមួយភ្លែតបានផលភ្លាមៗ ដោយមិនបាច់សារ៉េអីច្រើន")).small().weak());
     ui.separator();
 
-    let actions: [(&str, &str, &str, &str, Color32); 25] = [
+    let actions: [(&str, &str, &str, &str, Color32); 27] = [
         ("photo.idPhotoGrid", "ID Photo Studio Grid", "រៀបចំរូបថតកាត 4x6 / 3x4 ពេញក្រដាស 4R / A4", "1-Click passport & ID grid with cutting lines", Color32::from_rgb(14, 165, 233)),
         ("photo.smartCropId", "Smart ID Photo Crop", "កាត់តម្រឹមរូបថត ID ស្វ័យប្រវត្តិ (4x6, 3x4, 2x3, Passport)", "Auto-center portrait & crop to official 300 DPI ID dimensions", Color32::from_rgb(14, 165, 233)),
         ("photo.stampWatermark", "Stamp Watermark / Logo", "បោះត្រា Logo ឬ Watermark ស្ទូឌីយោ", "Stamp studio watermark logo or text with opacity", Color32::from_rgb(139, 92, 246)),
         ("photo.colorGradeStudio", "Khmer Studio Color Grade", "ពណ៌ស្ទីលស្ទូឌីយោខ្មែរ (Angkor Gold, Wedding Pastel, etc.)", "Apply non-destructive Khmer studio color presets", Color32::from_rgb(245, 158, 11)),
+        ("photo.aiUpscale", "AI Super Resolution (2x / 4x)", "ពង្រីករូបភាពព្រាលឱ្យច្បាស់ HD 2x / 4x (AI Upscale)", "Real-ESRGAN ONNX / Lanczos-3 HD upscaling", Color32::from_rgb(16, 185, 129)),
+        ("photo.aiFaceRestore", "AI Face Restore", "ជួសជុលមុខរូបថតចាស់ ឬព្រាលឱ្យច្បាស់ស្អាត (1-Click)", "GFPGAN ONNX / portrait clarity & natural skin restore", Color32::from_rgb(236, 72, 153)),
         ("photo.restoreOldPhoto", "Restore Old Photo", "ជួសជុលរូបថតចាស់ និងលុបស្នាមឆ្កូត", "Adaptive contrast, unsharp mask, scratch reduction", Color32::from_rgb(236, 72, 153)),
         ("type.extrude3d", "3D Extrude Text & Shape", "បង្កើតអក្សរ និងរូបរាង 3D ឈើឆ្លាក់/មាស (1-Click)", "Non-destructive 3D extruded depth & bevel group", Color32::from_rgb(217, 119, 6)),
         ("type.autoConvertLimon", "Smart Limon Auto-Convert", "ស្គាល់ និងបំប្លែងពុម្ពអក្សរ Limon ស្វ័យប្រវត្តិ", "Auto-detect legacy Limon text and convert to Khmer Unicode", Color32::from_rgb(234, 88, 12)),
