@@ -244,15 +244,26 @@ fn cr_slider_row(
     let tr_label = crate::i18n::tr_ctx(crate::i18n::current(), "cameraRaw", label);
     let (lo, hi) = (*range.start(), *range.end());
 
-    // Row 1: Parameter label on the left, value input box on the right
+    // Row 1: Parameter label on the left (truncated if needed), value input box on the right
     let mut dv_changed = false;
-    ui.horizontal(|ui| {
+    let row_w = ui.available_width().max(120.0);
+    let val_w = 48.0;
+    let max_label_w = (row_w - val_w - 8.0).max(40.0);
+    ui.allocate_ui_with_layout(vec2(row_w, 20.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
         ui.spacing_mut().item_spacing.x = 4.0;
-        let l_resp = ui.label(
-            egui::RichText::new(tr_label)
-                .font(FontId::proportional(12.0))
-                .color(t.text_dim),
-        );
+        let l_resp = ui
+            .allocate_ui_with_layout(vec2(max_label_w, 18.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                ui.add(
+                    egui::Label::new(
+                        egui::RichText::new(tr_label)
+                            .font(FontId::proportional(12.0))
+                            .color(t.text_dim),
+                    )
+                    .truncate()
+                    .sense(Sense::click()),
+                )
+            })
+            .inner;
         if l_resp.on_hover_text(tr_label).double_clicked() {
             *v = 0.0;
             *dirty = true;
@@ -260,7 +271,7 @@ fn cr_slider_row(
 
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             let dv = ui.add_sized(
-                [48.0, 18.0],
+                [val_w, 18.0],
                 egui::DragValue::new(v)
                     .range(range.clone())
                     .speed(if decimals > 0 { 0.01 } else { 1.0 })
@@ -1628,7 +1639,11 @@ fn draw(app: &mut PhotocraftApp, ctx: &egui::Context, own_window: bool) {
             // Edit row matching Photoshop Camera Raw:
             // "Edit        [Auto] [B&W] [HDR] [↺]"
             props.horizontal(|ui| {
-                ui.label(egui::RichText::new(tl!("Edit")).font(FontId::proportional(14.0)).strong().color(t.text));
+                ui.spacing_mut().item_spacing.x = 4.0;
+                ui.add(
+                    egui::Label::new(egui::RichText::new(tl!("Edit")).font(FontId::proportional(13.5)).strong().color(t.text))
+                        .truncate(),
+                );
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     if ui.small_button("↺").on_hover_text(tl!("Reset all settings to default")).clicked() {
                         d.params = CameraRaw::default();
@@ -1663,7 +1678,11 @@ fn draw(app: &mut PhotocraftApp, ctx: &egui::Context, own_window: bool) {
             // Profile row matching Photoshop:
             // "Profile     [Adobe Color ▾]   [⊞]"
             props.horizontal(|ui| {
-                ui.label(egui::RichText::new(tl!("Profile")).font(FontId::proportional(12.0)).color(t.text_dim));
+                ui.spacing_mut().item_spacing.x = 4.0;
+                ui.add(
+                    egui::Label::new(egui::RichText::new(tl!("Profile")).font(FontId::proportional(12.0)).color(t.text_dim))
+                        .truncate(),
+                );
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     let browse_btn = ui.button("⊞").on_hover_text(tl!("Browse Presets & Profiles"));
                     if browse_btn.clicked() {
@@ -1707,8 +1726,13 @@ fn draw(app: &mut PhotocraftApp, ctx: &egui::Context, own_window: bool) {
             props.add_space(4.0);
         }
 
-        egui::ScrollArea::vertical().id_salt("camera-raw-props").show(&mut props, |ui| {
-            ui.spacing_mut().item_spacing.y = INSPECTOR_ITEM_SPACING_Y;
+        egui::ScrollArea::vertical()
+            .id_salt("camera-raw-props")
+            .auto_shrink([false, false])
+            .show(&mut props, |ui| {
+                let content_w = (ui.available_width() - 6.0).max(160.0);
+                ui.set_max_width(content_w);
+                ui.spacing_mut().item_spacing.y = INSPECTOR_ITEM_SPACING_Y;
             match d.active_tab {
                 1 => render_crop_tab(ui, d, &mut dirty, &t),
                 2 => render_healing_tab(ui, d, &mut dirty, &t),

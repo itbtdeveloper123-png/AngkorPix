@@ -1265,10 +1265,10 @@
 	Aqua	Aqua
 	Balance	តុល្យភាព
 	Before (Y)	មុន (Y)
-	Save Settings…	ការកំណត់ រក្សាទុក…
-	Load Settings…	ការកំណត់ Load…
+	Save Settings…	រក្សាទុកការកំណត់…
+	Load Settings…	ផ្ទុកការកំណត់…
 	Save these settings as a Camera Raw .xmp file	រក្សាទុក these settings as a Camera Raw .xmp file
-	Load settings from a Camera Raw .xmp file	ផ្ទុក ការកំណត់ ពី a Camera RAW .xmp ឯកសារ
+	Load settings from a Camera Raw .xmp file	ផ្ទុកការកំណត់ពីឯកសារ Camera Raw .xmp
 	Loaded Camera Raw settings from {file}	Loaded Camera RAW ការកំណត់ ពី {file}
 	Loaded Camera Raw settings from {file} ({n} not supported)	Loaded Camera Raw settings from {file} ({n} not supported)
 	Blacks	ពណ៌ខ្មៅ (Blacks)
@@ -1296,7 +1296,7 @@
 	Grain	គ្រាប់ហ្វីល
 	Green	បៃតង
 	Highlight Clipping Warning (O)	ព្រមានផ្នែកភ្លឺបាត់លម្អិត (O)
-	Highlight Priority	ពន្លឺខ្លាំង Priority
+	Highlight Priority	អាទិភាពពន្លឺខ្លាំង
 	Highlights	ពន្លឺខ្លាំង
 	Hue	លាំពណ៌
 	Light	ភ្លឺ
@@ -1625,7 +1625,7 @@ cameraRaw	Shadows	ស្រមោល (Shadows)
 	Export Presets	នាំចេញ Presets (ការកំណត់ទុកជាមុន)
 	Import Presets	នាំចូល Presets (ការកំណត់ទុកជាមុន)
 # Phase 4.6 — Camera Raw chrome + Light/Color basics (tone, WB, presence)
-	Fit in View	សមល្មម in ទិដ្ឋភាព
+	Fit in View	សមនឹងអេក្រង់
 	Camera Raw	Camera RAW
 cameraRaw	Color	ពណ៌
 cameraRaw	Effects	Effect ស្រទាប់ (Effects)
