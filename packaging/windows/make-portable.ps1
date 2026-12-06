@@ -5,7 +5,7 @@
 
 [CmdletBinding()]
 param(
-    [string]$Version = "0.25.0",
+    [string]$Version = "0.26.0",
     [string]$OutputDir = "",
     [string]$ExeSource = ""
 )
