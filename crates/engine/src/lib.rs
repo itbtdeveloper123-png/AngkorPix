@@ -9,6 +9,8 @@
 
 mod actions_record;
 pub mod adjust_params;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod ai_onnx;
 mod allocation;
 pub mod build_info;
 mod canvas_geom;
@@ -132,6 +134,7 @@ pub use cmd::pattern_fill_cmds;
 pub use cmd::perspective_crop_cmds;
 pub use cmd::photo_cmds;
 pub use cmd::id_photo_cmds;
+pub use cmd::khmer_3d_cmds;
 pub use cmd::khmer_limon_cmds;
 pub use cmd::khmer_word_break_cmds;
 pub use cmd::photo_restore_cmds;

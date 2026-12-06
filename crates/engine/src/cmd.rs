@@ -111,6 +111,7 @@ pub mod history_select_cmds;
 pub mod history_source_cmds;
 pub mod id_photo_cmds;
 pub mod image_cmds;
+pub mod khmer_3d_cmds;
 pub mod khmer_limon_cmds;
 pub mod khmer_word_break_cmds;
 pub mod photo_restore_cmds;
@@ -1433,6 +1434,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::align_cmds::specs());
     v.extend(crate::photo_cmds::specs());
     v.extend(crate::id_photo_cmds::specs());
+    v.extend(crate::khmer_3d_cmds::specs());
     v.extend(crate::khmer_limon_cmds::specs());
     v.extend(crate::khmer_word_break_cmds::specs());
     v.extend(crate::studio_automation_cmds::specs());

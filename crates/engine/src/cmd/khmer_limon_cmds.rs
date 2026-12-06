@@ -324,6 +324,55 @@ fn unicode_char_to_limon(c: char) -> &'static str {
     }
 }
 
+/// Heuristic detector that returns `true` when `input` looks like legacy Limon
+/// ASCII-encoded Khmer text rather than normal English or Khmer Unicode.
+pub fn looks_like_limon(input: &str) -> bool {
+    let trimmed = input.trim();
+    if trimmed.is_empty() {
+        return false;
+    }
+    // Already contains Khmer Unicode characters → not legacy Limon.
+    if trimmed.chars().any(|c| ('\u{1780}'..='\u{17FF}').contains(&c)) {
+        return false;
+    }
+    let chars: Vec<char> = trimmed.chars().collect();
+    let mut score: i32 = 0;
+
+    // 1. Limon subconsonant marker `x` immediately between two ASCII letters (e.g. `kxt`, `sxm`).
+    for w in chars.windows(3) {
+        if w[1] == 'x' && w[0].is_ascii_alphabetic() && w[2].is_ascii_alphabetic() {
+            score += 4;
+        }
+    }
+
+    // 2. Mid-word uppercase vowel/diacritic letters characteristic of Limon (`kA`, `sI`, `mU`, `eR`, `Ek`).
+    for w in chars.windows(2) {
+        if w[0].is_ascii_lowercase() && matches!(w[1], 'A' | 'I' | 'U' | 'Y' | 'E' | 'R' | 'M' | 'H' | 'W' | 'F' | 'J') {
+            score += 3;
+        }
+        if matches!(w[0], 'e' | 'E') && w[1].is_ascii_uppercase() && matches!(w[1], 'K' | 'C' | 'T' | 'N' | 'P' | 'B' | 'R' | 'S' | 'G' | 'D' | 'V') {
+            score += 3;
+        }
+    }
+
+    // 3. Limon-specific punctuation/diacritic keys attached to ASCII letters (`]`, `[`, `;`, `'`, `:`, `}`).
+    for w in chars.windows(2) {
+        if w[0].is_ascii_alphabetic() && matches!(w[1], ']' | '[' | ';' | '\'' | ':' | '}' | '{') {
+            score += 3;
+        }
+    }
+
+    // 4. Limon pre-vowel + consonant + post-vowel combos (`ekA`, `ekI`, `esA`, `erA`).
+    for w in chars.windows(3) {
+        if w[0] == 'e' && w[1].is_ascii_alphabetic() && matches!(w[2], 'A' | 'I' | 'a' | 'i') {
+            score += 3;
+        }
+    }
+
+    // Require a clear signal so ordinary English words never false-positive.
+    score >= 3
+}
+
 fn enabled(s: &Session) -> std::result::Result<(), String> {
     let d = s.active().ok_or("no document open")?;
     let layer_id = d.active_layer.ok_or("no layer selected")?;
@@ -348,6 +397,26 @@ fn run_limon_to_unicode(s: &mut Session, p: &Value) -> Result<Value> {
     let converted = limon_to_unicode(&old_text);
     s.execute("type.edit", json!({"layer": id, "text": converted}))?;
     Ok(json!({"layer": id, "converted": true}))
+}
+
+fn run_auto_convert_limon(s: &mut Session, p: &Value) -> Result<Value> {
+    let id = layer_param(s, p)?;
+    let old_text = {
+        let doc = &s.active().ok_or(EngineError::NoDocument)?.doc;
+        let layer = doc.layer(id).ok_or(EngineError::NoLayer(id))?;
+        match &layer.content {
+            LayerContent::Text(t) => t.text.clone(),
+            _ => return Err(EngineError::Other("not a text layer".into())),
+        }
+    };
+
+    if !looks_like_limon(&old_text) {
+        return Ok(json!({"layer": id, "detected": false, "converted": false}));
+    }
+
+    let converted = limon_to_unicode(&old_text);
+    s.execute("type.edit", json!({"layer": id, "text": converted}))?;
+    Ok(json!({"layer": id, "detected": true, "converted": true}))
 }
 
 fn run_unicode_to_limon(s: &mut Session, p: &Value) -> Result<Value> {
@@ -376,6 +445,16 @@ pub fn specs() -> Vec<CommandSpec> {
             params: r#"{"layer":id?} → converts active Text layer's Limon ASCII text into Khmer Unicode"#,
             enabled,
             run: run_limon_to_unicode,
+            journal: true,
+        },
+        CommandSpec {
+            id: "type.autoConvertLimon",
+            label: "Auto-Detect & Convert Limon to Unicode",
+            menu: &["Type", "Khmer Typography"],
+            shortcut: None,
+            params: r#"{"layer":id?} → automatically detects legacy Limon text and converts it to Khmer Unicode"#,
+            enabled,
+            run: run_auto_convert_limon,
             journal: true,
         },
         CommandSpec {
@@ -414,5 +493,16 @@ mod tests {
     fn test_limon_subconsonants() {
         assert_eq!(limon_to_unicode("kxk"), "ក្ក");
         assert_eq!(limon_to_unicode("kxt"), "ក្ត");
+    }
+
+    #[test]
+    fn test_looks_like_limon_detection() {
+        assert!(looks_like_limon("sYrIsxTI"));
+        assert!(looks_like_limon("kxt ekA"));
+        assert!(looks_like_limon("pxrH"));
+        assert!(!looks_like_limon("Hello World 2026"));
+        assert!(!looks_like_limon("AngkorPix Studio"));
+        assert!(!looks_like_limon("សួស្តីកម្ពុជា"));
+        assert!(!looks_like_limon(""));
     }
 }

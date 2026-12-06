@@ -1029,7 +1029,7 @@ fn saved_shapes_merge_new_builtin_khmer_ornaments_group() {
     let old_shapes: Vec<_> = super::shapes::builtin().into_iter().filter(|g| g.name != "Khmer Ornaments & Swashes").collect();
     s.load_presets_json(json!({"shapes": old_shapes}));
     let khmer = s.presets.shapes.iter().find(|g| g.name == "Khmer Ornaments & Swashes").expect("Khmer Ornaments & Swashes should be merged");
-    assert_eq!(khmer.items.len(), 6);
+    assert_eq!(khmer.items.len(), 14);
 }
 
 #[test]

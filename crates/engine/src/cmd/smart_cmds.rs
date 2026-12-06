@@ -77,7 +77,10 @@ pub fn decode_source(file_name: &str, bytes: &[u8]) -> Result<Document> {
             .map(|imported| imported.document)
             .map_err(|e| other(format!("can't read SVG smart object contents: {e}")));
     }
-    crate::file_cmds::import(file_name, bytes).map_err(|e| other(format!("can't read smart object contents \"{file_name}\": {e}")))
+    // Embedded smart objects have no interactive preflight dialog; allow between soft and hard RAM
+    // limits while still strictly enforcing the hard limit so large PSB mockups open cleanly.
+    let opts = photocraft_io::ImportOptions { psd_high_memory_approved: true, ..Default::default() };
+    crate::file_cmds::import_with_options(file_name, bytes, &opts).map_err(|e| other(format!("can't read smart object contents \"{file_name}\": {e}")))
 }
 
 fn base_name(path: &str) -> String {

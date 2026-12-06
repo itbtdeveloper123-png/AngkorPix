@@ -317,6 +317,20 @@ fn run_ai_cutout(doc: &Document, layer_id: LayerId, bounds: Rect, sample_all: bo
 
     // Sample layer or composite pixels in bounds
     let rgba_vec: Vec<[f32; 4]> = with_doc_sampler(doc, Some(layer_id), sample_all, |smp, _| smp.rgba(bounds));
+
+    // Fast path: Pure-Rust native ONNX Runtime (DirectML/CPU) with zero Python startup overhead.
+    // Automatically falls back to scripts/rmbg_infer.py or Cloud API when onnxruntime.dll or
+    // rmbg_model.onnx is not present, or when explicit Cloud API mode is requested.
+    if matches!(mode, "auto" | "standard" | "portrait" | "hair")
+        && let Ok(mask_alpha) = crate::ai_onnx::remove_background_native(w, h, &rgba_vec)
+    {
+        let mask_u8: Vec<u8> = mask_alpha.into_iter().map(|v| (v.clamp(0.0, 1.0) * 255.0).round() as u8).collect();
+        return Ok(CutoutResult {
+            region: Region { bbox: bounds, mask: mask_u8 },
+            rgba_pixels: None,
+        });
+    }
+
     let mut u8_data = Vec::with_capacity((w * h * 4) as usize);
     for px in &rgba_vec {
         u8_data.push((px[0].clamp(0.0, 1.0) * 255.0).round() as u8);

@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release version tag (e.g. v0.10.0)'
+        description: 'Release version tag (e.g. v0.24.0; blank = read Cargo.toml)'
         required: false
-        default: 'v0.10.0'
+        default: ''
 
 permissions:
   contents: write
@@ -41,40 +41,49 @@ jobs:
             $ver = "${{ inputs.version }}"
           }
           if (-not $ver) {
-            $ver = "v0.10.0"
+            $cargoVer = (Select-String -Path "Cargo.toml" -Pattern '^\s*version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
+            $ver = if ($cargoVer) { "v$cargoVer" } else { "v0.24.0" }
           }
+          $verNum = $ver.TrimStart('v')
           echo "VERSION=$ver" >> $env:GITHUB_ENV
+          echo "VERSION_NUM=$verNum" >> $env:GITHUB_ENV
           echo "tag=$ver" >> $env:GITHUB_OUTPUT
 
       - name: Build AngkorPix (Release)
-        run: cargo build --release -p angkorpix
+        run: cargo build --release -p angkorpix --bin angkorpix
 
-      - name: Package Windows Binary
+      - name: Install Inno Setup 6
         shell: pwsh
         run: |
-          $ver = "$env:VERSION"
-          $packageDir = "AngkorPix-$ver-windows-x64"
-          New-Item -ItemType Directory -Force -Path $packageDir | Out-Null
-          
-          # Copy release binary
-          Copy-Item "target\release\angkorpix.exe" -Destination "$packageDir\"
-          
-          # Copy portable marker
-          if (Test-Path "packaging\windows\portable.txt") {
-            Copy-Item "packaging\windows\portable.txt" -Destination "$packageDir\"
+          choco install innosetup --no-progress -y
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            $iscc = (Get-Command ISCC.exe -ErrorAction Stop).Source
           }
-          
-          # Create ZIP archive
-          $zipName = "AngkorPix-$ver-windows-x64.zip"
-          Compress-Archive -Path "$packageDir\*" -DestinationPath "$zipName" -Force
-          Write-Host "Created archive: $zipName"
+          echo "ISCC_EXE=$iscc" >> $env:GITHUB_ENV
+
+      - name: Build Windows Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "release-artifacts" | Out-Null
+          & "$env:ISCC_EXE" "/DMyAppVersion=$env:VERSION_NUM" "/Orelease-artifacts" "packaging\windows\angkorpix.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package Windows Portable ZIP
+        shell: pwsh
+        run: |
+          & ".\packaging\windows\make-portable.ps1" -Version "$env:VERSION_NUM" -OutDir "release-artifacts"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Create or Update GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.get_version.outputs.tag }}
           name: AngkorPix ${{ steps.get_version.outputs.tag }}
-          files: AngkorPix-*-windows-x64.zip
+          files: |
+            release-artifacts/AngkorPix-Setup-*.exe
+            release-artifacts/*Portable*.zip
+            release-artifacts/*portable*.zip
           draft: false
           prerelease: false
           generate_release_notes: true

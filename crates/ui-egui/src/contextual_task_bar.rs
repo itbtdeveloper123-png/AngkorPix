@@ -1114,12 +1114,14 @@ fn render_one_click_tools_popup_content(app: &mut PhotocraftApp, ui: &mut Ui, _t
     ui.label(egui::RichText::new(tl!("ឧបករណ៍ជំនាញ ចុចមួយភ្លែតបានផលភ្លាមៗ ដោយមិនបាច់សារ៉េអីច្រើន")).small().weak());
     ui.separator();
 
-    let actions: [(&str, &str, &str, &str, Color32); 23] = [
+    let actions: [(&str, &str, &str, &str, Color32); 25] = [
         ("photo.idPhotoGrid", "ID Photo Studio Grid", "រៀបចំរូបថតកាត 4x6 / 3x4 ពេញក្រដាស 4R / A4", "1-Click passport & ID grid with cutting lines", Color32::from_rgb(14, 165, 233)),
         ("photo.smartCropId", "Smart ID Photo Crop", "កាត់តម្រឹមរូបថត ID ស្វ័យប្រវត្តិ (4x6, 3x4, 2x3, Passport)", "Auto-center portrait & crop to official 300 DPI ID dimensions", Color32::from_rgb(14, 165, 233)),
         ("photo.stampWatermark", "Stamp Watermark / Logo", "បោះត្រា Logo ឬ Watermark ស្ទូឌីយោ", "Stamp studio watermark logo or text with opacity", Color32::from_rgb(139, 92, 246)),
         ("photo.colorGradeStudio", "Khmer Studio Color Grade", "ពណ៌ស្ទីលស្ទូឌីយោខ្មែរ (Angkor Gold, Wedding Pastel, etc.)", "Apply non-destructive Khmer studio color presets", Color32::from_rgb(245, 158, 11)),
         ("photo.restoreOldPhoto", "Restore Old Photo", "ជួសជុលរូបថតចាស់ និងលុបស្នាមឆ្កូត", "Adaptive contrast, unsharp mask, scratch reduction", Color32::from_rgb(236, 72, 153)),
+        ("type.extrude3d", "3D Extrude Text & Shape", "បង្កើតអក្សរ និងរូបរាង 3D ឈើឆ្លាក់/មាស (1-Click)", "Non-destructive 3D extruded depth & bevel group", Color32::from_rgb(217, 119, 6)),
+        ("type.autoConvertLimon", "Smart Limon Auto-Convert", "ស្គាល់ និងបំប្លែងពុម្ពអក្សរ Limon ស្វ័យប្រវត្តិ", "Auto-detect legacy Limon text and convert to Khmer Unicode", Color32::from_rgb(234, 88, 12)),
         ("type.limonToUnicode", "Limon ➔ Khmer Unicode", "បំប្លែងពុម្ពអក្សរ Limon ទៅជា Unicode ស្វ័យប្រវត្តិ", "Convert legacy Limon text layers to Unicode", Color32::from_rgb(234, 88, 12)),
         ("type.unicodeToLimon", "Khmer Unicode ➔ Limon", "បំប្លែង Unicode ទៅជា Limon សម្រាប់រោងពុម្ព", "Convert Khmer Unicode text back to Limon", Color32::from_rgb(249, 115, 22)),
         ("quickAction.aiRemove", "AI Inpaint / Remove", "លុប Watermark និងវត្ថុដោយ AI (LaMa)", "Photorealistic AI Generative Inpainting", Color32::from_rgb(168, 85, 247)),

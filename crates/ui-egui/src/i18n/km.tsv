@@ -4688,6 +4688,8 @@ navigator	Zoom	ការពង្រីក/បង្រួម (Zoom)
 	Standee Banner 80 x 200 cm	បដា Standee 80 x 200 cm
 @id	photo.idPhotoGrid	រៀបចំរូបថតកាត 4x6 / 3x4 ពេញក្រដាស
 @id	type.limonToUnicode	បំប្លែងពុម្ពអក្សរ Limon ទៅជា Unicode
+@id	type.autoConvertLimon	ស្គាល់ និងបំប្លែង Limon ទៅជា Unicode ស្វ័យប្រវត្តិ
+@id	type.extrude3d	បង្កើតអក្សរ និងរូបរាង 3D (3D Extrude)
 @id	type.unicodeToLimon	បំប្លែង Unicode ទៅជា Limon
 @id	type.khmerWordBreak	កាត់ពាក្យខ្មែរ (Word Break ដោយស្វ័យប្រវត្តិ)
 @id	type.khmerStripWordBreak	ដកការកាត់ពាក្យខ្មែរចេញ (Strip Word Break)

@@ -593,6 +593,17 @@ fn run_ai_inpaint(
 
     let rgba_vec = sample_inpaint_pixels(doc, layer_id, bounds, w, h);
 
+    // Fast path: Pure-Rust native ONNX Runtime LaMa inpainting when a mask is provided and
+    // no text-prompt generative fill or cloud engine was requested.
+    let use_native_lama = prompt.is_none_or(|pr| pr.trim().is_empty())
+        && matches!(engine, None | Some("lama") | Some("auto"));
+    if use_native_lama
+        && let Some(cov) = mask_cov
+        && let Ok(res_rgba) = crate::ai_onnx::inpaint_native(w, h, &rgba_vec, cov)
+    {
+        return Ok(res_rgba);
+    }
+
     let mut u8_img = Vec::with_capacity((w * h * 4) as usize);
     for px in &rgba_vec {
         u8_img.push((px[0].clamp(0.0, 1.0) * 255.0).round() as u8);
