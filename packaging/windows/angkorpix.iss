@@ -52,10 +52,12 @@ Source: "..\..\assets\*"; DestDir: "{app}\assets"; Flags: ignoreversion recurses
 ; Inference Scripts with Built-in API Keys (Poof.bg 11 keys + remove.bg + Cloudflare AI)
 Source: "..\..\scripts\*"; DestDir: "{app}\scripts"; Flags: ignoreversion recursesubdirs createallsubdirs
 
-; Local AI Models (Background removal & Inpainting)
+; Local AI Models & Native Rust ONNX Runtime DLLs (DirectML/CPU, zero Python required)
 Source: "..\..\models\rmbg_model.onnx"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "..\..\models\lama.onnx"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "..\..\models\README.md"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "..\..\models\onnxruntime*.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "..\..\models\DirectML.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 
 ; AI Setup & Documentation
 Source: "..\..\setup-ai-directml.cmd"; DestDir: "{app}"; Flags: ignoreversion
@@ -210,7 +212,6 @@ Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.psb\shell\OpenWithA
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
-Filename: "{app}\setup-ai-directml.cmd"; Description: "Setup AI & DirectML GPU Acceleration (Automatic Engine Setup)"; Flags: postinstall skipifsilent shellexec
 
 [InstallDelete]
 Type: files; Name: "{app}\{#MyAppExeName}"
