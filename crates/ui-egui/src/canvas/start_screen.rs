@@ -151,7 +151,12 @@ fn render_start_content(app: &mut PhotocraftApp, ui: &mut egui::Ui, recent: &[St
     let (sep_r, _) = ui.allocate_exact_size(egui::vec2(content_w, 1.0), Sense::hover());
     ui.painter().line_segment([sep_r.min, egui::pos2(sep_r.max.x, sep_r.min.y)], egui::Stroke::new(1.0, t.separator));
 
-    ui.add_space(24.0);
+    ui.add_space(18.0);
+
+    // 1-Click Khmer Templates Gallery (always visible on the Home screen)
+    render_khmer_templates_gallery(app, ui, content_w);
+
+    ui.add_space(20.0);
 
     if recent.is_empty() {
         render_first_run_content(app, ui, content_w);
@@ -160,6 +165,99 @@ fn render_start_content(app: &mut PhotocraftApp, ui: &mut egui::Ui, recent: &[St
     }
 
     ui.add_space(24.0);
+}
+
+fn render_khmer_templates_gallery(app: &mut PhotocraftApp, ui: &mut egui::Ui, content_w: f32) {
+    let t = crate::theme::Tokens::get(ui.ctx());
+    ui.horizontal(|ui| {
+        ui.label(
+            egui::RichText::new(tl!("គំរូឌីហ្សាញខ្មែរស្រាប់ៗ (Khmer Templates)"))
+                .font(crate::theme::semibold(14.0))
+                .color(t.text),
+        );
+        ui.add_space(6.0);
+        ui.label(
+            egui::RichText::new(tl!("ចុចបើកកែអក្សរ និងរូបភាពបានភ្លាមៗ"))
+                .font(egui::FontId::proportional(11.5))
+                .color(t.text_dim),
+        );
+    });
+    ui.add_space(10.0);
+
+    let templates: [(&str, &str, &str, egui::Color32, egui::Color32); 6] = [
+        ("weddingCard", "ធៀបការខ្មែរ", "13×18 cm · Royal Gold", egui::Color32::from_rgb(98, 16, 28), egui::Color32::from_rgb(232, 186, 76)),
+        ("certificate", "វិញ្ញាបនបត្រ A4", "A4 Landscape · 150 DPI", egui::Color32::from_rgb(245, 236, 214), egui::Color32::from_rgb(186, 138, 30)),
+        ("promoPoster", "Poster ផ្សព្វផ្សាយ", "1080×1350 · Facebook/IG", egui::Color32::from_rgb(14, 44, 52), egui::Color32::from_rgb(242, 174, 46)),
+        ("nameCard", "នាមប័ណ្ណខ្មែរ", "9×5.4 cm · 300 DPI", egui::Color32::from_rgb(24, 27, 36), egui::Color32::from_rgb(222, 176, 72)),
+        ("socialCover", "Facebook / YT Cover", "1640×924 · 16:9 HD", egui::Color32::from_rgb(32, 22, 74), egui::Color32::from_rgb(244, 146, 54)),
+        ("standee", "បដា Standee", "80×200 cm · Print Ready", egui::Color32::from_rgb(18, 40, 92), egui::Color32::from_rgb(235, 188, 72)),
+    ];
+
+    let cols = if content_w >= 860.0 {
+        6usize
+    } else if content_w >= 540.0 {
+        3
+    } else {
+        2
+    };
+    let gap = 10.0;
+    let card_w = ((content_w - gap * (cols as f32 - 1.0)) / cols as f32).clamp(115.0, 210.0);
+    let card_h = 92.0;
+
+    for row in templates.chunks(cols) {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = gap;
+            for &(id, title, subtitle, bg_col, accent_col) in row {
+                let (r, resp) = ui.allocate_exact_size(egui::vec2(card_w, card_h), Sense::click());
+                resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, title));
+                let resp = resp.on_hover_cursor(egui::CursorIcon::PointingHand);
+                let hov = resp.hovered();
+
+                let p = ui.painter();
+                let card_bg = if hov { t.hover } else { t.dock };
+                let border = if hov { accent_col } else { t.separator };
+                p.rect_filled(r, 6.0, card_bg);
+                p.rect_stroke(r, 6.0, egui::Stroke::new(if hov { 1.5 } else { 1.0 }, border), egui::StrokeKind::Inside);
+
+                // Mini decorative template preview swatch at top of card
+                let preview_r = Rect::from_min_max(
+                    egui::pos2(r.left() + 8.0, r.top() + 8.0),
+                    egui::pos2(r.right() - 8.0, r.top() + 44.0),
+                );
+                p.rect_filled(preview_r, 4.0, bg_col);
+                p.rect_stroke(
+                    preview_r.shrink(3.0),
+                    2.0,
+                    egui::Stroke::new(1.0, accent_col),
+                    egui::StrokeKind::Inside,
+                );
+                // Simulated Khmer title bar inside mini preview
+                let bar_w = preview_r.width() * 0.52;
+                let bar_r = Rect::from_center_size(preview_r.center(), egui::vec2(bar_w, 4.0));
+                p.rect_filled(bar_r, 2.0, accent_col);
+
+                p.text(
+                    egui::pos2(r.left() + 10.0, r.top() + 58.0),
+                    egui::Align2::LEFT_CENTER,
+                    title,
+                    crate::theme::semibold(12.0),
+                    t.text,
+                );
+                p.text(
+                    egui::pos2(r.left() + 10.0, r.top() + 76.0),
+                    egui::Align2::LEFT_CENTER,
+                    subtitle,
+                    egui::FontId::proportional(10.0),
+                    t.text_dim,
+                );
+
+                if resp.clicked() {
+                    let _ = app.run("file.newKhmerTemplate", serde_json::json!({"template": id}));
+                }
+            }
+        });
+        ui.add_space(gap);
+    }
 }
 
 fn render_first_run_content(app: &mut PhotocraftApp, ui: &mut egui::Ui, content_w: f32) {

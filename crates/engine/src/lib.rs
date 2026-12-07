@@ -136,6 +136,7 @@ pub use cmd::photo_cmds;
 pub use cmd::id_photo_cmds;
 pub use cmd::khmer_3d_cmds;
 pub use cmd::khmer_limon_cmds;
+pub use cmd::khmer_templates_cmds;
 pub use cmd::khmer_word_break_cmds;
 pub use cmd::photo_restore_cmds;
 pub use cmd::recovery_cmds;
