@@ -189,6 +189,9 @@ pub(super) fn checked(app: &PhotocraftApp, id: &str) -> Option<bool> {
             _ => None,
         };
     }
+    if id == "select.editInQuickMaskMode" {
+        return Some(app.session.active().is_some_and(|d| d.doc.quick_mask.is_some()));
+    }
     let e = &app.ui.extras;
     match id {
         "view.rulers" => return Some(e.rulers),

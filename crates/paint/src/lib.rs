@@ -418,3 +418,6 @@ mod mixer_load_supply_tests;
 
 #[cfg(test)]
 mod smoothing_catch_up_default_tests;
+
+#[cfg(test)]
+mod brush_dual_hard_mix_tests;
