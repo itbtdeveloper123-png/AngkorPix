@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release version tag (e.g. v0.26.0; blank = read Cargo.toml)'
+        description: 'Release version tag (e.g. v0.27.0; blank = read Cargo.toml)'
         required: false
         default: ''
 
@@ -42,7 +42,7 @@ jobs:
           }
           if (-not $ver) {
             $cargoVer = (Select-String -Path "Cargo.toml" -Pattern '^\s*version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
-            $ver = if ($cargoVer) { "v$cargoVer" } else { "v0.26.0" }
+            $ver = if ($cargoVer) { "v$cargoVer" } else { "v0.27.0" }
           }
           $verNum = $ver.TrimStart('v')
           echo "VERSION=$ver" >> $env:GITHUB_ENV
