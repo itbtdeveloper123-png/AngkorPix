@@ -1431,11 +1431,15 @@ cameraRaw	Shadows	ស្រមោល (Shadows)
 	Memory usage mb	ការប្រើប្រាស់អង្គចងចាំ (MB)
 	Metadata	ទិន្នន័យមេតា (Metadata)
 	Metal	Metal
+	Meters	ម៉ែត្រ
 	Millimeters	មីលីម៉ែត្រ
 	Nearest neighbor	Nearest Neighbor (រក្សាគែមភីកសែល)
 	Never	មិនដែល
 	Normal tip	ធម្មតា ចុងជក់
 	OpenGL	OpenGL
+	Open Documents	ឯកសារកំពុងបើក
+	Collapse documents sidebar	បង្រួមផ្ទាំងឯកសារខាងឆ្វេង
+	Show documents sidebar	បង្ហាញផ្ទាំងឯកសារខាងឆ្វេង
 	Other	ផ្សេងៗ
 	Overscroll	អូសហួសគែមផ្ទាំង
 	Percent	ភាគរយ
@@ -3802,6 +3806,8 @@ curves	Smooth	រលូន (Smooth)
 	Document Size	ទំហំឯកសារ (Document Size)
 	Documentation	ឯកសារជំនួយ (Documentation)
 	Documents	ឯកសារ (Documents)
+	Show Open Documents Sidebar	បង្ហាញរបារឯកសារកំពុងបើក
+	Hide Open Documents Sidebar	លាក់របារឯកសារកំពុងបើក
 	Dodge/Burn	បន្ថែមពន្លឺ/ស្រមោល (Dodge/Burn)
 	Dont Enlarge	កុំពង្រីកលើសទំហំដើម
 	Drag to move the layer	អូសដើម្បីរំកិលស្រទាប់

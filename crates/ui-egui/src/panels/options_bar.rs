@@ -449,6 +449,17 @@ fn marquee_options(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
         opt_label(ui, tl!("Height"));
         if fixed_size {
             picked = fixed_size_field(ui, &mut o.marquee_height, units, size[1]).or(picked);
+            let unit_choices = [
+                ("pixels".to_string(), "px"),
+                ("inches".to_string(), "in"),
+                ("cm".to_string(), "cm"),
+                ("mm".to_string(), "mm"),
+                ("m".to_string(), "m"),
+                ("points".to_string(), "pt"),
+                ("picas".to_string(), "pica"),
+                ("percent".to_string(), "%"),
+            ];
+            widgets::dropdown(ui, "marquee-unit", tl!("Units"), &mut o.marquee_unit, &unit_choices, 54.0);
         } else {
             widgets::value_field(ui, &mut o.marquee_height, crate::tool_memory::style_range(&o.marquee_style), "", 62.0);
         }
@@ -1005,7 +1016,17 @@ fn fixed_size_field(ui: &mut egui::Ui, px: &mut f32, units: widgets::FieldUnits,
         *px = unit.to_px(f64::from(v), dpi, extent, ppi).clamp(1.0, FIXED_SIZE_MAX_PX) as f32;
     }
     let mut picked = None;
-    resp.context_menu(|ui| picked = crate::rulers::unit_menu(ui, unit));
+    if (resp.changed() || resp.lost_focus())
+        && let Some(typed_unit) = widgets::take_typed_unit(ui.ctx(), resp.id)
+        && typed_unit != unit
+    {
+        picked = Some(typed_unit.name());
+    }
+    resp.context_menu(|ui| {
+        if let Some(chosen) = crate::rulers::unit_menu(ui, unit) {
+            picked = Some(chosen);
+        }
+    });
     picked
 }
 

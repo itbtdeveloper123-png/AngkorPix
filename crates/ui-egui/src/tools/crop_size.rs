@@ -110,6 +110,7 @@ fn unit_name(unit: Unit) -> &'static str {
         Unit::Inches => tl!("Inches"),
         Unit::Centimeters => tl!("Centimeters"),
         Unit::Millimeters => tl!("Millimeters"),
+        Unit::Meters => tl!("Meters"),
         Unit::Points => tl!("Points"),
         Unit::Picas => tl!("Picas"),
         Unit::Percent => tl!("Percent"),

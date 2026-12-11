@@ -50,7 +50,7 @@ macro_rules! choice {
 
 choice!(
     /// Length units for rulers, the Info panel and size dialogs.
-    Unit { Pixels = "pixels", Inches = "inches", Centimeters = "cm", Millimeters = "mm", Points = "points", Picas = "picas", Percent = "percent" } default Pixels
+    Unit { Pixels = "pixels", Inches = "inches", Centimeters = "cm", Millimeters = "mm", Meters = "m", Points = "points", Picas = "picas", Percent = "percent" } default Pixels
 );
 choice!(TypeUnit { Points = "points", Pixels = "pixels", Millimeters = "mm" } default Points);
 choice!(PointSize { PostScript = "postScript", Traditional = "traditional" } default PostScript);
@@ -140,6 +140,7 @@ impl Unit {
             Unit::Inches => px / dpi,
             Unit::Centimeters => px / dpi * 2.54,
             Unit::Millimeters => px / dpi * 25.4,
+            Unit::Meters => px / dpi * 0.0254,
             Unit::Points => px / dpi * ppi,
             Unit::Picas => px / dpi * ppi / 12.0,
             Unit::Percent => px / extent.max(1e-6) * 100.0,
@@ -153,6 +154,7 @@ impl Unit {
             Unit::Inches => v * dpi,
             Unit::Centimeters => v / 2.54 * dpi,
             Unit::Millimeters => v / 25.4 * dpi,
+            Unit::Meters => v / 0.0254 * dpi,
             Unit::Points => v / ppi.max(1e-6) * dpi,
             Unit::Picas => v * 12.0 / ppi.max(1e-6) * dpi,
             Unit::Percent => v * extent / 100.0,
@@ -165,6 +167,7 @@ impl Unit {
             Unit::Inches => "in",
             Unit::Centimeters => "cm",
             Unit::Millimeters => "mm",
+            Unit::Meters => "m",
             Unit::Points => "pt",
             Unit::Picas => "pica",
             Unit::Percent => "%",
@@ -178,7 +181,7 @@ impl Unit {
             Unit::Pixels => 0,
             Unit::Points | Unit::Percent => 1,
             Unit::Millimeters | Unit::Centimeters | Unit::Picas => 2,
-            Unit::Inches => 3,
+            Unit::Inches | Unit::Meters => 3,
         }
     }
     /// A length as typed in Photoshop's numeric fields: a number with an optional unit suffix
@@ -278,6 +281,7 @@ impl Unit {
             "in" | "inch" | "inches" | "\"" => Unit::Inches,
             "cm" | "centimeter" | "centimeters" | "centimetre" | "centimetres" => Unit::Centimeters,
             "mm" | "millimeter" | "millimeters" | "millimetre" | "millimetres" => Unit::Millimeters,
+            "m" | "meter" | "meters" | "metre" | "metres" => Unit::Meters,
             "pt" | "point" | "points" => Unit::Points,
             "pc" | "pica" | "picas" => Unit::Picas,
             "%" | "percent" => Unit::Percent,

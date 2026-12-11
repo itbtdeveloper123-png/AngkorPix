@@ -375,11 +375,14 @@ fn low_resolution_previews_default_on_and_switch_off() {
 
 #[test]
 fn units_convert_both_ways() {
-    for u in [Unit::Pixels, Unit::Inches, Unit::Centimeters, Unit::Millimeters, Unit::Points, Unit::Picas, Unit::Percent] {
+    for u in [Unit::Pixels, Unit::Inches, Unit::Centimeters, Unit::Millimeters, Unit::Meters, Unit::Points, Unit::Picas, Unit::Percent] {
         let v = u.from_px(450.0, 300.0, 900.0, 72.0);
         assert!((u.to_px(v, 300.0, 900.0, 72.0) - 450.0).abs() < 1e-9, "{u:?}");
     }
     assert_eq!(Unit::Inches.from_px(600.0, 300.0, 0.0, 72.0), 2.0);
+    assert!((Unit::Meters.from_px(300.0, 300.0, 0.0, 72.0) - 0.0254).abs() < 1e-9);
+    assert_eq!(Unit::parse_length("1.5 m"), Some((1.5, Some(Unit::Meters))));
+    assert_eq!(Unit::from_suffix("meters"), Some(Unit::Meters));
     assert_eq!(Unit::Points.from_px(300.0, 300.0, 0.0, 72.0), 72.0);
     assert_eq!(Unit::Percent.from_px(450.0, 300.0, 900.0, 72.0), 50.0);
     let r = UnitsAndRulers { rulers: Unit::Centimeters, ..Default::default() };

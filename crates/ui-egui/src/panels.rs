@@ -29,6 +29,7 @@ pub mod color_hud;
 pub mod color_panel_ui;
 pub mod comps_ui;
 pub mod doc_props_ui;
+pub mod doc_sidebar;
 mod dock;
 pub mod histogram_panel;
 mod history;

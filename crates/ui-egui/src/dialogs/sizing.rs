@@ -10,8 +10,16 @@ use crate::PhotocraftApp;
 use crate::state::DialogKind;
 use crate::theme::Tokens;
 
-const UNITS: [(&str, &str); 7] =
-    [("px", "Pixels"), ("percent", "Percent"), ("in", "Inches"), ("cm", "Centimeters"), ("mm", "Millimeters"), ("pt", "Points"), ("pica", "Picas")];
+const UNITS: [(&str, &str); 8] = [
+    ("px", "Pixels"),
+    ("percent", "Percent"),
+    ("in", "Inches"),
+    ("cm", "Centimeters"),
+    ("mm", "Millimeters"),
+    ("m", "Meters"),
+    ("pt", "Points"),
+    ("pica", "Picas"),
+];
 
 /// Width-only unit of Image Size and Canvas Size (height has no Columns). Image Size measures it
 /// in columns of Preferences › Units & Rulers › Column Size; Canvas Size in whole inches (see
@@ -72,6 +80,7 @@ fn pref_unit(u: photocraft_engine::prefs::Unit) -> &'static str {
         Unit::Inches => "in",
         Unit::Centimeters => "cm",
         Unit::Millimeters => "mm",
+        Unit::Meters => "m",
         Unit::Points => "pt",
         Unit::Picas => "pica",
     }
@@ -251,6 +260,7 @@ fn to_unit(px: f64, unit: &str, orig: f64, res: f64, ppi: f64) -> f64 {
         "in" => px / res.max(1.0),
         "cm" => px / res.max(1.0) * 2.54,
         "mm" => px / res.max(1.0) * 25.4,
+        "m" => px / res.max(1.0) * 0.0254,
         "pt" => px / res.max(1.0) * ppi,
         "pica" => px / res.max(1.0) * ppi / 12.0,
         _ => px,
@@ -263,6 +273,7 @@ fn from_unit(v: f64, unit: &str, orig: f64, res: f64, ppi: f64) -> f64 {
         "in" => v * res,
         "cm" => v / 2.54 * res,
         "mm" => v / 25.4 * res,
+        "m" => v / 0.0254 * res,
         "pt" => v / ppi * res,
         "pica" => v / ppi * 12.0 * res,
         _ => v,

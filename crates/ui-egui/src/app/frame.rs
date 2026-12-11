@@ -337,6 +337,7 @@ impl PhotocraftApp {
             // between the canvas and the dock, not outside the dock at the window edge.
             panels::dock_panel(self, ui);
             panels::toolbar(self, ui);
+            panels::doc_sidebar::show(self, ui);
             let t = theme::Tokens::get(&ctx);
             let backdrop = if is_home { t.canvas } else if chrome { prefs_ui::pasteboard_color(self).unwrap_or(t.canvas) } else { egui::Color32::BLACK };
             egui::CentralPanel::default().frame(egui::Frame::NONE.fill(backdrop)).show(ui, |ui| {
@@ -345,6 +346,7 @@ impl PhotocraftApp {
         } else {
             if toolbar_shown {
                 panels::toolbar(self, ui);
+                panels::doc_sidebar::show(self, ui);
             }
             if docking {
                 panels::dock_area(self, ui);

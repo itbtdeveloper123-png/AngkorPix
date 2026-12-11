@@ -21,6 +21,9 @@ pub struct ChromeState {
     /// View mode for recent files on the Home screen: true = visual thumbnail card grid, false = text list.
     #[serde(default = "yes")]
     pub home_recent_grid: bool,
+    /// Left open-documents card sidebar beside the Tools strip (true = expanded, false = collapsed handle).
+    #[serde(default = "yes")]
+    pub doc_sidebar: bool,
 }
 
 fn yes() -> bool {
@@ -44,7 +47,7 @@ impl ChromeState {
 
 impl Default for ChromeState {
     fn default() -> Self {
-        Self { status_info: "dimensions".into(), home: None, home_recent_grid: true }
+        Self { status_info: "dimensions".into(), home: None, home_recent_grid: true, doc_sidebar: true }
     }
 }
 

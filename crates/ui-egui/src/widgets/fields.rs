@@ -656,8 +656,19 @@ fn number_edit(
                 // it holds while the number is being typed is then the one it keeps, where rounding
                 // it after the DragValue wrote it down would rewrite the text under the typist.
                 let v = if integer { v.map(|v| v.round()) } else { v };
-                // Whether the text being typed is a number at all, for [`typed_text_parses`].
-                ctx.data_mut(|d| d.insert_temp(id.with("parses"), v.is_some()));
+                // Whether the text being typed is a number at all, for [`typed_text_parses`],
+                // plus any explicit unit suffix typed (e.g. `3 cm`, `2 m`) for [`take_typed_unit`].
+                let typed_unit = photocraft_engine::prefs::Unit::parse_length(s).and_then(|(_, u)| u);
+                ctx.data_mut(|d| {
+                    d.insert_temp(id.with("parses"), v.is_some());
+                    if v.is_some() {
+                        if let Some(u) = typed_unit {
+                            d.insert_temp(id.with("typed_unit"), u);
+                        } else {
+                            d.remove_temp::<photocraft_engine::prefs::Unit>(id.with("typed_unit"));
+                        }
+                    }
+                });
                 if ctx.memory(|m| m.has_focus(id)) && !blank && plain(s).is_none() {
                     // Still typing arithmetic: hold it, and stop applying keystrokes once it parses.
                     ctx.data_mut(|d| d.insert_temp(held, v.is_some()));
@@ -701,6 +712,18 @@ fn number_edit(
 /// Text the field refuses for its length reads `false`, since the field keeps no number from it.
 pub fn typed_text_parses(ctx: &egui::Context, id: egui::Id) -> Option<bool> {
     ctx.data(|d| d.get_temp::<bool>(id.with("parses")))
+}
+
+/// Takes the explicit unit suffix last typed into a numeric field (e.g. `3 cm` → `Unit::Centimeters`),
+/// clearing it so subsequent frames don't re-apply it.
+pub fn take_typed_unit(ctx: &egui::Context, id: egui::Id) -> Option<photocraft_engine::prefs::Unit> {
+    ctx.data_mut(|d| {
+        let u = d.get_temp::<photocraft_engine::prefs::Unit>(id.with("typed_unit"));
+        if u.is_some() {
+            d.remove_temp::<photocraft_engine::prefs::Unit>(id.with("typed_unit"));
+        }
+        u
+    })
 }
 
 /// The zoom a zoom field's text stands for, with at most one decimal separator (`,` or `.`): a

@@ -26,7 +26,7 @@ pub struct Units<'s> {
 }
 
 /// Unit names a number may carry, longest first so `pica` wins over `pc`.
-const UNIT_NAMES: [(&str, Unit); 8] = [
+const UNIT_NAMES: [(&str, Unit); 9] = [
     ("pica", Unit::Picas),
     ("px", Unit::Pixels),
     ("pt", Unit::Points),
@@ -34,6 +34,7 @@ const UNIT_NAMES: [(&str, Unit); 8] = [
     ("in", Unit::Inches),
     ("cm", Unit::Centimeters),
     ("mm", Unit::Millimeters),
+    ("m", Unit::Meters),
     ("%", Unit::Percent),
 ];
 
