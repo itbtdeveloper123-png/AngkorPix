@@ -115,6 +115,7 @@ pub mod khmer_3d_cmds;
 pub mod khmer_limon_cmds;
 pub mod khmer_templates_cmds;
 pub mod khmer_word_break_cmds;
+pub mod match_font_cmds;
 pub mod photo_restore_cmds;
 pub mod recovery_cmds;
 pub mod studio_automation_cmds;
@@ -1439,6 +1440,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::khmer_limon_cmds::specs());
     v.extend(crate::khmer_templates_cmds::specs());
     v.extend(crate::khmer_word_break_cmds::specs());
+    v.extend(crate::match_font_cmds::specs());
     v.extend(crate::studio_automation_cmds::specs());
     v.extend(crate::photo_restore_cmds::specs());
     v.extend(crate::recovery_cmds::specs());

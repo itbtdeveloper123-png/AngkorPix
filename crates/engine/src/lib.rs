@@ -138,6 +138,7 @@ pub use cmd::khmer_3d_cmds;
 pub use cmd::khmer_limon_cmds;
 pub use cmd::khmer_templates_cmds;
 pub use cmd::khmer_word_break_cmds;
+pub use cmd::match_font_cmds;
 pub use cmd::photo_restore_cmds;
 pub use cmd::recovery_cmds;
 pub use cmd::studio_automation_cmds;

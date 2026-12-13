@@ -443,13 +443,13 @@ mod tests {
 
     #[test]
     fn paper_summary_detects_a4_and_formats_meters() {
-        let mut a4 = Document::new("Cert", Size::new(2480, 3508));
+        let mut a4 = Document::new("Cert", Size::new(2480, 3508), photocraft_doc::ColorMode::Rgb, photocraft_doc::SampleType::U8);
         a4.resolution_dpi = 300.0;
         let cm = UnitsAndRulers { rulers: Unit::Centimeters, ..Default::default() };
         let label = paper_summary(&a4, &cm);
         assert!(label.starts_with("A4 · "), "expected A4 prefix, got: {label}");
 
-        let mut banner = Document::new("Banner", Size::new(5906, 2953));
+        let mut banner = Document::new("Banner", Size::new(5906, 2953), photocraft_doc::ColorMode::Rgb, photocraft_doc::SampleType::U8);
         banner.resolution_dpi = 75.0;
         let meters = UnitsAndRulers { rulers: Unit::Meters, ..Default::default() };
         let banner_label = paper_summary(&banner, &meters);
