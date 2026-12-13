@@ -262,6 +262,7 @@ fn wraps(id: &str) -> bool {
             | "file.export.colorLookupTables"
             | "view.newGuideLayout"
             | "type.warpText"
+            | "type.matchFont"
             | "type.pasteLoremIpsum"
             | "image.applyImage"
             | "image.calculations"

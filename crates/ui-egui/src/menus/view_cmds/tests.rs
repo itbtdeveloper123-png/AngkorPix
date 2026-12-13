@@ -691,6 +691,9 @@ fn engine_commands_open_their_dialogs() {
     app.ui.dialog_mut(d).unwrap().fields.insert("style".into(), json!("arc"));
     crate::dialogs::confirm(&mut app, d).unwrap();
     assert!(app.run("type.info", json!({})).unwrap()["warp"]["style"] == "warpArc");
+    let d = menu(&mut app, &ctx, "type.matchFont", json!({})).unwrap()["dialog"].as_u64().unwrap();
+    assert!(app.ui.dialog_mut(d).unwrap().fields.contains_key("__matchFont"));
+    crate::dialogs::confirm(&mut app, d).unwrap();
     // Batch needs a recorded action.
     assert!(menu(&mut app, &ctx, "file.automate.batch", json!({})).is_err());
     // Close Others keeps the active document's view (the documents are dirty; the unsaved-changes prompt is covered in discard_ui).
