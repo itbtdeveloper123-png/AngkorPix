@@ -3,12 +3,14 @@
 //!
 //! 100% native Rust, offline, and deterministic:
 //! - Extracts the target region (explicit `rect`, active selection bounds, or canvas bounds).
-//! - Automatically handles both dark-on-light and light-on-dark text using border polarity + Otsu
-//!   thresholding, then tight-crops the foreground glyph mask.
-//! - Computes visual typography descriptors (stroke density/weight, aspect ratio, edge complexity)
-//!   and a normalized `96 × 32` silhouette.
-//! - When `sampleText` is given, renders candidate installed fonts via `photocraft_text` and
-//!   ranks them by visual silhouette Dice/IoU + density + aspect similarity.
+//! - Uses RGB color-distance foreground segmentation from the border background plus automatic
+//!   outline/stroke stripping (so black text with a white outline on a colored banner extracts
+//!   the true inner glyph ink, not the hollow outline).
+//! - Computes height-normalized, space-invariant typography descriptors (`stroke_ratio`,
+//!   `char_density`, `hv_ratio`, 4-band vertical profile) and a `96 × 32` silhouette.
+//! - Renders installed system fonts via `photocraft_text` and ranks them by visual typography
+//!   similarity (plus pixel-to-pixel silhouette Dice similarity when `sampleText` matches the
+//!   crop box's aspect ratio).
 
 use photocraft_color::{Color, PixelFormat};
 use photocraft_doc::TextLayer;
@@ -20,8 +22,9 @@ use crate::{Result, Session};
 
 const NORM_W: usize = 96;
 const NORM_H: usize = 32;
+const FEAT_H: usize = 40;
 const MAX_SCAN_SIDE: usize = 512;
-const MAX_RENDER_CANDIDATES: usize = 72;
+const MAX_RENDER_CANDIDATES: usize = 220;
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![CommandSpec {
@@ -57,9 +60,16 @@ impl ScriptFilter {
 #[derive(Clone, Debug)]
 struct GlyphFeatures {
     mask: Vec<f32>,
+    /// Ink density over non-empty character columns (ignores inter-word spaces).
     density: f32,
+    /// Scale-invariant stroke thickness relative to glyph height (`2 * area / perimeter / H`).
+    stroke_ratio: f32,
+    /// Width / height of the tight foreground bounding box.
     aspect: f32,
-    edge_ratio: f32,
+    /// Horizontal edges / (horizontal + vertical edges).
+    hv_ratio: f32,
+    /// 4-band vertical ink distribution (top, upper-mid, lower-mid, bottom).
+    bands: [f32; 4],
     ink_w: usize,
     ink_h: usize,
 }
@@ -117,7 +127,8 @@ fn run_match_font(s: &mut Session, p: &Value) -> Result<Value> {
         "crop": [crop.x0, crop.y0, crop.width(), crop.height()],
         "inkSize": [features.ink_w, features.ink_h],
         "density": (features.density * 1000.0).round() / 1000.0,
-        "weightHint": weight_hint(features.density),
+        "strokeRatio": (features.stroke_ratio * 1000.0).round() / 1000.0,
+        "weightHint": weight_hint(features.stroke_ratio, features.density),
         "scriptDetected": script_detected,
         "matches": matches,
     }))
@@ -172,9 +183,6 @@ fn resolve_crop_rect(st: &crate::DocState, p: &Value, canvas: Rect, cmd: &str) -
 }
 
 fn extract_canvas_features(doc: &photocraft_doc::Document, crop: Rect) -> Result<GlyphFeatures> {
-    let cw = crop.width().max(1) as usize;
-    let ch = crop.height().max(1) as usize;
-    // Cap rendered region so huge canvases never allocate gigabytes.
     let area = if u64::from(crop.width()) * u64::from(crop.height()) > photocraft_compose::MAX_RENDER_PIXELS {
         Rect::new(crop.x0, crop.y0, crop.x0.saturating_add(crop.width().min(2048) as i32), crop.y0.saturating_add(crop.height().min(2048) as i32))
     } else {
@@ -184,38 +192,32 @@ fn extract_canvas_features(doc: &photocraft_doc::Document, crop: Rect) -> Result
     let rh = area.height().max(1) as usize;
     let px = photocraft_compose::render(doc, area).over_background([1.0, 1.0, 1.0]).into_px();
 
-    // Downsample to <= MAX_SCAN_SIDE on the longer edge for fast Otsu thresholding.
+    // Downsample to <= MAX_SCAN_SIDE on the longer edge while keeping enough vertical resolution.
     let scale = (rw.max(rh) as f32 / MAX_SCAN_SIDE as f32).max(1.0);
     let sw = ((rw as f32 / scale).round() as usize).clamp(1, MAX_SCAN_SIDE);
     let sh = ((rh as f32 / scale).round() as usize).clamp(1, MAX_SCAN_SIDE);
-    let mut luma = Vec::with_capacity(sw * sh);
+    let mut rgb = Vec::with_capacity(sw * sh);
     for y in 0..sh {
         let sy = ((y as f32 * scale) as usize).min(rh - 1);
         for x in 0..sw {
             let sx = ((x as f32 * scale) as usize).min(rw - 1);
             let c = px.get(sy * rw + sx).copied().unwrap_or([1.0; 4]);
-            let y_luma = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]).clamp(0.0, 1.0);
-            luma.push(y_luma);
+            rgb.push([c[0].clamp(0.0, 1.0), c[1].clamp(0.0, 1.0), c[2].clamp(0.0, 1.0)]);
         }
     }
-    let _ = (cw, ch);
-    Ok(binarize_and_extract(&luma, sw, sh))
+    Ok(binarize_rgb_and_extract(&rgb, sw, sh))
 }
 
-/// Binarizes a grayscale patch (automatically detecting light-on-dark vs dark-on-light via border
-/// brightness + Otsu threshold), tight-crops the foreground ink, and extracts typography features.
-fn binarize_and_extract(luma: &[f32], w: usize, h: usize) -> GlyphFeatures {
-    if w == 0 || h == 0 || luma.len() < w * h {
-        return empty_features();
+fn otsu_threshold_01(vals: &[f32]) -> f32 {
+    if vals.is_empty() {
+        return 0.5;
     }
-
-    // 1. Otsu threshold on 256-bin histogram.
     let mut hist = [0u32; 256];
-    for &v in &luma[..w * h] {
+    for &v in vals {
         let bin = (v.clamp(0.0, 1.0) * 255.0).round() as usize;
         hist[bin.min(255)] += 1;
     }
-    let total = (w * h) as f64;
+    let total = vals.len() as f64;
     let sum_all: f64 = hist.iter().enumerate().map(|(i, &c)| i as f64 * f64::from(c)).sum();
     let mut sum_b = 0.0;
     let mut w_b = 0.0;
@@ -240,25 +242,126 @@ fn binarize_and_extract(luma: &[f32], w: usize, h: usize) -> GlyphFeatures {
             best_t = t;
         }
     }
-    let thresh = best_t as f32 / 255.0;
+    best_t as f32 / 255.0
+}
 
-    // 2. Polarity from the patch border: if border is mostly dark, foreground is light pixels.
-    let mut border_sum = 0.0f32;
+/// Segments text foreground from RGB pixels:
+/// 1. Estimates border background RGB and computes normalized RGB distance to background.
+/// 2. Otsu-thresholds color distance to isolate the full foreground (`fg_any`, text + any outline).
+/// 3. Detects two-tone stroked/outlined text (e.g. black bold letters with white outline on a blue
+///    banner, or white letters with black outline): the tone that touches the background less is
+///    the true inner glyph fill, while the outer tone is the decorative stroke!
+fn binarize_rgb_and_extract(rgb: &[[f32; 3]], w: usize, h: usize) -> GlyphFeatures {
+    if w == 0 || h == 0 || rgb.len() < w * h {
+        return empty_features();
+    }
+    let n = w * h;
+
+    // 1. Border average RGB (background estimate).
+    let mut bg = [0.0f32; 3];
     let mut border_cnt = 0u32;
     for x in 0..w {
-        border_sum += luma[x];
-        border_sum += luma[(h - 1) * w + x];
+        let a = rgb[x];
+        let b = rgb[(h - 1) * w + x];
+        for c in 0..3 {
+            bg[c] += a[c] + b[c];
+        }
         border_cnt += 2;
     }
     for y in 1..h.saturating_sub(1) {
-        border_sum += luma[y * w];
-        border_sum += luma[y * w + (w - 1)];
+        let a = rgb[y * w];
+        let b = rgb[y * w + (w - 1)];
+        for c in 0..3 {
+            bg[c] += a[c] + b[c];
+        }
         border_cnt += 2;
     }
-    let border_avg = if border_cnt > 0 { border_sum / border_cnt as f32 } else { 1.0 };
-    let light_on_dark = border_avg < thresh;
+    if border_cnt > 0 {
+        for c in &mut bg {
+            *c /= border_cnt as f32;
+        }
+    }
 
-    let mut bin = vec![0.0f32; w * h];
+    // 2. Color distance from border background, normalized to 0..1 (max Euclidean RGB dist = sqrt(3)).
+    let inv_max = 1.0 / 3.0_f32.sqrt();
+    let mut dist = Vec::with_capacity(n);
+    let mut luma = Vec::with_capacity(n);
+    for &p in &rgb[..n] {
+        let dr = p[0] - bg[0];
+        let dg = p[1] - bg[1];
+        let db = p[2] - bg[2];
+        dist.push(((dr * dr + dg * dg + db * db).sqrt() * inv_max).clamp(0.0, 1.0));
+        luma.push((0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]).clamp(0.0, 1.0));
+    }
+
+    let d_thresh = otsu_threshold_01(&dist).max(0.08);
+    let mut fg_any = vec![false; n];
+    let mut fg_count = 0usize;
+    let mut dark_fg = 0usize;
+    let mut bright_fg = 0usize;
+    for i in 0..n {
+        if dist[i] > d_thresh {
+            fg_any[i] = true;
+            fg_count += 1;
+            if luma[i] < 0.28 {
+                dark_fg += 1;
+            } else if luma[i] > 0.76 {
+                bright_fg += 1;
+            }
+        }
+    }
+
+    if fg_count == 0 {
+        return empty_features();
+    }
+
+    // 3. Check for two-tone outlined/stroked text (both dark and bright tones >= 15% of fg_any).
+    let mut bin = vec![0.0f32; n];
+    let is_two_tone = dark_fg * 100 >= fg_count * 15 && bright_fg * 100 >= fg_count * 15;
+    if is_two_tone {
+        // Count how often dark vs bright pixels directly border the background (!fg_any).
+        // The outline touches the background; the true glyph fill sits inside the outline.
+        let mut dark_bg_touch = 0usize;
+        let mut bright_bg_touch = 0usize;
+        for y in 0..h {
+            for x in 0..w {
+                let i = y * w + x;
+                if !fg_any[i] {
+                    continue;
+                }
+                let touches_bg = (x > 0 && !fg_any[i - 1])
+                    || (x + 1 < w && !fg_any[i + 1])
+                    || (y > 0 && !fg_any[i - w])
+                    || (y + 1 < h && !fg_any[i + w]);
+                if touches_bg {
+                    if luma[i] < 0.28 {
+                        dark_bg_touch += 1;
+                    } else if luma[i] > 0.76 {
+                        bright_bg_touch += 1;
+                    }
+                }
+            }
+        }
+        let dark_touch_rate = dark_bg_touch as f32 / dark_fg.max(1) as f32;
+        let bright_touch_rate = bright_bg_touch as f32 / bright_fg.max(1) as f32;
+        let pick_dark = dark_touch_rate <= bright_touch_rate;
+        for i in 0..n {
+            if fg_any[i] && ((pick_dark && luma[i] < 0.35) || (!pick_dark && luma[i] > 0.68)) {
+                bin[i] = 1.0;
+            }
+        }
+    } else {
+        for i in 0..n {
+            if fg_any[i] {
+                bin[i] = 1.0;
+            }
+        }
+    }
+
+    tight_crop_and_extract(&bin, w, h)
+}
+
+fn tight_crop_and_extract(bin: &[f32], w: usize, h: usize) -> GlyphFeatures {
     let mut min_x = w;
     let mut min_y = h;
     let mut max_x = 0usize;
@@ -267,10 +370,7 @@ fn binarize_and_extract(luma: &[f32], w: usize, h: usize) -> GlyphFeatures {
 
     for y in 0..h {
         for x in 0..w {
-            let v = luma[y * w + x];
-            let is_fg = if light_on_dark { v > thresh } else { v < thresh };
-            if is_fg {
-                bin[y * w + x] = 1.0;
+            if bin[y * w + x] > 0.35 {
                 ink_count += 1;
                 min_x = min_x.min(x);
                 min_y = min_y.min(y);
@@ -279,7 +379,6 @@ fn binarize_and_extract(luma: &[f32], w: usize, h: usize) -> GlyphFeatures {
             }
         }
     }
-
     if ink_count == 0 || min_x > max_x || min_y > max_y {
         return empty_features();
     }
@@ -292,7 +391,6 @@ fn binarize_and_extract(luma: &[f32], w: usize, h: usize) -> GlyphFeatures {
             tight[y * ink_w + x] = bin[(min_y + y) * w + (min_x + x)];
         }
     }
-
     features_from_tight_mask(&tight, ink_w, ink_h)
 }
 
@@ -300,31 +398,76 @@ fn features_from_tight_mask(tight: &[f32], ink_w: usize, ink_h: usize) -> GlyphF
     if ink_w == 0 || ink_h == 0 || tight.len() < ink_w * ink_h {
         return empty_features();
     }
-    let area = (ink_w * ink_h) as f32;
-    let ink_sum: f32 = tight.iter().copied().sum();
-    let density = (ink_sum / area).clamp(0.0, 1.0);
     let aspect = ink_w as f32 / ink_h.max(1) as f32;
 
-    // Boundary pixels / foreground pixels (correlates with thinness & serif/ornate detail).
-    let mut edges = 0usize;
-    let mut fg = 0usize;
-    for y in 0..ink_h {
-        for x in 0..ink_w {
-            if tight[y * ink_w + x] > 0.35 {
-                fg += 1;
-                let left = x == 0 || tight[y * ink_w + (x - 1)] <= 0.35;
-                let right = x + 1 == ink_w || tight[y * ink_w + (x + 1)] <= 0.35;
-                let up = y == 0 || tight[(y - 1) * ink_w + x] <= 0.35;
-                let down = y + 1 == ink_h || tight[(y + 1) * ink_w + x] <= 0.35;
-                if left || right || up || down {
-                    edges += 1;
+    // 1. Height-normalize to FEAT_H (preserving true aspect ratio) so stroke_ratio & edge metrics
+    //    are 100% scale-invariant between any canvas crop size and rendered candidate fonts.
+    let nh = FEAT_H;
+    let nw = ((aspect * nh as f32).round() as usize).clamp(4, 480);
+    let mut hnorm = vec![0.0f32; nw * nh];
+    for dy in 0..nh {
+        let sy = (dy * ink_h / nh).min(ink_h - 1);
+        for dx in 0..nw {
+            let sx = (dx * ink_w / nw).min(ink_w - 1);
+            hnorm[dy * nw + dx] = tight[sy * ink_w + sx];
+        }
+    }
+
+    // 2. Non-space column ink density (so wide spaces in "078 231 201" don't dilute density)
+    //    + 4-band vertical ink profile.
+    let mut active_cols = 0usize;
+    let mut ink_sum = 0.0f32;
+    let mut bands = [0.0f32; 4];
+    for x in 0..nw {
+        let mut col_sum = 0.0f32;
+        for y in 0..nh {
+            let v = hnorm[y * nw + x];
+            col_sum += v;
+            let b = (y * 4 / nh).min(3);
+            bands[b] += v;
+        }
+        if col_sum > 0.5 {
+            active_cols += 1;
+            ink_sum += col_sum;
+        }
+    }
+    let density = if active_cols > 0 { (ink_sum / (active_cols * nh) as f32).clamp(0.0, 1.0) } else { 0.0 };
+    if ink_sum > 1e-4 {
+        for b in &mut bands {
+            *b /= ink_sum;
+        }
+    }
+
+    // 3. Perimeter + directional edge counts on height-normalized mask.
+    //    For a stroke of uniform width W, Area ≈ L*W and Perimeter ≈ 2*L, so 2*Area/Perimeter ≈ W.
+    //    Dividing by height `nh` gives a scale-invariant stroke thickness ratio!
+    let mut fg_px = 0usize;
+    let mut h_edges = 0usize;
+    let mut v_edges = 0usize;
+    for y in 0..nh {
+        for x in 0..nw {
+            if hnorm[y * nw + x] > 0.35 {
+                fg_px += 1;
+                if x == 0 || hnorm[y * nw + (x - 1)] <= 0.35 {
+                    v_edges += 1;
+                }
+                if x + 1 == nw || hnorm[y * nw + (x + 1)] <= 0.35 {
+                    v_edges += 1;
+                }
+                if y == 0 || hnorm[(y - 1) * nw + x] <= 0.35 {
+                    h_edges += 1;
+                }
+                if y + 1 == nh || hnorm[(y + 1) * nw + x] <= 0.35 {
+                    h_edges += 1;
                 }
             }
         }
     }
-    let edge_ratio = if fg > 0 { (edges as f32 / fg as f32).clamp(0.0, 1.0) } else { 0.0 };
+    let perimeter = (h_edges + v_edges).max(1) as f32;
+    let stroke_ratio = ((2.0 * fg_px as f32 / perimeter) / nh as f32).clamp(0.0, 1.0);
+    let hv_ratio = (h_edges as f32 / perimeter).clamp(0.0, 1.0);
 
-    // Resample tight mask into normalized NORM_W × NORM_H silhouette.
+    // 4. Resample tight mask into normalized NORM_W × NORM_H silhouette.
     let mut norm = vec![0.0f32; NORM_W * NORM_H];
     for dy in 0..NORM_H {
         let sy = (dy * ink_h / NORM_H).min(ink_h - 1);
@@ -334,18 +477,27 @@ fn features_from_tight_mask(tight: &[f32], ink_w: usize, ink_h: usize) -> GlyphF
         }
     }
 
-    GlyphFeatures { mask: norm, density, aspect, edge_ratio, ink_w, ink_h }
+    GlyphFeatures { mask: norm, density, stroke_ratio, aspect, hv_ratio, bands, ink_w, ink_h }
 }
 
 fn empty_features() -> GlyphFeatures {
-    GlyphFeatures { mask: vec![0.0; NORM_W * NORM_H], density: 0.0, aspect: 1.0, edge_ratio: 0.0, ink_w: 0, ink_h: 0 }
+    GlyphFeatures {
+        mask: vec![0.0; NORM_W * NORM_H],
+        density: 0.0,
+        stroke_ratio: 0.0,
+        aspect: 1.0,
+        hv_ratio: 0.5,
+        bands: [0.25; 4],
+        ink_w: 0,
+        ink_h: 0,
+    }
 }
 
 fn render_font_features(eng: &mut photocraft_text::TextEngine, family: &str, text: &str) -> Option<GlyphFeatures> {
     let layer = TextLayer {
         text: text.to_string(),
         font_family: family.to_string(),
-        size_pt: 48.0,
+        size_pt: 42.0,
         color: Color::rgb(0.0, 0.0, 0.0),
         transform: Affine::IDENTITY,
         ..Default::default()
@@ -363,36 +515,12 @@ fn render_font_features(eng: &mut photocraft_text::TextEngine, family: &str, tex
         return None;
     }
 
-    let mut min_x = rw;
-    let mut min_y = rh;
-    let mut max_x = 0usize;
-    let mut max_y = 0usize;
-    let mut any = false;
-    for y in 0..rh {
-        for x in 0..rw {
-            let a = region[(y * rw + x) * n + 3];
-            if a > 0.25 {
-                any = true;
-                min_x = min_x.min(x);
-                min_y = min_y.min(y);
-                max_x = max_x.max(x);
-                max_y = max_y.max(y);
-            }
-        }
+    let mut alpha = vec![0.0f32; rw * rh];
+    for i in 0..(rw * rh) {
+        alpha[i] = region[i * n + 3].clamp(0.0, 1.0);
     }
-    if !any || min_x > max_x || min_y > max_y {
-        return None;
-    }
-    let ink_w = max_x - min_x + 1;
-    let ink_h = max_y - min_y + 1;
-    let mut tight = vec![0.0f32; ink_w * ink_h];
-    for y in 0..ink_h {
-        for x in 0..ink_w {
-            let a = region[((min_y + y) * rw + (min_x + x)) * n + 3];
-            tight[y * ink_w + x] = a.clamp(0.0, 1.0);
-        }
-    }
-    Some(features_from_tight_mask(&tight, ink_w, ink_h))
+    let f = tight_crop_and_extract(&alpha, rw, rh);
+    if f.ink_w == 0 || f.ink_h == 0 { None } else { Some(f) }
 }
 
 fn dice_similarity(a: &[f32], b: &[f32]) -> f32 {
@@ -414,7 +542,6 @@ fn rank_installed_fonts(target: &GlyphFeatures, sample_text: &str, filter: Scrip
     families.sort_unstable();
     families.dedup();
 
-    // Filter families by requested script.
     let filtered: Vec<String> = families
         .into_iter()
         .filter(|name| {
@@ -433,10 +560,11 @@ fn rank_installed_fonts(target: &GlyphFeatures, sample_text: &str, filter: Scrip
     } else if filter == ScriptFilter::Khmer {
         "អង្គរ"
     } else {
-        "Ag"
+        "Ag08"
     };
 
-    // Pre-rank candidates by fast name/weight/style heuristics so we render the best subset first.
+    // Pre-rank candidates by fast name/weight/style heuristics so the most plausible 220 fonts
+    // are rendered first (including popular sans/display/Khmer fonts starting with I..Z).
     let mut pre_scored: Vec<(f32, String)> = filtered
         .into_iter()
         .map(|name| {
@@ -452,20 +580,26 @@ fn rank_installed_fonts(target: &GlyphFeatures, sample_text: &str, filter: Scrip
         let style_hint = style_hint_from_name(&family);
         let score = if idx < MAX_RENDER_CANDIDATES && target.ink_w > 0 && target.ink_h > 0 {
             if let Some(cand) = render_font_features(&mut eng, &family, probe_text) {
-                let density_sim = (1.0 - (target.density - cand.density).abs() * 2.2).clamp(0.0, 1.0);
-                let edge_sim = (1.0 - (target.edge_ratio - cand.edge_ratio).abs() * 2.0).clamp(0.0, 1.0);
+                let stroke_sim = (1.0 - (target.stroke_ratio - cand.stroke_ratio).abs() * 5.5).clamp(0.0, 1.0);
+                let density_sim = (1.0 - (target.density - cand.density).abs() * 2.4).clamp(0.0, 1.0);
+                let hv_sim = (1.0 - (target.hv_ratio - cand.hv_ratio).abs() * 3.5).clamp(0.0, 1.0);
+                let band_err: f32 = target.bands.iter().zip(cand.bands.iter()).map(|(a, b)| (a - b).abs()).sum();
+                let band_sim = (1.0 - band_err * 1.4).clamp(0.0, 1.0);
                 let aspect_ratio = (target.aspect.min(cand.aspect) / target.aspect.max(cand.aspect).max(1e-4)).clamp(0.0, 1.0);
-                if has_sample {
+
+                // Only compare full-box pixel silhouette when sampleText roughly matches the box's
+                // length/aspect (e.g. don't stretch "78" over "078 231 201 - 017 830 039").
+                if has_sample && aspect_ratio >= 0.50 {
                     let shape_sim = dice_similarity(&target.mask, &cand.mask);
-                    0.65 * shape_sim + 0.15 * density_sim + 0.15 * aspect_ratio + 0.05 * edge_sim
+                    0.45 * shape_sim + 0.22 * stroke_sim + 0.13 * density_sim + 0.10 * aspect_ratio + 0.05 * hv_sim + 0.05 * band_sim
                 } else {
-                    0.45 * density_sim + 0.30 * edge_sim + 0.25 * prior
+                    0.42 * stroke_sim + 0.25 * density_sim + 0.13 * hv_sim + 0.12 * band_sim + 0.08 * prior
                 }
             } else {
-                prior * 0.5
+                prior * 0.45
             }
         } else {
-            prior * 0.6
+            prior * 0.50
         };
         scored.push((score.clamp(0.0, 0.99), family, kh, style_hint));
     }
@@ -487,20 +621,52 @@ fn rank_installed_fonts(target: &GlyphFeatures, sample_text: &str, filter: Scrip
 
 fn heuristic_prior(name: &str, target: &GlyphFeatures) -> f32 {
     let lower = name.to_ascii_lowercase();
-    let mut s = 0.55f32;
-    let is_heavy = target.density >= 0.40;
-    let is_light = target.density > 0.0 && target.density <= 0.24;
-    if is_heavy && (lower.contains("bold") || lower.contains("black") || lower.contains("heavy") || lower.contains("moul") || lower.contains("koulen") || lower.contains("impact")) {
-        s += 0.25;
+    let mut s = 0.50f32;
+    let is_heavy = target.stroke_ratio >= 0.145 || target.density >= 0.45;
+    let is_light = target.stroke_ratio > 0.0 && target.stroke_ratio <= 0.095;
+
+    if is_heavy
+        && (lower.contains("bold")
+            || lower.contains("black")
+            || lower.contains("heavy")
+            || lower.contains("extra")
+            || lower.contains("impact")
+            || lower.contains("moul")
+            || lower.contains("muol")
+            || lower.contains("koulen")
+            || lower.contains("bayon")
+            || lower.contains("arial rounded")
+            || lower.contains("franklin gothic")
+            || lower.contains("montserrat")
+            || lower.contains("poppins")
+            || lower.contains("roboto")
+            || lower.contains("kantumruy"))
+    {
+        s += 0.28;
     }
     if is_light && (lower.contains("light") || lower.contains("thin") || lower.contains("siemreap") || lower.contains("battambang")) {
-        s += 0.20;
+        s += 0.22;
     }
-    if target.edge_ratio >= 0.45 && (lower.contains("serif") || lower.contains("moul") || lower.contains("times") || lower.contains("georgia") || lower.contains("hanuman")) {
-        s += 0.15;
-    }
-    if target.edge_ratio > 0.0 && target.edge_ratio < 0.38 && (lower.contains("sans") || lower.contains("kantumruy") || lower.contains("inter") || lower.contains("arial") || lower.contains("roboto")) {
-        s += 0.15;
+    // Slight preference for real everyday/design fonts over obscure decorative system fonts when tied.
+    if lower.contains("arial")
+        || lower.contains("segoe")
+        || lower.contains("roboto")
+        || lower.contains("inter")
+        || lower.contains("montserrat")
+        || lower.contains("poppins")
+        || lower.contains("noto")
+        || lower.contains("tahoma")
+        || lower.contains("verdana")
+        || lower.contains("impact")
+        || lower.contains("helvetica")
+        || lower.contains("kantumruy")
+        || lower.contains("khmer")
+        || lower.contains("moul")
+        || lower.contains("koulen")
+        || lower.contains("battambang")
+        || lower.contains("hanuman")
+    {
+        s += 0.10;
     }
     s.clamp(0.0, 1.0)
 }
@@ -518,6 +684,7 @@ pub fn is_khmer_font_name(name: &str) -> bool {
         "siemreap",
         "koulen",
         "moul",
+        "muol",
         "hanuman",
         "suwannaphum",
         "bayon",
@@ -547,14 +714,14 @@ pub fn is_khmer_font_name(name: &str) -> bool {
     KHMER_TOKENS.iter().any(|tok| lower.contains(tok))
 }
 
-fn weight_hint(density: f32) -> &'static str {
-    if density <= 0.01 {
+fn weight_hint(stroke_ratio: f32, density: f32) -> &'static str {
+    if stroke_ratio <= 0.005 && density <= 0.01 {
         "Unknown"
-    } else if density < 0.23 {
+    } else if stroke_ratio < 0.095 {
         "Light"
-    } else if density < 0.36 {
+    } else if stroke_ratio < 0.145 {
         "Regular"
-    } else if density < 0.48 {
+    } else if stroke_ratio < 0.21 {
         "Bold"
     } else {
         "Black"
@@ -563,7 +730,7 @@ fn weight_hint(density: f32) -> &'static str {
 
 fn style_hint_from_name(name: &str) -> &'static str {
     let lower = name.to_ascii_lowercase();
-    if lower.contains("moul") || lower.contains("koulen") || lower.contains("bayon") {
+    if lower.contains("moul") || lower.contains("muol") || lower.contains("koulen") || lower.contains("bayon") {
         "Display / Moul"
     } else if lower.contains("serif") || lower.contains("times") || lower.contains("georgia") || lower.contains("hanuman") {
         "Serif"
@@ -582,28 +749,53 @@ mod tests {
 
     #[test]
     fn binarize_handles_dark_on_light_and_light_on_dark() {
-        // White background with a dark centered block.
         let (w, h) = (40, 20);
-        let mut dark_on_light = vec![1.0f32; w * h];
+        let mut dark_on_light = vec![[1.0f32, 1.0, 1.0]; w * h];
         for y in 4..16 {
             for x in 8..32 {
-                dark_on_light[y * w + x] = 0.05;
+                dark_on_light[y * w + x] = [0.05, 0.05, 0.05];
             }
         }
-        let f1 = binarize_and_extract(&dark_on_light, w, h);
+        let f1 = binarize_rgb_and_extract(&dark_on_light, w, h);
         assert_eq!((f1.ink_w, f1.ink_h), (24, 12));
         assert!(f1.density > 0.9);
 
-        // Dark background with a white centered block.
-        let mut light_on_dark = vec![0.05f32; w * h];
+        let mut light_on_dark = vec![[0.05f32, 0.05, 0.05]; w * h];
         for y in 4..16 {
             for x in 8..32 {
-                light_on_dark[y * w + x] = 0.95;
+                light_on_dark[y * w + x] = [0.95, 0.95, 0.95];
             }
         }
-        let f2 = binarize_and_extract(&light_on_dark, w, h);
+        let f2 = binarize_rgb_and_extract(&light_on_dark, w, h);
         assert_eq!((f2.ink_w, f2.ink_h), (24, 12));
         assert!(dice_similarity(&f1.mask, &f2.mask) > 0.99);
+    }
+
+    #[test]
+    fn binarize_strips_white_outline_on_colored_background() {
+        // Simulates black bold text with a white outline on a blue banner (like "078 231 201").
+        let (w, h) = (80, 40);
+        let blue = [0.05f32, 0.40, 0.78];
+        let white = [0.98f32, 0.98, 0.98];
+        let black = [0.02f32, 0.02, 0.02];
+        let mut img = vec![blue; w * h];
+        // Outer white stroke rectangle
+        for y in 6..34 {
+            for x in 14..66 {
+                img[y * w + x] = white;
+            }
+        }
+        // Inner solid black bold bar
+        for y in 10..30 {
+            for x in 18..62 {
+                img[y * w + x] = black;
+            }
+        }
+        let f = binarize_rgb_and_extract(&img, w, h);
+        // Should isolate the inner black fill (44x20), NOT the hollow white ring!
+        assert_eq!((f.ink_w, f.ink_h), (44, 20));
+        assert!(f.density > 0.95, "expected solid inner fill, got density={}", f.density);
+        assert!(matches!(weight_hint(f.stroke_ratio, f.density), "Bold" | "Black"));
     }
 
     #[test]
