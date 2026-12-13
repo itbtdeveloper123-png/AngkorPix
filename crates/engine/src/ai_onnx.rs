@@ -5,8 +5,9 @@
 //! `onnxruntime.dll` or the `.onnx` model file is unavailable, callers automatically fall back to
 //! the Python scripts (`scripts/rmbg_infer.py`, `scripts/inpaint_infer.py`) or cloud APIs.
 
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::OnceLock;
+use std::sync::{Mutex, OnceLock};
 
 use ort::environment::Environment;
 use ort::session::Session as OrtSession;
@@ -14,6 +15,7 @@ use ort::session::builder::GraphOptimizationLevel;
 use ort::value::Tensor;
 
 static ORT_ENV: OnceLock<Result<Environment, String>> = OnceLock::new();
+static SESSION_CACHE: OnceLock<Mutex<HashMap<PathBuf, OrtSession>>> = OnceLock::new();
 
 /// Locate `onnxruntime.dll` (Windows) / `libonnxruntime.so` / `libonnxruntime.dylib`
 /// next to the executable, in `models/`, or inside an installed Python `onnxruntime` package.
@@ -125,6 +127,24 @@ fn build_session(model_path: &Path) -> Result<OrtSession, String> {
     builder.commit_from_file(model_path).map_err(|e| format!("failed to load ONNX model {}: {e}", model_path.display()))
 }
 
+/// Runs `f` with a cached `OrtSession` for `model_path` so large 90–365 MB models aren't reloaded
+/// from disk on every AI action. Bounds the cache to at most 2 models to keep RAM/VRAM under control.
+fn with_cached_session<T>(model_path: &Path, f: impl FnOnce(&mut OrtSession) -> Result<T, String>) -> Result<T, String> {
+    let cache = SESSION_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    let mut guard = cache.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    if !guard.contains_key(model_path) {
+        if guard.len() >= 2 {
+            guard.clear();
+        }
+        let session = build_session(model_path)?;
+        guard.insert(model_path.to_path_buf(), session);
+    }
+    let Some(session) = guard.get_mut(model_path) else {
+        return Err("ONNX session cache lookup failed".into());
+    };
+    f(session)
+}
+
 /// Bilinear resize of an RGBA `[f32; 4]` buffer to normalized NCHW `[1, 3, dst_h, dst_w]`.
 fn resize_rgba_to_nchw(rgba: &[[f32; 4]], src_w: usize, src_h: usize, dst_w: usize, dst_h: usize, mean: [f32; 3], std: [f32; 3]) -> Vec<f32> {
     let plane = dst_w.saturating_mul(dst_h);
@@ -203,9 +223,13 @@ fn resize_mask_bilinear(src: &[f32], src_w: usize, src_h: usize, dst_w: usize, d
 /// Native Rust Remove Background using local ONNX model (`rmbg_model.onnx`).
 /// Returns a single-channel alpha mask in `0.0..=1.0` of length `w * h`.
 pub fn remove_background_native(w: u32, h: u32, rgba: &[[f32; 4]]) -> Result<Vec<f32>, String> {
+    let total = (w as usize).checked_mul(h as usize).unwrap_or(0);
+    if total == 0 || rgba.len() < total {
+        return Err("invalid image buffer for background removal".into());
+    }
     let model_path = find_model(&["rmbg_model.onnx", "birefnet.onnx", "rmbg-2.0.onnx", "rmbg-1.4.onnx"])
         .ok_or_else(|| "local RMBG ONNX model not found".to_string())?;
-    let mut session = build_session(&model_path)?;
+    with_cached_session(&model_path, |session| {
 
     let (input_name, model_h, model_w) = {
         let Some(inp) = session.inputs().first() else {
@@ -256,6 +280,7 @@ pub fn remove_background_native(w: u32, h: u32, rgba: &[[f32; 4]]) -> Result<Vec
     };
 
     Ok(resize_mask_bilinear(&probs, out_w, out_h, w as usize, h as usize))
+    })
 }
 
 fn reflect_idx(i: usize, len: usize) -> usize {
@@ -319,7 +344,7 @@ pub fn inpaint_native(w: u32, h: u32, rgba: &[[f32; 4]], mask_cov: &[f32]) -> Re
 
     let model_path = find_model(&["lama.onnx", "inpainting_lama_2025jan.onnx", "lama_fp32.onnx"])
         .ok_or_else(|| "local LaMa ONNX model not found".to_string())?;
-    let mut session = build_session(&model_path)?;
+    with_cached_session(&model_path, |session| {
 
     const TILE: usize = 512;
     const STRIDE: usize = 448;
@@ -341,7 +366,7 @@ pub fn inpaint_native(w: u32, h: u32, rgba: &[[f32; 4]], mask_cov: &[f32]) -> Re
                 }
             }
         }
-        let out_512 = run_lama_patch_512(&mut session, &p_img, &p_mask)?;
+        let out_512 = run_lama_patch_512(session, &p_img, &p_mask)?;
         for y in 0..uh {
             for x in 0..uw {
                 inpainted[y * uw + x] = out_512[y * TILE + x];
@@ -404,7 +429,7 @@ pub fn inpaint_native(w: u32, h: u32, rgba: &[[f32; 4]], mask_cov: &[f32]) -> Re
                     }
                 }
 
-                let out_512 = run_lama_patch_512(&mut session, &p_img, &p_mask)?;
+                let out_512 = run_lama_patch_512(session, &p_img, &p_mask)?;
                 for py in 0..ph {
                     let wy = win_1d[py];
                     for px in 0..pw {
@@ -444,6 +469,7 @@ pub fn inpaint_native(w: u32, h: u32, rgba: &[[f32; 4]], mask_cov: &[f32]) -> Re
         ]);
     }
     Ok(out_rgba)
+    })
 }
 
 /// Bilinear resize of an RGBA `[f32; 4]` buffer to RGBA `[f32; 4]` at `(dst_w, dst_h)`.
@@ -504,7 +530,7 @@ pub fn upscale_native(w: u32, h: u32, rgba: &[[f32; 4]], scale: u32) -> Result<(
         &["realesrgan_x4.onnx", "realesrgan-x4plus.onnx", "esrgan_x4.onnx", "realesrgan.onnx"]
     };
     let model_path = find_model(candidates).ok_or_else(|| format!("local Real-ESRGAN {scale}x ONNX model not found"))?;
-    let mut session = build_session(&model_path)?;
+    with_cached_session(&model_path, |session| {
     let input_name = session.inputs().first().map(|i| i.name().to_string()).ok_or_else(|| "upscale model has no inputs".to_string())?;
 
     const TILE: usize = 256;
@@ -610,6 +636,7 @@ pub fn upscale_native(w: u32, h: u32, rgba: &[[f32; 4]], scale: u32) -> Result<(
         ]);
     }
     Ok((out_w, out_h, out_rgba))
+    })
 }
 
 /// Native Rust AI Face Restore (`gfpgan.onnx` / `codeformer.onnx`) using DirectML/CPU inference.
@@ -628,7 +655,7 @@ pub fn face_restore_native(w: u32, h: u32, rgba: &[[f32; 4]], strength: f32) -> 
 
     let model_path = find_model(&["gfpgan.onnx", "GFPGANv1.4.onnx", "codeformer.onnx", "face_restore.onnx"])
         .ok_or_else(|| "local GFPGAN/CodeFormer ONNX model not found".to_string())?;
-    let mut session = build_session(&model_path)?;
+    with_cached_session(&model_path, |session| {
     let input_name = session.inputs().first().map(|i| i.name().to_string()).ok_or_else(|| "face restore model has no inputs".to_string())?;
 
     const S: usize = 512;
@@ -665,11 +692,21 @@ pub fn face_restore_native(w: u32, h: u32, rgba: &[[f32; 4]], strength: f32) -> 
         ]);
     }
     Ok(out)
+    })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn rejects_empty_or_short_input_buffers() {
+        assert!(remove_background_native(0, 0, &[]).is_err());
+        assert!(remove_background_native(8, 8, &[]).is_err());
+        assert!(inpaint_native(0, 0, &[], &[]).is_err());
+        assert!(upscale_native(0, 0, &[], 2).is_err());
+        assert!(face_restore_native(0, 0, &[], 0.5).is_err());
+    }
 
     #[test]
     fn reflect_index_stays_in_bounds() {

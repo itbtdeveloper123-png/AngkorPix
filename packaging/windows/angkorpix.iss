@@ -49,8 +49,9 @@ Source: "..\..\target\release\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignorev
 ; Assets (Icons, fonts, dictionaries)
 Source: "..\..\assets\*"; DestDir: "{app}\assets"; Flags: ignoreversion recursesubdirs createallsubdirs
 
-; Inference Scripts with Built-in API Keys (Poof.bg 11 keys + remove.bg + Cloudflare AI)
-Source: "..\..\scripts\*"; DestDir: "{app}\scripts"; Flags: ignoreversion recursesubdirs createallsubdirs
+; Runtime Inference Scripts only (excludes dev/CI tests and __pycache__)
+Source: "..\..\scripts\rmbg_infer.py"; DestDir: "{app}\scripts"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "..\..\scripts\inpaint_infer.py"; DestDir: "{app}\scripts"; Flags: ignoreversion skipifsourcedoesntexist
 
 ; Local AI Models & Native Rust ONNX Runtime DLLs (DirectML/CPU, zero Python required)
 Source: "..\..\models\rmbg_model.onnx"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist

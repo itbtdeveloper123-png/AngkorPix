@@ -15,9 +15,10 @@ scratch/
 /launcher/
 /vectorcraft/
 
-# AI model weights
+# AI model weights and runtime libraries
 models/*.onnx
 models/*.pth
 models/*.bin
+models/*.dll
 /RELEASES/
 

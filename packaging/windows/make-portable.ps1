@@ -78,16 +78,37 @@ if (Test-Path $AssetsDir) {
     Copy-Item -Recurse $AssetsDir (Join-Path $StageDir "assets") -Force
 }
 
-# AI Models folder (if present)
+# AI Models & Native ONNX Runtime DLLs (skip duplicates/dev files)
 $ModelsDir = Join-Path $RepoRoot "models"
 if (Test-Path $ModelsDir) {
-    Copy-Item -Recurse $ModelsDir (Join-Path $StageDir "models") -Force
+    $StageModels = Join-Path $StageDir "models"
+    New-Item -ItemType Directory -Path $StageModels -Force | Out-Null
+    foreach ($mf in @("rmbg_model.onnx", "lama.onnx", "README.md")) {
+        $src = Join-Path $ModelsDir $mf
+        if (Test-Path $src) {
+            Copy-Item $src (Join-Path $StageModels $mf) -Force
+        }
+    }
+    Get-ChildItem -Path $ModelsDir -Filter "onnxruntime*.dll" -ErrorAction SilentlyContinue | ForEach-Object {
+        Copy-Item $_.FullName (Join-Path $StageDir $_.Name) -Force
+    }
+    $DmlDll = Join-Path $ModelsDir "DirectML.dll"
+    if (Test-Path $DmlDll) {
+        Copy-Item $DmlDll (Join-Path $StageDir "DirectML.dll") -Force
+    }
 }
 
-# Scripts folder
+# Runtime Scripts only (exclude dev/CI scripts and __pycache__)
 $ScriptsDir = Join-Path $RepoRoot "scripts"
 if (Test-Path $ScriptsDir) {
-    Copy-Item -Recurse $ScriptsDir (Join-Path $StageDir "scripts") -Force
+    $StageScripts = Join-Path $StageDir "scripts"
+    New-Item -ItemType Directory -Path $StageScripts -Force | Out-Null
+    foreach ($sf in @("rmbg_infer.py", "inpaint_infer.py")) {
+        $src = Join-Path $ScriptsDir $sf
+        if (Test-Path $src) {
+            Copy-Item $src (Join-Path $StageScripts $sf) -Force
+        }
+    }
 }
 
 # Tutorial Book PDF
