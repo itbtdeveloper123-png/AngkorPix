@@ -843,7 +843,7 @@ pub(crate) fn render_styles_popup_content(app: &mut PhotocraftApp, ui: &mut Ui) 
 
     ui.separator();
     if ui.button(tl!("All Layer Styles… (Fx)")).clicked() {
-        let _ = crate::menus::invoke(app, ui.ctx(), "layer.layerStyle", json!({}));
+        let _ = crate::menus::invoke(app, ui.ctx(), "layer.layerStyle.blendingOptions", json!({}));
         ui.close();
     }
 
