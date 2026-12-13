@@ -642,7 +642,10 @@ pub fn show(app: &mut PhotocraftApp, ctx: &egui::Context) {
         // effects, extends down and right instead of re-centring.
         let pinned: Option<egui::Vec2> = ctx.data(|m| m.get_temp(id));
         let place = place_id(&d);
-        let start = pinned.or_else(|| ctx.data_mut(|m| m.get_persisted::<egui::Vec2>(place))).or_else(|| crate::blur_pins::first_place(&d.fields, ctx));
+        let start = pinned
+            .or_else(|| ctx.data_mut(|m| m.get_persisted::<egui::Vec2>(place)))
+            .or_else(|| crate::blur_pins::first_place(&d.fields, ctx))
+            .or_else(|| crate::match_font_ui::first_place(&d.fields, ctx));
         let mut drag = egui::Vec2::ZERO;
         let mut close_clicked = false;
         let mut sizing = false;

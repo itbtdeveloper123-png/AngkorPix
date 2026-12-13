@@ -824,6 +824,8 @@ fn handle_dialog_canvas_input(app: &mut PhotocraftApp, input: DialogCanvasInput<
         input.primary && app.ui.dialogs.last().is_some_and(|d| crate::select_mask_view::owns(&d.fields) && crate::select_mask_view::brush_on(&d.fields));
     // Field Blur's pins are placed and dragged on the image (`blur_pins`).
     let pinning = input.primary && app.ui.dialogs.last().is_some_and(|d| crate::blur_pins::owns(&d.fields));
+    // Match Font's selection box is moved and resized directly on the canvas (`match_font_ui`).
+    let matching_font = input.primary && app.ui.dialogs.last().is_some_and(|d| crate::match_font_ui::owns(&d.fields));
     // A filter dialog with a preview window (Smart Sharpen, Unsharp Mask, Reduce Noise…): the image
     // is its locator, and a click centres the window there (#9648), whatever the tool. Only the
     // press counts: as in the reference application, dragging on afterwards leaves the window be.
@@ -864,6 +866,7 @@ fn handle_dialog_canvas_input(app: &mut PhotocraftApp, input: DialogCanvasInput<
         && !range_picking
         && !refine_brushing
         && !pinning
+        && !matching_font
         && !locating
         && !shadow_drag
         && !gradient_drag
@@ -952,6 +955,10 @@ fn handle_dialog_canvas_input(app: &mut PhotocraftApp, input: DialogCanvasInput<
     {
         let press = crate::dialogs::free_press(input.ctx, input.rect);
         crate::blur_pins::canvas(app, input.ctx, input.xf, p, press);
+    } else if matching_font && !input.middle {
+        let hover = crate::dialogs::free_pointer_over(input.ctx, input.rect);
+        let press = crate::dialogs::free_press(input.ctx, input.rect);
+        crate::match_font_ui::canvas(app, input.ctx, input.xf, hover, press);
     } else if locating
         && !input.middle
         && let Some(p) = crate::dialogs::free_pointer_over(input.ctx, input.rect)
