@@ -162,7 +162,7 @@ impl DocumentSettings {
         if self.profile.as_deref().is_some_and(|p| p.trim().is_empty()) {
             return Err("A saved Color Profile needs a profile id or path".into());
         }
-        if !matches!(self.unit.as_str(), "px" | "in" | "cm" | "mm" | "pt" | "pica") || !matches!(self.resolution_unit.as_str(), "in" | "cm") {
+        if !matches!(self.unit.as_str(), "px" | "in" | "cm" | "mm" | "m" | "pt" | "pica") || !matches!(self.resolution_unit.as_str(), "in" | "cm") {
             return Err("Unknown dimension or resolution display unit".into());
         }
         Ok(())
@@ -603,6 +603,15 @@ mod tests {
         next.load_prefs_json(&value.to_string()).unwrap();
         assert_eq!(next.presets.recent_documents.iter().map(|r| r.width).collect::<Vec<_>>(), [25, 24]);
         assert!(next.documents().is_empty(), "recording never creates a document");
+    }
+
+    #[test]
+    fn recent_and_saved_presets_accept_meters_unit() {
+        let mut s = Session::new();
+        let res = s.execute("document.recent.add", json!({"settings":{"width":5906,"height":2953,"resolution":75.0,"unit":"m"}}));
+        assert!(res.is_ok(), "document.recent.add should accept meters: {res:?}");
+        let recent = s.execute("document.recent.list", json!({})).unwrap()["recent"].clone();
+        assert_eq!(recent[0]["unit"], "m");
     }
 
     #[test]
