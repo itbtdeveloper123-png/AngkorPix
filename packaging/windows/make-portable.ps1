@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # AngkorPix Portable ZIP Generator for Windows x64
 # Packages a completely self-contained, zero-install portable version of AngkorPix.
 # ==============================================================================
@@ -76,6 +76,18 @@ if (Test-Path $SetupScript) {
 $AssetsDir = Join-Path $RepoRoot "assets"
 if (Test-Path $AssetsDir) {
     Copy-Item -Recurse $AssetsDir (Join-Path $StageDir "assets") -Force
+}
+
+# Required Open-Source Licenses, Attribution & Legal Terms
+foreach ($lf in @("LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "ATTRIBUTION.md")) {
+    $src = Join-Path $RepoRoot $lf
+    if (Test-Path $src) {
+        Copy-Item $src (Join-Path $StageDir $lf) -Force
+    }
+}
+$LegalDir = Join-Path $RepoRoot "legal"
+if (Test-Path $LegalDir) {
+    Copy-Item -Recurse $LegalDir (Join-Path $StageDir "legal") -Force
 }
 
 # AI Models & Native ONNX Runtime DLLs (skip duplicates/dev files)

@@ -54,17 +54,26 @@ Source: "..\..\scripts\rmbg_infer.py"; DestDir: "{app}\scripts"; Flags: ignoreve
 Source: "..\..\scripts\inpaint_infer.py"; DestDir: "{app}\scripts"; Flags: ignoreversion skipifsourcedoesntexist
 
 ; Local AI Models & Native Rust ONNX Runtime DLLs (DirectML/CPU, zero Python required)
+; NOTE: For commercial builds (/DCOMMERCIAL_BUILD), omit rmbg_model.onnx unless replaced with
+;       a commercial-licensed model (e.g. BiRefNet MIT or IS-Net/U2-Net Apache-2.0).
+#ifndef COMMERCIAL_BUILD
 Source: "..\..\models\rmbg_model.onnx"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist
+#endif
 Source: "..\..\models\lama.onnx"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "..\..\models\README.md"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "..\..\models\onnxruntime*.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "..\..\models\DirectML.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 
-; AI Setup & Documentation
+; AI Setup, Documentation & Required Open-Source / Legal Notices (MIT, Apache-2.0, NOTICE, ATTRIBUTION)
 Source: "..\..\setup-ai-directml.cmd"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\README.md"; DestDir: "{app}"; Flags: ignoreversion isreadme
 Source: "..\..\AngkorPix-Tutorial-Book.pdf"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "LICENSE-KHMER.txt"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "..\..\LICENSE-MIT"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\LICENSE-APACHE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\NOTICE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\ATTRIBUTION.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\legal\*"; DestDir: "{app}\legal"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\{#MyAppExeName}"
