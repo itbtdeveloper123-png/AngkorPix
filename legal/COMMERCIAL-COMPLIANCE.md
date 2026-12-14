@@ -40,6 +40,8 @@
 - [x] កែ `packaging/windows/LICENSE-KHMER.txt` ឱ្យបញ្ជាក់ច្បាស់ពី Open-Source Core + Paid AI API Service + Attribution
 - [x] ដាក់ `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`, `ATTRIBUTION.md`, `TERMS-OF-SERVICE-KH.md`, `PRIVACY-POLICY-KH.md` ចូលក្នុង Installer
 - [x] រៀបចំ `packaging/windows/angkorpix.nsi` (NSIS Commercial-Free Installer)
-- [ ] **ប្តូរ `models/rmbg_model.onnx` ទៅជា BiRefNet (`MIT`) ឬដកចេញពី Commercial Build** មុនចែកចាយលក់
-- [ ] ដំឡើង **NSIS** (`winget install NSIS.NSIS`) ឬ **ទិញ Inno Setup Commercial License**
+- [x] **ប្តូរ `models/rmbg_model.onnx` ទៅជា `models/birefnet.onnx` (`BiRefNet_lite`, `MIT`)** + ភ្ជាប់ `models/LICENSE-birefnet.txt`
+- [x] ដំឡើង **NSIS 3.11** (`E:\NSIS\nsis-3.11\makensis.exe`) សម្រាប់ Build Installer Commercial (`AngkorPix-Commercial-Setup-v0.27.0.exe`)
+- [x] រៀបចំ **Backend API Proxy** (`services/api-proxy/`) + ផ្ទាំង **AI Account & API Key** (`Help ▸ គណនី AI និង API Key…`)
+- [ ] Deploy `services/api-proxy` ទៅ Cloudflare Workers + ភ្ជាប់ Domain `api.angkorpix.com`
 - [ ] (ណែនាំ) ទិញ **Windows Code Signing Certificate** (`packaging/windows/sign.ps1`) ដើម្បីកុំឱ្យ Windows SmartScreen លោតព្រមាន

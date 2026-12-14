@@ -310,6 +310,7 @@ fn command_body(app: &mut PhotocraftApp, ui: &mut egui::Ui, d: &Dialog, fields: 
         _ if crate::open_prompt::owns_memory(fields) => crate::open_prompt::memory_body(ui, fields),
         _ if crate::open_prompt::owns_damage(fields) => crate::open_prompt::damage_body(ui, fields),
         _ if crate::guide_layout_ui::owns(fields) => outcome = crate::guide_layout_ui::body(app, ui, fields, interactive),
+        _ if crate::ai_account_ui::owns(fields) => crate::ai_account_ui::body(app, ui, fields),
         _ if crate::match_font_ui::owns(fields) => crate::match_font_ui::body(app, ui, fields),
         _ if crate::brush_preset_dialog::owns(fields) => outcome = crate::brush_preset_dialog::body(app, ui, fields, interactive),
         _ if crate::fill_ui::owns(fields) => crate::fill_ui::body(app, ui, fields),
@@ -1175,6 +1176,7 @@ fn confirm_command(app: &mut PhotocraftApp, d: Dialog) -> Result<Value, String> 
         _ if crate::open_prompt::owns_memory(&d.fields) => crate::open_prompt::answer_memory(app, true),
         _ if crate::open_prompt::owns_damage(&d.fields) => crate::open_prompt::answer_damage(app, true),
         _ if crate::guide_layout_ui::owns(&d.fields) => crate::guide_layout_ui::confirm(app, &d.fields),
+        _ if crate::ai_account_ui::owns(&d.fields) => crate::ai_account_ui::confirm(app, &d.fields),
         _ if crate::match_font_ui::owns(&d.fields) => crate::match_font_ui::confirm(app, &d.fields),
         _ if crate::brush_preset_dialog::owns(&d.fields) => crate::brush_preset_dialog::confirm(app, &d.fields),
         _ if crate::fill_ui::owns(&d.fields) => crate::fill_ui::confirm(app, &d.fields),
@@ -1317,6 +1319,9 @@ pub fn open_command_dialog(app: &mut PhotocraftApp, command: &str, label: &str) 
     if command == "view.newGuideLayout" {
         return crate::guide_layout_ui::open(app);
     }
+    if command == crate::ai_account_ui::COMMAND {
+        return crate::ai_account_ui::open(app);
+    }
     if command == crate::match_font_ui::COMMAND {
         return crate::match_font_ui::open(app);
     }
@@ -1392,6 +1397,7 @@ mod fit_image_range_tests;
 pub mod gallery_ui;
 pub(crate) mod guide_edit;
 pub mod guide_layout_ui;
+pub mod ai_account_ui;
 pub mod match_font_ui;
 pub mod history_options_ui;
 mod image_processor_ui;

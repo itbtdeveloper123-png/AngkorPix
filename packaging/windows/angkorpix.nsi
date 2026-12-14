@@ -71,13 +71,12 @@ Section "AngkorPix Core" SecCore
   File /nonfatal "..\..\models\onnxruntime*.dll"
   File /nonfatal "..\..\models\DirectML.dll"
 
-  ; Commercial-safe local AI models (LaMa — Apache-2.0)
+  ; Commercial-safe local AI models (BiRefNet_lite — MIT, LaMa — Apache-2.0)
   SetOutPath "$INSTDIR\models"
+  File /nonfatal "..\..\models\birefnet.onnx"
+  File /nonfatal "..\..\models\LICENSE-birefnet.txt"
   File /nonfatal "..\..\models\lama.onnx"
   File /nonfatal "..\..\models\README.md"
-!ifdef INCLUDE_RMBG
-  File /nonfatal "..\..\models\rmbg_model.onnx"
-!endif
 
   ; Runtime inference helper scripts
   SetOutPath "$INSTDIR\scripts"

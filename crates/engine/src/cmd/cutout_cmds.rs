@@ -462,9 +462,6 @@ fn run_ai_cutout(doc: &Document, layer_id: LayerId, bounds: Rect, sample_all: bo
                 key_pool.push(trimmed);
             }
         }
-        key_pool.push("i1cmRDff152isKk3okV2qQ2v".to_string());
-        key_pool.push("1bHFjXYqWNtJzt7KkUmxoDuo".to_string());
-        key_pool.push("cfZjHpfpWorht5P7W18FWhnL".to_string());
 
         let curl_cmd = if cfg!(windows) { "curl.exe" } else { "curl" };
         for k in &key_pool {

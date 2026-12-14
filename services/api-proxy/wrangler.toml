@@ -1,0 +1,20 @@
+name = "angkorpix-api-proxy"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Cloudflare Workers AI binding (for Generative Fill / Inpainting)
+[ai]
+binding = "AI"
+
+# D1 SQLite database for monthly customer API keys, credits & usage logs
+# Run: npx wrangler d1 create angkorpix-billing
+# Then paste the returned database_id below:
+[[d1_databases]]
+binding = "DB"
+database_name = "angkorpix-billing"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+APP_NAME = "AngkorPix Cloud AI"
+COST_GENERATIVE_FILL = "2"
+COST_REMOVE_BG = "1"

@@ -1495,6 +1495,31 @@ impl LayerMaskOverlay {
 }
 
 /// All preferences. JSON keys are the `edit.preferences.<section>` ids.
+/// AngkorPix Cloud AI account & monthly API key settings (`Help ▸ AI Account & API Key…`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct AiCloudPrefs {
+    pub api_url: String,
+    pub api_key: String,
+    pub cached_email: String,
+    pub cached_plan: String,
+    pub cached_credits: i64,
+    pub cached_expires_at: String,
+}
+
+impl Default for AiCloudPrefs {
+    fn default() -> Self {
+        Self {
+            api_url: "https://api.angkorpix.com".into(),
+            api_key: String::new(),
+            cached_email: String::new(),
+            cached_plan: "Free Offline".into(),
+            cached_credits: 0,
+            cached_expires_at: String::new(),
+        }
+    }
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Preferences {
@@ -1518,6 +1543,8 @@ pub struct Preferences {
     pub enhanced_controls: EnhancedControls,
     pub raw_defaults: RawDefaults,
     pub integrations: Integrations,
+    /// AngkorPix Cloud AI monthly API key & cached subscription status.
+    pub ai_cloud: AiCloudPrefs,
     /// History panel › History Options… (`history.options`).
     pub history_options: HistoryOptions,
     /// Edit › Keyboard Shortcuts: command id → shortcut (`Cmd+Shift+N` notation); an empty

@@ -95,7 +95,7 @@ $ModelsDir = Join-Path $RepoRoot "models"
 if (Test-Path $ModelsDir) {
     $StageModels = Join-Path $StageDir "models"
     New-Item -ItemType Directory -Path $StageModels -Force | Out-Null
-    foreach ($mf in @("rmbg_model.onnx", "lama.onnx", "README.md")) {
+    foreach ($mf in @("birefnet.onnx", "LICENSE-birefnet.txt", "lama.onnx", "README.md")) {
         $src = Join-Path $ModelsDir $mf
         if (Test-Path $src) {
             Copy-Item $src (Join-Path $StageModels $mf) -Force

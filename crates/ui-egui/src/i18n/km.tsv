@@ -1432,6 +1432,20 @@ cameraRaw	Shadows	ស្រមោល (Shadows)
 	Metadata	ទិន្នន័យមេតា (Metadata)
 	Metal	Metal
 	Match Font	ស្វែងរកពុម្ពអក្សរដូច (Match Font)
+	AI Account & API Key	គណនី AI និង API Key
+	AI Account & API Key…	គណនី AI និង API Key…
+	Subscription Plan:	គម្រោងសេវាកម្ម៖
+	Credits	ក្រេឌីត
+	Expires	ផុតកំណត់
+	API Server URL:	អាសយដ្ឋាន Server API៖
+	Monthly API Key:	លេខកូដ API Key ប្រចាំខែ៖
+	Verify & Save	ផ្ទៀងផ្ទាត់ & រក្សាទុក
+	Save Only	រក្សាទុកសិន
+	Sign Out	ចាកចេញ
+	Connected	បានភ្ជាប់ជោគជ័យ
+	API key saved.	បានរក្សាទុក API Key រួចរាល់។
+	Signed out. Offline tools remain free.	បានចាកចេញ។ មុខងារ Offline នៅតែប្រើបានដោយឥតគិតថ្លៃ។
+	Offline editing & local AI (BiRefNet MIT, LaMa) are 100% free. API Key is only for monthly Cloud AI services.	ការកែរូប Offline និង AI ក្នុងម៉ាស៊ីន (BiRefNet MIT, LaMa) ប្រើឥតគិតថ្លៃ ១០០% — API Key សម្រាប់តែសេវា Cloud AI ប្រចាំខែប៉ុណ្ណោះ។
 	Match Font…	ស្វែងរកពុម្ពអក្សរដូច (Match Font)…
 	Drag a box over the text you want to match:	អូសប្រអប់ជុំវិញអក្សរដែលអ្នកចង់ស្វែងរក៖
 	Drag or resize the box on the canvas over any text to match.	អូសប្រអប់លើផ្ទាំងរូបភាព ដើម្បីរំកិល ឬពង្រីកជុំវិញអក្សរដែលចង់ស្វែងរក។

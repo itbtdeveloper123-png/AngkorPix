@@ -13,8 +13,8 @@ import argparse
 import numpy as np
 from PIL import Image
 
-CLOUDFLARE_ACCOUNT_ID = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "70b1c8687ea2b061a7add2051060baf3")
-CLOUDFLARE_API_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "cfut_rk1Axw3CmZ3rJdSeQYxG3rSBobQwA4yUHxoQqoJZ7aa2c6d5")
+CLOUDFLARE_ACCOUNT_ID = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
+CLOUDFLARE_API_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "")
 
 def find_model(explicit_path=None):
     if explicit_path and os.path.exists(explicit_path):

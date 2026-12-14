@@ -54,11 +54,9 @@ Source: "..\..\scripts\rmbg_infer.py"; DestDir: "{app}\scripts"; Flags: ignoreve
 Source: "..\..\scripts\inpaint_infer.py"; DestDir: "{app}\scripts"; Flags: ignoreversion skipifsourcedoesntexist
 
 ; Local AI Models & Native Rust ONNX Runtime DLLs (DirectML/CPU, zero Python required)
-; NOTE: For commercial builds (/DCOMMERCIAL_BUILD), omit rmbg_model.onnx unless replaced with
-;       a commercial-licensed model (e.g. BiRefNet MIT or IS-Net/U2-Net Apache-2.0).
-#ifndef COMMERCIAL_BUILD
-Source: "..\..\models\rmbg_model.onnx"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist
-#endif
+; BiRefNet_lite (MIT) + LaMa (Apache-2.0) — 100% Commercial-Safe!
+Source: "..\..\models\birefnet.onnx"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "..\..\models\LICENSE-birefnet.txt"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "..\..\models\lama.onnx"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "..\..\models\README.md"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "..\..\models\onnxruntime*.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
