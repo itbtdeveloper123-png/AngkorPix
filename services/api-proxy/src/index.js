@@ -131,6 +131,13 @@ async function refundCredits(env, accountId, cost) {
     .run();
 }
 
+function escapeHtml(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 async function tgCall(env, method, payload) {
   const token = (env.TELEGRAM_BOT_TOKEN || "").trim();
   if (!token) return null;
@@ -152,10 +159,10 @@ async function sendPlanInvoice(env, chatId, username, planKey) {
     .run();
 
   const caption =
-    `💎 *AngkorPix ${plan.label} Plan*\n` +
-    `• Credits: *${plan.credits} / ខែ (30 ថ្ងៃ)*\n` +
-    `• តម្លៃ (Price): *$${plan.priceUsd}.00*\n` +
-    `• លេខកូដបញ្ជាទិញ: \`${orderCode}\`\n\n` +
+    `💎 <b>AngkorPix ${escapeHtml(plan.label)} Plan</b>\n` +
+    `• Credits: <b>${plan.credits} / ខែ (30 ថ្ងៃ)</b>\n` +
+    `• តម្លៃ (Price): <b>$${plan.priceUsd}.00</b>\n` +
+    `• លេខកូដបញ្ជាទិញ: <code>${escapeHtml(orderCode)}</code>\n\n` +
     `សូមស្កេន QR Code ខាងលើដើម្បីទូទាត់ប្រាក់ រួចផ្ញើរូបវិក្កយបត្រ (Screenshot) ឬចុចប៊ូតុងខាងក្រោម៖`;
 
   const replyMarkup = {
@@ -168,14 +175,14 @@ async function sendPlanInvoice(env, chatId, username, planKey) {
       chat_id: chatId,
       photo: qrUrl,
       caption,
-      parse_mode: "Markdown",
+      parse_mode: "HTML",
       reply_markup: replyMarkup,
     });
   } else {
     await tgCall(env, "sendMessage", {
       chat_id: chatId,
-      text: caption + "\n\n_(Admin: set PAYMENT_QR_URL in wrangler.toml / secrets to display your ABA/KHQR image here.)_",
-      parse_mode: "Markdown",
+      text: caption,
+      parse_mode: "HTML",
       reply_markup: replyMarkup,
     });
   }
@@ -205,8 +212,8 @@ async function handleTelegramWebhook(request, env, origin) {
 
       await tgCall(env, "sendMessage", {
         chat_id: chatId,
-        text: `⏳ បានទទួលការជូនដំណឹងសម្រាប់ *${orderCode}* ហើយ! ក្រុមការងារកំពុងផ្ទៀងផ្ទាត់ ហើយនឹងផ្ញើ *Activation Link* ជូនបងក្នុងពេលឆាប់ៗនេះ។`,
-        parse_mode: "Markdown",
+        text: `⏳ បានទទួលការជូនដំណឹងសម្រាប់ <b>${escapeHtml(orderCode)}</b> ហើយ! ក្រុមការងារកំពុងផ្ទៀងផ្ទាត់ ហើយនឹងផ្ញើ <b>Activation Link</b> ជូនបងក្នុងពេលឆាប់ៗនេះ។`,
+        parse_mode: "HTML",
       });
 
       const adminChat = (env.ADMIN_TELEGRAM_CHAT_ID || "").trim();
@@ -214,12 +221,12 @@ async function handleTelegramWebhook(request, env, origin) {
         await tgCall(env, "sendMessage", {
           chat_id: adminChat,
           text:
-            `🔔 *មានការបង់ប្រាក់ថ្មី (New Payment)*\n` +
-            `• Order: \`${order.order_code}\`\n` +
-            `• Customer: ${order.telegram_user} (\`${order.telegram_chat_id}\`)\n` +
-            `• Plan: *${order.plan.toUpperCase()}* (${order.credits} credits / ${order.days_valid}d)\n` +
-            `• Amount: *$${order.amount_usd}*`,
-          parse_mode: "Markdown",
+            `🔔 <b>មានការបង់ប្រាក់ថ្មី (New Payment)</b>\n` +
+            `• Order: <code>${escapeHtml(order.order_code)}</code>\n` +
+            `• Customer: ${escapeHtml(order.telegram_user)} (<code>${escapeHtml(order.telegram_chat_id)}</code>)\n` +
+            `• Plan: <b>${escapeHtml(order.plan.toUpperCase())}</b> (${order.credits} credits / ${order.days_valid}d)\n` +
+            `• Amount: <b>$${order.amount_usd}</b>`,
+          parse_mode: "HTML",
           reply_markup: {
             inline_keyboard: [
               [
@@ -261,13 +268,13 @@ async function handleTelegramWebhook(request, env, origin) {
       await tgCall(env, "sendMessage", {
         chat_id: order.telegram_chat_id,
         text:
-          `🎉 *ការទូទាត់ជោគជ័យ! គម្រោង AngkorPix ${order.plan.toUpperCase()} របស់អ្នករួចរាល់ហើយ*\n\n` +
-          `• Credits: *${order.credits} / ខែ*\n` +
-          `• ផុតកំណត់ (Expires): *${expDate}*\n\n` +
-          `🔗 *Activation Link* (ចម្លងដាក់ក្នុង AngkorPix ▸ ជំនួយ ▸ គណនី AI & API Key):\n` +
-          `${activateUrl}\n\n` +
-          `🔑 ឬចម្លង Key ផ្ទាល់:\n\`${issued.apiKey}\``,
-        parse_mode: "Markdown",
+          `🎉 <b>ការទូទាត់ជោគជ័យ! គម្រោង AngkorPix ${escapeHtml(order.plan.toUpperCase())} របស់អ្នករួចរាល់ហើយ</b>\n\n` +
+          `• Credits: <b>${order.credits} / ខែ</b>\n` +
+          `• ផុតកំណត់ (Expires): <b>${escapeHtml(expDate)}</b>\n\n` +
+          `🔗 <b>Activation Link</b> (ចម្លងដាក់ក្នុង AngkorPix ▸ ជំនួយ ▸ គណនី AI &amp; API Key):\n` +
+          `${escapeHtml(activateUrl)}\n\n` +
+          `🔑 ឬចម្លង Key ផ្ទាល់:\n<code>${escapeHtml(issued.apiKey)}</code>`,
+        parse_mode: "HTML",
       });
 
       await tgCall(env, "sendMessage", {
@@ -286,8 +293,8 @@ async function handleTelegramWebhook(request, env, origin) {
         await env.DB.prepare("UPDATE orders SET status = 'rejected' WHERE order_code = ?").bind(orderCode).run();
         await tgCall(env, "sendMessage", {
           chat_id: order.telegram_chat_id,
-          text: `❌ Order *${orderCode}* មិនទាន់ផ្ទៀងផ្ទាត់ការបង់ប្រាក់ឃើញទេ។ សូមផ្ញើរូបវិក្កយបត្រច្បាស់លាស់ ឬទំនាក់ទំនង Admin។`,
-          parse_mode: "Markdown",
+          text: `❌ Order <b>${escapeHtml(orderCode)}</b> មិនទាន់ផ្ទៀងផ្ទាត់ការបង់ប្រាក់ឃើញទេ។ សូមផ្ញើរូបវិក្កយបត្រច្បាស់លាស់ ឬទំនាក់ទំនង Admin។`,
+          parse_mode: "HTML",
         });
       }
       return jsonResponse({ ok: true });
@@ -314,12 +321,12 @@ async function handleTelegramWebhook(request, env, origin) {
       await tgCall(env, "sendMessage", {
         chat_id: chatId,
         text:
-          `👋 សូមស្វាគមន៍មកកាន់ *AngkorPix Cloud AI*!\n\n` +
+          `👋 សូមស្វាគមន៍មកកាន់ <b>AngkorPix Cloud AI</b>!\n\n` +
           `ជ្រើសរើសគម្រោង Credit ប្រចាំខែដែលអ្នកចង់ជាវ៖\n` +
-          `• 🆓 *Free*: 10 Credits / ខែ (ដំណើរការផ្ទាល់ក្នុង AngkorPix)\n` +
-          `• ⭐ *Standard*: 200 Credits / ខែ — *$3*\n` +
-          `• 🚀 *Pro*: 500 Credits / ខែ — *$10*`,
-        parse_mode: "Markdown",
+          `• 🆓 <b>Free</b>: 10 Credits / ខែ (ដំណើរការផ្ទាល់ក្នុង AngkorPix)\n` +
+          `• ⭐ <b>Standard</b>: 200 Credits / ខែ — <b>$3</b>\n` +
+          `• 🚀 <b>Pro</b>: 500 Credits / ខែ — <b>$10</b>`,
+        parse_mode: "HTML",
         reply_markup: {
           inline_keyboard: [
             [{ text: "⭐ Standard — 200 Credits ($3/ខែ)", callback_data: "buy:standard" }],
@@ -344,10 +351,10 @@ async function handleTelegramWebhook(request, env, origin) {
           chat_id: adminChat,
           photo: photoId,
           caption:
-            `🧾 *Receipt for ${latest.order_code}*\n` +
-            `Customer: ${latest.telegram_user}\n` +
-            `Plan: *${latest.plan.toUpperCase()}* ($${latest.amount_usd} · ${latest.credits} credits)`,
-          parse_mode: "Markdown",
+            `🧾 <b>Receipt for ${escapeHtml(latest.order_code)}</b>\n` +
+            `Customer: ${escapeHtml(latest.telegram_user)}\n` +
+            `Plan: <b>${escapeHtml(latest.plan.toUpperCase())}</b> ($${latest.amount_usd} · ${latest.credits} credits)`,
+          parse_mode: "HTML",
           reply_markup: {
             inline_keyboard: [
               [
@@ -359,8 +366,8 @@ async function handleTelegramWebhook(request, env, origin) {
         });
         await tgCall(env, "sendMessage", {
           chat_id: chatId,
-          text: `✅ បានទទួលរូបវិក្កយបត្រសម្រាប់ *${latest.order_code}* ហើយ! Admin នឹងផ្ញើ Activation Link ជូនក្នុងពេលឆាប់ៗនេះ។`,
-          parse_mode: "Markdown",
+          text: `✅ បានទទួលរូបវិក្កយបត្រសម្រាប់ <b>${escapeHtml(latest.order_code)}</b> ហើយ! Admin នឹងផ្ញើ Activation Link ជូនក្នុងពេលឆាប់ៗនេះ។`,
+          parse_mode: "HTML",
         });
       }
     }
