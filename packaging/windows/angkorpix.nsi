@@ -11,7 +11,7 @@
 !include "x64.nsh"
 
 !define APP_NAME "AngkorPix"
-!define APP_VERSION "0.27.0"
+!define APP_VERSION "0.27.1"
 !define APP_PUBLISHER "ArtPixels / IT BT"
 !define APP_URL "https://github.com/itbtdeveloper123-png/AngkorPix"
 !define APP_EXE "angkorpix.exe"
