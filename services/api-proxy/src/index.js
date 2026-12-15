@@ -196,8 +196,9 @@ export default {
 
     // 5. Admin endpoint: Issue or renew a monthly customer API key (hook to ABA PayWay / KHQR / Stripe webhook)
     if (request.method === "POST" && path === "/v1/admin/keys") {
-      const secret = request.headers.get("X-Admin-Secret") || "";
-      if (!env.ADMIN_SECRET || secret !== env.ADMIN_SECRET) {
+      const secret = (request.headers.get("X-Admin-Secret") || "").trim();
+      const expected = (env.ADMIN_SECRET || "").trim();
+      if (!expected || secret !== expected) {
         return jsonResponse({ error: "Unauthorized" }, 403);
       }
       const body = await request.json().catch(() => ({}));
