@@ -1501,6 +1501,8 @@ impl LayerMaskOverlay {
 pub struct AiCloudPrefs {
     pub api_url: String,
     pub api_key: String,
+    pub telegram_bot: String,
+    pub device_id: String,
     pub cached_email: String,
     pub cached_plan: String,
     pub cached_credits: i64,
@@ -1510,8 +1512,10 @@ pub struct AiCloudPrefs {
 impl Default for AiCloudPrefs {
     fn default() -> Self {
         Self {
-            api_url: "https://api.angkorpix.com".into(),
+            api_url: "https://angkorpix-api-proxy.angkorpix-cloud.workers.dev".into(),
             api_key: String::new(),
+            telegram_bot: "AngkorPixBot".into(),
+            device_id: String::new(),
             cached_email: String::new(),
             cached_plan: "Free Offline".into(),
             cached_credits: 0,
