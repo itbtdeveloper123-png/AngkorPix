@@ -96,7 +96,23 @@ foreach ($s in @("inpaint_infer.py", "rmbg_infer.py")) {
 }
 
 if (Test-Path $ZipPath) { Remove-Item -Force $ZipPath }
-Compress-Archive -Path "$Stage\*" -DestinationPath $ZipPath -CompressionLevel Optimal
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$zipStream = [System.IO.File]::Open($ZipPath, [System.IO.FileMode]::Create)
+try {
+    $archive = [System.IO.Compression.ZipArchive]::new($zipStream, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        $stagePrefix = (Resolve-Path $Stage).Path.TrimEnd('\') + '\'
+        Get-ChildItem -Path $Stage -Recurse -File | ForEach-Object {
+            $entryName = $_.FullName.Substring($stagePrefix.Length).Replace('\', '/')
+            [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, $entryName, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        }
+    } finally {
+        $archive.Dispose()
+    }
+} finally {
+    $zipStream.Dispose()
+}
 Remove-Item -Recurse -Force $Stage
 
 # 3. Generate SHA256SUMS.txt (lowercase hex + two spaces + filename)
@@ -109,5 +125,10 @@ foreach ($fname in @($InstallerName, $ZipName)) {
 }
 [System.IO.File]::WriteAllText($SumsPath, ($Lines -join "`n") + "`n", [System.Text.UTF8Encoding]::new($false))
 
-Write-Host "`nDone! GitHub Release bundle ready at: $OutDir" -ForegroundColor Green
+# Also mirror to the clean unified GitHub Releases folder
+$CleanGhDir = "E:\clone ps\GITHUB-RELEASES\AngkorPix-v$Version"
+New-Item -ItemType Directory -Path $CleanGhDir -Force | Out-Null
+Copy-Item "$OutDir\*" $CleanGhDir -Force
+
+Write-Host "`nDone! GitHub Release bundle ready at: $CleanGhDir" -ForegroundColor Green
 Get-ChildItem $OutDir | Select-Object Name, @{N='MB';E={[math]::Round($_.Length/1MB,2)}}, LastWriteTime

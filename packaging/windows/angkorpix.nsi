@@ -43,6 +43,11 @@ Unicode true
 
 Section "AngkorPix Core" SecCore
   SectionIn RO
+  ; Close any running instance before overwriting angkorpix.exe
+  nsExec::ExecToStack 'taskkill /F /IM ${APP_EXE}'
+  Pop $0
+  Pop $1
+  Sleep 400
   SetOutPath "$INSTDIR"
 
   ; Main executable
