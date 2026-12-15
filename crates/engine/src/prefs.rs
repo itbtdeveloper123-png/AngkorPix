@@ -1514,7 +1514,7 @@ impl Default for AiCloudPrefs {
         Self {
             api_url: "https://angkorpix-api-proxy.angkorpix-cloud.workers.dev".into(),
             api_key: String::new(),
-            telegram_bot: "AngkorPixBot".into(),
+            telegram_bot: "angkordesign_bot".into(),
             device_id: String::new(),
             cached_email: String::new(),
             cached_plan: "Free Offline".into(),

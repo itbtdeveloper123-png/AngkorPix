@@ -49,7 +49,7 @@ pub fn body(app: &mut PhotocraftApp, ui: &mut egui::Ui, f: &mut Map<String, Valu
         .get("telegramBot")
         .and_then(Value::as_str)
         .filter(|s| !s.trim().is_empty())
-        .unwrap_or("AngkorPixBot")
+        .unwrap_or("angkordesign_bot")
         .trim_start_matches('@')
         .to_string();
 
