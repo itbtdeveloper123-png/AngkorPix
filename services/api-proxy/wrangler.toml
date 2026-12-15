@@ -12,7 +12,7 @@ binding = "AI"
 [[d1_databases]]
 binding = "DB"
 database_name = "angkorpix-billing"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "47acd726-1029-4946-85be-27fa8d3a8a2c"
 
 [vars]
 APP_NAME = "AngkorPix Cloud AI"
